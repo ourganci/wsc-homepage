@@ -1,14 +1,14 @@
 ---
 import { club } from '../data/club';
 const groups = [
-  { name: 'Kinder', label: 'Geplant', image: '/images/kinder.webp', alt: 'Kinder üben einen Ringkampf-Griff auf der Matte', description: 'Eine eigene Kindergruppe ist geplant. Aktuell trainieren Kinder und Jugendliche gemeinsam.' },
-  { name: 'Jugend', label: 'Geplant', image: '/images/jugend.webp', alt: 'Jugendliche trainieren gemeinsam eine Ringtechnik', description: 'Eine eigene Jugendgruppe ist geplant. Aktuell trainieren Kinder und Jugendliche gemeinsam.' },
-  { name: 'Erwachsene', label: 'Geplant', image: '/images/erwachsene.webp', alt: 'Erwachsene trainieren eine Ringtechnik im Verein', description: 'Ein eigenes Erwachsenentraining ist geplant.' },
+  { name: 'Kinder', label: 'Bewegung & Grundlagen', image: '/images/kinder.webp', alt: 'Kinder üben einen Ringkampf-Griff auf der Matte', description: 'Mit abwechslungsreichen Übungen entdecken Kinder Balance, Koordination und erste Ringtechniken. Dabei lernen sie, sich sicher auf der Matte zu bewegen und aufeinander zu achten.' },
+  { name: 'Jugend', label: 'Technik & Teamgeist', image: '/images/jugend.webp', alt: 'Jugendliche trainieren gemeinsam eine Ringtechnik', description: 'Jugendliche vertiefen Ringtechniken und arbeiten an Kraft und Ausdauer. Partnerübungen fördern Selbstvertrauen, Fairness und den Zusammenhalt im Team.' },
+  { name: 'Erwachsene', label: 'Fitness & Technik', image: '/images/erwachsene.webp', alt: 'Erwachsene trainieren eine Ringtechnik im Verein', description: 'Ringen verbindet Technik mit einem vielseitigen Ganzkörpertraining. Kraft, Beweglichkeit und Ausdauer gehören ebenso dazu wie kontrollierte Bewegungsabläufe und ein respektvoller Umgang.' },
 ];
 ---
 <section class="section" id="verein"><div class="container about-grid"><div class="about-copy reveal"><span class="eyebrow">Das ist unser Verein</span><h2 class="h2">MEHR ALS<br />NUR EIN SPORT.</h2><p class="lead">Ringen steht für Mut, Fairness und echte Gemeinschaft. Bei uns treffen sportlicher Ehrgeiz und Teamgeist aufeinander – vom ersten Training bis zum Wettkampf.</p><p class="quote-line">Wir wachsen gemeinsam. Auf und neben der Matte.</p><a class="link-arrow" href="#kontakt">Werde Teil des WSC <span class="arrow">→</span></a></div><div class="photo-frame reveal"><img src="/images/verein.webp" alt="Ringersport-Team steht nach dem Training gemeinsam auf der Matte" loading="lazy" /><span class="photo-label">Leidenschaft, die verbindet</span></div></div></section>
 
-<section class="section services" id="angebote"><div class="container"><div class="section-head reveal"><div><span class="eyebrow">Für jedes Alter</span><h2 class="h2">DEIN WEG<br />AUF DIE MATTE.</h2></div><p>Aktuell trainieren Kinder und Jugendliche von 6 bis 15 Jahren gemeinsam. Eigene Gruppen für Kinder, Jugendliche und Erwachsene sind geplant.</p></div><div class="cards">
+<section class="section services" id="angebote"><div class="container"><div class="section-head reveal"><div><span class="eyebrow">Für jedes Alter</span><h2 class="h2">DEIN WEG<br />AUF DIE MATTE.</h2></div><p>Kinder und Jugendliche von 6 bis 15 Jahren trainieren bei uns gemeinsam. Die Übungen verbinden Bewegung, Ringtechnik und Teamgeist und werden an Alter und Erfahrung angepasst.</p></div><div class="cards">
   {groups.map((group, index) => <article class="card reveal"><div class="card-image"><img src={group.image} alt={group.alt} loading="lazy" /><span class="card-badge">0{index + 1} / {group.label}</span></div><div class="card-body"><h3>{group.name}</h3><p>{group.description}</p><a href="#zeiten" class="link-arrow">Trainingszeiten <span class="arrow">→</span></a></div></article>)}
 </div></div></section>
 

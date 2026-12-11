@@ -35,5 +35,4 @@ export const club = {
   trainers: [
     { name: 'Hakan Cakici', focus: 'Kinder- und Jugendtraining · 6–15 Jahre' },
   ],
-  plannedGroups: ['Kinder', 'Jugendliche', 'Erwachsene'],
 } as const;
