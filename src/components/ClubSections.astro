@@ -1,16 +1,44 @@
 ---
 import { club } from '../data/club';
+const groups = [
+  { name: 'Kinder', label: 'Geplant', image: '/images/kinder.webp', alt: 'Kinder üben einen Ringkampf-Griff auf der Matte', description: 'Eine eigene Kindergruppe ist geplant. Aktuell trainieren Kinder und Jugendliche gemeinsam.' },
+  { name: 'Jugend', label: 'Geplant', image: '/images/jugend.webp', alt: 'Jugendliche trainieren gemeinsam eine Ringtechnik', description: 'Eine eigene Jugendgruppe ist geplant. Aktuell trainieren Kinder und Jugendliche gemeinsam.' },
+  { name: 'Erwachsene', label: 'Geplant', image: '/images/erwachsene.webp', alt: 'Erwachsene trainieren eine Ringtechnik im Verein', description: 'Ein eigenes Erwachsenentraining ist geplant.' },
+];
 ---
-<section class="section" id="verein"><div class="container about-grid"><div class="about-copy reveal"><span class="eyebrow">Das ist unser Verein</span><h2 class="h2">MEHR ALS<br />NUR EIN SPORT.</h2><p class="lead">Ringen steht für Mut, Fairness und echte Gemeinschaft. Bei uns treffen sportlicher Ehrgeiz und Teamgeist aufeinander – vom ersten Training bis zum Wettkampf.</p><p class="quote-line">Wir wachsen gemeinsam. Auf und neben der Matte.</p><a class="link-arrow" href="#kontakt">Werde Teil des WSC <span class="arrow">→</span></a></div><div class="photo-frame reveal"><img src="/images/finalkampf.jpg" alt="Finalkampf im Ringen" loading="lazy" /><span class="photo-label">Leidenschaft, die verbindet</span></div></div></section>
+<section class="section" id="verein"><div class="container about-grid"><div class="about-copy reveal"><span class="eyebrow">Das ist unser Verein</span><h2 class="h2">MEHR ALS<br />NUR EIN SPORT.</h2><p class="lead">Ringen steht für Mut, Fairness und echte Gemeinschaft. Bei uns treffen sportlicher Ehrgeiz und Teamgeist aufeinander – vom ersten Training bis zum Wettkampf.</p><p class="quote-line">Wir wachsen gemeinsam. Auf und neben der Matte.</p><a class="link-arrow" href="#kontakt">Werde Teil des WSC <span class="arrow">→</span></a></div><div class="photo-frame reveal"><img src="/images/verein.webp" alt="Ringersport-Team steht nach dem Training gemeinsam auf der Matte" loading="lazy" /><span class="photo-label">Leidenschaft, die verbindet</span></div></div></section>
 
-<section class="section services" id="angebote"><div class="container"><div class="section-head reveal"><div><span class="eyebrow">Für jedes Alter</span><h2 class="h2">DEIN WEG<br />AUF DIE MATTE.</h2></div><p>Ganz gleich, ob du Ringen zum ersten Mal ausprobierst oder bereits Erfahrung mitbringst – bei uns steht die Freude am Sport im Mittelpunkt.</p></div><div class="cards">
-  {['Kinder', 'Jugend', 'Erwachsene'].map((group, index) => <article class="card reveal"><div class="card-image"><div class="card-placeholder" aria-hidden="true"></div><span class="card-badge">0{index + 1} / {['Einstieg', 'Entwicklung', 'Leidenschaft'][index]}</span></div><div class="card-body"><h3>{group}</h3><p>{['Spielerisch Bewegung, Körpergefühl und die ersten Techniken des Ringens kennenlernen.', 'Technik verbessern, Selbstvertrauen stärken und gemeinsam sportliche Ziele erreichen.', 'Intensives Training, Technik, Fitness und Wettkampf – als Team immer einen Schritt weiter.'][index]}</p><a href="#zeiten" class="link-arrow">Training ansehen <span class="arrow">→</span></a></div></article>)}
+<section class="section services" id="angebote"><div class="container"><div class="section-head reveal"><div><span class="eyebrow">Für jedes Alter</span><h2 class="h2">DEIN WEG<br />AUF DIE MATTE.</h2></div><p>Aktuell trainieren Kinder und Jugendliche von 6 bis 15 Jahren gemeinsam. Eigene Gruppen für Kinder, Jugendliche und Erwachsene sind geplant.</p></div><div class="cards">
+  {groups.map((group, index) => <article class="card reveal"><div class="card-image"><img src={group.image} alt={group.alt} loading="lazy" /><span class="card-badge">0{index + 1} / {group.label}</span></div><div class="card-body"><h3>{group.name}</h3><p>{group.description}</p><a href="#zeiten" class="link-arrow">Trainingszeiten <span class="arrow">→</span></a></div></article>)}
 </div></div></section>
 
-<section class="section" id="zeiten"><div class="container training-grid"><div class="reveal"><span class="eyebrow">Alle Infos auf einen Blick</span><h2 class="h2">ZEIT FÜR<br />DEIN TRAINING.</h2><p class="lead">Komm vorbei, lerne uns kennen und erlebe den Ringsport hautnah. Für das erste Training brauchst du vor allem Neugier und Freude an Bewegung.</p><a class="btn btn-primary" href="#kontakt">Kontakt aufnehmen <span class="arrow">↗</span></a></div><div class="reveal"><div class="training-table">{club.training.map((item) => <div class="training-row"><strong>{item.group}</strong><span>{item.days}</span><span>{item.time}</span></div>)}</div><div class="training-place"><strong>Trainingsort:</strong> {club.address}</div><p class="training-note">PLATZHALTER: Trainingszeiten und Ort bitte vor Veröffentlichung beim Verein bestätigen.</p></div></div></section>
+<section class="section" id="zeiten"><div class="container training-grid"><div class="reveal"><span class="eyebrow">Alle Infos auf einen Blick</span><h2 class="h2">ZEIT FÜR<br />DEIN TRAINING.</h2><p class="lead">Lerne uns bei einem kostenlosen Probetraining kennen. Bitte frage deinen Termin vorher per E-Mail an und bring Sportbekleidung und Sportschuhe mit.</p><a class="btn btn-primary" href={`mailto:${club.email}?subject=Anfrage%20Probetraining%20WSC`}>Probetraining per E-Mail anfragen <span class="arrow">↗</span></a></div><div class="reveal"><div class="training-table">{club.training.map((item) => <div class="training-row"><strong>{item.group}</strong><span>{item.days}</span><span>{item.time} Uhr</span></div>)}</div><div class="training-place"><strong>Trainingsort:</strong> {club.trainingAddress}</div></div></div></section>
 
-<section class="section team" id="team"><div class="container"><div class="section-head reveal"><div><span class="eyebrow">Menschen, die bewegen</span><h2 class="h2">UNSER TRAINERTEAM.</h2></div><p>Mit Erfahrung, Geduld und Begeisterung begleiten unsere Trainer die sportliche Entwicklung.</p></div><div class="team-grid">{club.trainers.map((person) => <article class="team-person reveal"><div class="portrait"><span>Foto ergänzen</span></div><div class="person-info"><h3>{person.name}</h3><p>{person.focus}</p></div></article>)}</div><p class="training-note">PLATZHALTER: Namen, Zuständigkeiten und Fotos ergänzen.</p></div></section>
+<section class="section team" id="team"><div class="container"><div class="section-head reveal"><div><span class="eyebrow">Menschen, die bewegen</span><h2 class="h2">UNSER TRAINER.</h2></div><p>Hakan Cakici betreut das gemeinsame Training für Kinder und Jugendliche von 6 bis 15 Jahren.</p></div><div class="team-grid">{club.trainers.map((person) => <article class="team-person reveal"><div class="portrait"><span>Foto ergänzen</span></div><div class="person-info"><h3>{person.name}</h3><p>{person.focus}</p></div></article>)}</div></div></section>
 
-<section class="section story" id="aktuelles"><div class="container story-grid"><div class="reveal"><span class="eyebrow">Wettkampf &amp; Gemeinschaft</span><h2 class="h2">ZUSAMMEN.<br /><span>AUF DER MATTE.</span><br />UND DANEBEN.</h2><p>Jeder Kampf erzählt eine Geschichte. Von Einsatz und Willensstärke, von Erfolgen und Rückschlägen – und von einem Team, das zusammenhält.</p><a class="btn btn-outline" href="#kontakt">Teil der Gemeinschaft werden <span class="arrow">↗</span></a></div><div class="story-photo reveal"><img src="/images/finalkampf.jpg" alt="Finalkampf auf der Ringermatte" loading="lazy" /></div></div></section>
+<section class="section story" id="aktuelles"><div class="container story-grid"><div class="reveal"><span class="eyebrow">Wettkampf &amp; Gemeinschaft</span><h2 class="h2">ZUSAMMEN.<br /><span>AUF DER MATTE.</span><br />UND DANEBEN.</h2><p>Jeder Kampf erzählt eine Geschichte. Von Einsatz und Willensstärke, von Erfolgen und Rückschlägen – und von einem Team, das zusammenhält.</p><a class="btn btn-outline" href="#kontakt">Teil der Gemeinschaft werden <span class="arrow">↗</span></a></div></div></section>
 
-<section class="contact-cta" id="kontakt"><div class="container cta-inner"><div class="reveal"><span class="eyebrow">Dein erster Schritt</span><h2 class="h2">BEREIT FÜR DIE MATTE?</h2><p>Du möchtest Ringen ausprobieren oder hast Fragen zum Verein? Melde dich bei uns und lerne den WSC kennen.</p></div><a class="btn btn-primary reveal" href={`mailto:${club.email}?subject=Anfrage%20Probetraining%20WSC`}>Probetraining anfragen <span class="arrow">↗</span></a></div></section>
+<section class="contact-cta" id="kontakt"><div class="container cta-inner"><div class="reveal"><span class="eyebrow">Dein erster Schritt</span><h2 class="h2">BEREIT FÜR DIE MATTE?</h2><p>Frage dein kostenloses Probetraining vorab per E-Mail an. Bitte bring Sportbekleidung und Sportschuhe mit.</p><p><a href={`mailto:${club.email}`}>{club.email}</a></p></div><div class="contact-actions reveal">
+  <a class="btn btn-primary" href={`mailto:${club.email}?subject=Anfrage%20Probetraining%20WSC`}>Probetraining anfragen <span class="arrow">↗</span></a>
+  <a class="btn btn-primary" href={club.membership.applicationUrl}>Mitglied werden</a>
+</div></div></section>
+
+<style>
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  .contact-actions a:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 800px) {
+    .contact-actions {
+      justify-content: flex-start;
+    }
+  }
+</style>

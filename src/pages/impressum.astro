@@ -1,0 +1,32 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { club } from '../data/club';
+---
+<LegalLayout title="Impressum | WSC Mainz" heading="Impressum">
+  <h2>Angaben gemäß § 5 DDG</h2>
+
+  <p>{club.legalName}<br />
+  {club.registeredAddress.street}<br />
+  {club.registeredAddress.postalCode} {club.registeredAddress.city}<br />
+  {club.registeredAddress.country}</p>
+
+  <h2>Vertretungsberechtigter Vorstand gemäß § 26 BGB</h2>
+
+  <p>1. Vorsitzender: {club.board.chair}<br />
+  2. Vorsitzender: {club.board.deputyChair}<br />
+  Schatzmeister: {club.board.treasurer}</p>
+
+  <p>{club.representation}</p>
+
+  <h2>Kontakt</h2>
+
+  <p>Telefon: <a href={`tel:${club.phone.replace(/\s/g, '')}`}>{club.phone}</a><br />
+  E-Mail: <a href={`mailto:${club.email}`}>{club.email}</a></p>
+
+  <h2>Registereintrag</h2>
+
+  <p>Eingetragen im Vereinsregister.</p>
+
+  <p>Registergericht: {club.registryCourt}<br />
+  Vereinsregisternummer: {club.registryNumber}</p>
+</LegalLayout>

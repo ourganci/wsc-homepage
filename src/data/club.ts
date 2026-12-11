@@ -1,17 +1,39 @@
-/** Vereinsangaben, die noch bestätigt oder ergänzt werden müssen. */
+const membershipOrigin = 'https://app.wsc-mainz.de';
+
+/** Zentral gepflegte Vereinsangaben und bestätigte Trainingsinformationen. */
 export const club = {
-  name: 'WSC',
+  name: 'WSC Mainz',
+  fullName: 'WSC Mainz e. V. – Wrestling Sport Club Mainz',
+  membership: {
+    applicationUrl: `${membershipOrigin}/antrag`,
+    privacyNoticeUrl: `${membershipOrigin}/downloads/datenschutzhinweise.pdf`,
+  },
   discipline: 'Ringerverein',
-  email: 'kontakt@example.org', // PLATZHALTER: echte Vereinsadresse eintragen
-  address: 'Sporthalle / Vereinsadresse hier ergänzen', // PLATZHALTER
+  legalName: 'Wrestling Sport Club Mainz e. V.',
+  registeredAddress: {
+    street: 'Rheinallee 187',
+    postalCode: '55120',
+    city: 'Mainz',
+    country: 'Deutschland',
+  },
+  email: 'kontakt@wsc-mainz.de',
+  privacyEmail: 'vorstand@wsc-mainz.de',
+  phone: '+49 162 7677863',
+  board: {
+    chair: 'Hakan Cakici',
+    deputyChair: 'Idris Coban',
+    treasurer: 'Hüseyin Bas',
+  },
+  registryCourt: 'Amtsgericht Mainz',
+  registryNumber: 'VR 42764',
+  representation: 'Der Verein wird durch jeweils zwei Vorstandsmitglieder gemeinsam vertreten.',
+  trainingAddress: 'Ob. Austraße 6, 55120 Mainz',
   training: [
-    { group: 'Kindertraining', days: 'Mo. & Mi.', time: '17:00–18:30' },
-    { group: 'Jugendtraining', days: 'Mo. & Mi.', time: '18:30–20:00' },
-    { group: 'Erwachsene', days: 'Di. & Do.', time: '19:00–20:30' },
+    { group: 'Kinder & Jugendliche (6–15 Jahre)', days: 'Dienstag', time: '18:45–20:15' },
+    { group: 'Kinder & Jugendliche (6–15 Jahre)', days: 'Freitag', time: '17:15–18:45' },
   ],
   trainers: [
-    { name: 'Trainername', focus: 'Nachwuchstraining' },
-    { name: 'Trainername', focus: 'Jugendtraining' },
-    { name: 'Trainername', focus: 'Erwachsenentraining' },
+    { name: 'Hakan Cakici', focus: 'Kinder- und Jugendtraining · 6–15 Jahre' },
   ],
+  plannedGroups: ['Kinder', 'Jugendliche', 'Erwachsene'],
 } as const;
