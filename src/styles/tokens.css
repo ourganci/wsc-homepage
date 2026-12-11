@@ -1,0 +1,14 @@
+:root {
+  color-scheme: light;
+  --navy: #05164d;
+  --navy2: #071c5e;
+  --blue: #2457c5;
+  --blue-bright: #477df4;
+  --ink: #172033;
+  --muted: #64748b;
+  --line: #e7edf4;
+  --off: #f7f9fc;
+  --white: #fff;
+  --max: 1220px;
+  font-family: Inter, Arial, sans-serif;
+}
