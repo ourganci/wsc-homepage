@@ -12,3 +12,34 @@
   --max: 1220px;
   font-family: Inter, Arial, sans-serif;
 }
+
+:root {
+  --navy-brand: #102a50;
+  --off-blue: #f0f5ff;
+  --neutral-panel: #d3ddec;
+
+  --font-body: Inter, Arial, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+  --type-hero: clamp(2.875rem, 5.2vw, 5.5rem);
+  --type-section: clamp(2.5rem, 5.5vw, 4.5rem);
+  --type-subhead: clamp(1.125rem, 1.8vw, 1.875rem);
+  --type-card: clamp(1.875rem, 2.8vw, 2.3125rem);
+  --type-body: clamp(0.9375rem, 0.875rem + 0.2vw, 1rem);
+  --type-eyebrow: 0.6875rem;
+  --type-caption: 0.625rem;
+  --type-action: 0.75rem;
+
+  --gutter: clamp(20px, 4vw, 46px);
+  --section-space: clamp(72px, 8vw, 116px);
+  --grid-gap: clamp(15px, 2vw, 24px);
+  --radius-control: 8px;
+  --radius-panel: 12px;
+  --shadow-panel: 0 12px 28px rgb(5 22 77 / 8%);
+
+  --motion-fast: 180ms;
+  --motion-standard: 350ms;
+  --motion-reveal: 600ms;
+  --motion-offset: 24px;
+  --motion-stagger: 80ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

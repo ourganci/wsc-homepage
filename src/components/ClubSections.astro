@@ -1,44 +1,223 @@
 ---
 import { club } from '../data/club';
+import Distinctions from './Distinctions.astro';
+import WrestlingCarousel from './WrestlingCarousel.astro';
+import YouthDevelopment from './YouthDevelopment.astro';
+const activeTraining = club.training[0];
+const activeGroup = activeTraining.group.replace(/\s*\([^)]*\)/, '');
+const activeAge = activeTraining.group.match(/\(([^)]+)\)/)?.[1] ?? '';
 const groups = [
-  { name: 'Kinder', label: 'Bewegung & Grundlagen', image: '/images/kinder.webp', alt: 'Kinder üben einen Ringkampf-Griff auf der Matte', description: 'Mit abwechslungsreichen Übungen entdecken Kinder Balance, Koordination und erste Ringtechniken. Dabei lernen sie, sich sicher auf der Matte zu bewegen und aufeinander zu achten.' },
-  { name: 'Jugend', label: 'Technik & Teamgeist', image: '/images/jugend.webp', alt: 'Jugendliche trainieren gemeinsam eine Ringtechnik', description: 'Jugendliche vertiefen Ringtechniken und arbeiten an Kraft und Ausdauer. Partnerübungen fördern Selbstvertrauen, Fairness und den Zusammenhalt im Team.' },
-  { name: 'Erwachsene', label: 'Fitness & Technik', image: '/images/erwachsene.webp', alt: 'Erwachsene trainieren eine Ringtechnik im Verein', description: 'Ringen verbindet Technik mit einem vielseitigen Ganzkörpertraining. Kraft, Beweglichkeit und Ausdauer gehören ebenso dazu wie kontrollierte Bewegungsabläufe und ein respektvoller Umgang.' },
+  { name: 'Kinder', heading: 'Bewegung entdecken.', description: 'Spielerisch sportliche Grundlagen und erste Ringtechniken erlernen.', image: `${import.meta.env.BASE_URL}/images/kinder.webp`, alt: 'Junge Ringer üben gemeinsam einen Griff auf der Matte' },
+  { name: 'Jugend', heading: 'Fähigkeiten entwickeln.', description: 'Technik und Athletik vertiefen, eigene sportliche Ziele entdecken.', image: `${import.meta.env.BASE_URL}/images/jugend.webp`, alt: 'Jugendliche Ringer trainieren eine Bodentechnik' },
+  { name: 'Erwachsene', heading: 'Neue Herausforderungen.', description: 'Ringsport für Einsteiger, Wiedereinsteiger und erfahrene Sportler.', image: `${import.meta.env.BASE_URL}/images/wettkampf.webp`, alt: 'Ringer messen sich in einem Wettkampf' , planned: true },
+  { name: 'Masters', heading: 'Aktiv aus Leidenschaft.', description: 'Fitness, Ringtechnik und Freude an gemeinsamer sportlicher Aktivität.', planned: true, typographic: true },
 ];
 ---
-<section class="section" id="verein"><div class="container about-grid"><div class="about-copy reveal"><span class="eyebrow">Das ist unser Verein</span><h2 class="h2">MEHR ALS<br />NUR EIN SPORT.</h2><p class="lead">Ringen steht für Mut, Fairness und echte Gemeinschaft. Bei uns treffen sportlicher Ehrgeiz und Teamgeist aufeinander – vom ersten Training bis zum Wettkampf.</p><p class="quote-line">Wir wachsen gemeinsam. Auf und neben der Matte.</p><a class="link-arrow" href="#kontakt">Werde Teil des WSC <span class="arrow">→</span></a></div><div class="photo-frame reveal"><img src="/images/verein.webp" alt="Ringersport-Team steht nach dem Training gemeinsam auf der Matte" loading="lazy" /><span class="photo-label">Leidenschaft, die verbindet</span></div></div></section>
-
-<section class="section services" id="angebote"><div class="container"><div class="section-head reveal"><div><span class="eyebrow">Für jedes Alter</span><h2 class="h2">DEIN WEG<br />AUF DIE MATTE.</h2></div><p>Kinder und Jugendliche von 6 bis 15 Jahren trainieren bei uns gemeinsam. Die Übungen verbinden Bewegung, Ringtechnik und Teamgeist und werden an Alter und Erfahrung angepasst.</p></div><div class="cards">
-  {groups.map((group, index) => <article class="card reveal"><div class="card-image"><img src={group.image} alt={group.alt} loading="lazy" /><span class="card-badge">0{index + 1} / {group.label}</span></div><div class="card-body"><h3>{group.name}</h3><p>{group.description}</p><a href="#zeiten" class="link-arrow">Trainingszeiten <span class="arrow">→</span></a></div></article>)}
+<section class="section club-editorial" id="verein" aria-labelledby="club-heading"><div class="container club-editorial-grid"><span class="eyebrow club-editorial-eyebrow">Das ist unser Verein</span><h2 class="h2 club-editorial-heading" id="club-heading">GEMEINSAM<br />STARK WERDEN.</h2><div class="club-editorial-intro" data-reveal="left"><p class="club-intro">Der Wrestling Sport Club Mainz e. V. verbindet jahrzehntelange Erfahrung im Ringsport mit der Begeisterung für eine neue Generation von Sportlern.</p><p class="club-intro">Bei uns sind Anfänger ebenso willkommen wie erfahrene Ringer. Was zählt, sind Freude am Sport, Lernbereitschaft und der Wille, sich weiterzuentwickeln.</p></div><figure class="club-editorial-image" data-reveal="right"><img src={`${import.meta.env.BASE_URL}/images/verein.webp`} alt="Ringersport-Team steht nach dem Training gemeinsam auf der Matte" loading="lazy" width="1671" height="941" /><figcaption>Gemeinsam auf und neben der Matte</figcaption></figure><div class="club-principles" data-reveal="up">
+  <article class="club-principle"><span class="club-principle-number">01</span><div><h3>Unsere Wurzeln</h3><p>Ringsport über Generationen. Erfahrung aus nationalem und internationalem Wettkampfsport.</p></div></article>
+  <article class="club-principle"><span class="club-principle-number">02</span><div><h3>Unser Anspruch</h3><p>Sportliche Fähigkeiten entwickeln, Persönlichkeiten stärken und Gemeinschaft fördern.</p></div></article>
+  <article class="club-principle"><span class="club-principle-number">03</span><div><h3>Unsere Zukunft</h3><p>Kinder und Jugendliche für Bewegung begeistern und ihnen sportliche Perspektiven eröffnen.</p></div></article>
 </div></div></section>
 
-<section class="section" id="zeiten"><div class="container training-grid"><div class="reveal"><span class="eyebrow">Alle Infos auf einen Blick</span><h2 class="h2">ZEIT FÜR<br />DEIN TRAINING.</h2><p class="lead">Lerne uns bei einem kostenlosen Probetraining kennen. Bitte frage deinen Termin vorher per E-Mail an und bring Sportbekleidung und Sportschuhe mit.</p><a class="btn btn-primary" href={`mailto:${club.email}?subject=Anfrage%20Probetraining%20WSC`}>Probetraining per E-Mail anfragen <span class="arrow">↗</span></a></div><div class="reveal"><div class="training-table">{club.training.map((item) => <div class="training-row"><strong>{item.group}</strong><span>{item.days}</span><span>{item.time} Uhr</span></div>)}</div><div class="training-place"><strong>Trainingsort:</strong> {club.trainingAddress}</div></div></div></section>
+<Distinctions />
 
-<section class="section team" id="team"><div class="container"><div class="section-head reveal"><div><span class="eyebrow">Menschen, die bewegen</span><h2 class="h2">UNSER TRAINER.</h2></div><p>Hakan Cakici betreut das gemeinsame Training für Kinder und Jugendliche von 6 bis 15 Jahren.</p></div><div class="team-grid">{club.trainers.map((person) => <article class="team-person reveal"><div class="portrait"><span>Foto ergänzen</span></div><div class="person-info"><h3>{person.name}</h3><p>{person.focus}</p></div></article>)}</div></div></section>
+<WrestlingCarousel />
 
-<section class="section story" id="aktuelles"><div class="container story-grid"><div class="reveal"><span class="eyebrow">Wettkampf &amp; Gemeinschaft</span><h2 class="h2">ZUSAMMEN.<br /><span>AUF DER MATTE.</span><br />UND DANEBEN.</h2><p>Jeder Kampf erzählt eine Geschichte. Von Einsatz und Willensstärke, von Erfolgen und Rückschlägen – und von einem Team, das zusammenhält.</p><a class="btn btn-outline" href="#kontakt">Teil der Gemeinschaft werden <span class="arrow">↗</span></a></div></div></section>
+<YouthDevelopment />
 
-<section class="contact-cta" id="kontakt"><div class="container cta-inner"><div class="reveal"><span class="eyebrow">Dein erster Schritt</span><h2 class="h2">BEREIT FÜR DIE MATTE?</h2><p>Frage dein kostenloses Probetraining vorab per E-Mail an. Bitte bring Sportbekleidung und Sportschuhe mit.</p><p><a href={`mailto:${club.email}`}>{club.email}</a></p></div><div class="contact-actions reveal">
-  <a class="btn btn-primary" href={`mailto:${club.email}?subject=Anfrage%20Probetraining%20WSC`}>Probetraining anfragen <span class="arrow">↗</span></a>
-  <a class="btn btn-primary" href={club.membership.applicationUrl}>Mitglied werden</a>
-</div></div></section>
+<section class="section training-offers" id="angebote" aria-labelledby="offers-heading"><div class="container">
+  <header class="offers-heading"><div><span class="eyebrow">Unser Trainingsangebot</span><h2 class="h2" id="offers-heading">DEIN WEG AUF DIE MATTE.</h2></div><p>Ob Anfänger, Wiedereinsteiger oder erfahrener Ringer – bei uns zählen die Freude am Sport und die Bereitschaft, sich weiterzuentwickeln.</p></header>
+  <div class="training-offer-grid" data-reveal="up">
+    {groups.map((group, index) => <article class:list={['training-offer', group.typographic && 'training-offer-typographic']} style={`--reveal-order: ${index}`}>
+      {group.image && <img class="offer-image" src={group.image} alt={group.alt} loading="lazy" width="1672" height="941" />}
+      <div class="offer-shade"></div>
+      {group.planned && <span class="offer-status">In Planung</span>}
+      <div class="offer-copy"><span class="offer-category">{group.name}</span><h3>{group.heading}</h3><p>{group.description}</p></div>
+    </article>)}
+  </div>
+  <p class="offers-note">Aktuell trainieren Kinder und Jugendliche im Alter von 6 bis 15 Jahren gemeinsam. Weitere Trainingsangebote befinden sich in Planung.</p>
+</div></section>
+
+<section class="section training-times" id="zeiten" aria-labelledby="times-heading"><div class="container training-times-grid">
+  <div class="times-intro"><span class="eyebrow">Alle Infos auf einen Blick</span><h2 class="h2" id="times-heading">ZEIT FÜR<br />DEIN TRAINING.</h2><p>Kostenloses Probetraining – Vorkenntnisse brauchst du nicht. Bitte vorher per E-Mail anfragen. Bring Sportbekleidung und Sportschuhe mit.</p><a class="btn btn-primary" href={`mailto:${club.email}?subject=Anfrage%20Probetraining%20WSC`}>Probetraining anfragen <span class="arrow">↗</span></a></div>
+  <div class="times-details"><div class="active-group"><strong>{activeGroup}</strong><span>{activeAge} · Gemeinsame Trainingsgruppe</span></div><div class="session-list" aria-label="Trainingszeiten">
+    {club.training.map((item) => <div class="session-row"><strong>{item.days}</strong><span>{item.time} Uhr</span></div>)}
+  </div><p class="training-address"><strong>Trainingsort</strong><span>{club.trainingAddress}</span></p></div>
+</div></section>
+
+<section class="section coach-profile" id="team" aria-labelledby="coach-heading"><div class="container coach-layout">
+  <figure class="coach-art" data-reveal="left" aria-label="Typografische Komposition zu Ringsport und Pädagogik">
+    <span class="coach-art-label">Ringsport · Pädagogik</span>
+    <div class="coach-art-type" aria-hidden="true"><span>Ringen.</span><span>Lehren.</span><span>Begleiten.</span></div>
+  </figure>
+  <div class="coach-copy" data-reveal="right">
+    <span class="eyebrow">Unser Trainer</span>
+    <h2 class="h2" id="coach-heading">{club.trainers[0].name.toUpperCase()}</h2>
+    <p class="coach-role">Ringer. Trainer. Erziehungswissenschaftler.</p>
+    <div class="coach-bio"><p>Hakan Cakici verbindet langjährige Erfahrung im Ringsport mit fundierter pädagogischer Kompetenz. Als erfahrener Wettkampfsportler und studierter Erziehungswissenschaftler begleitet er die sportliche und persönliche Entwicklung unseres Nachwuchses.</p><p>Sein Trainingsansatz verbindet technische Ausbildung, vielseitige Bewegung und individuelle Förderung. Dabei steht die Freude am Sport ebenso im Mittelpunkt wie die Bereitschaft, zu lernen und sich weiterzuentwickeln.</p></div>
+    <dl class="coach-qualifications">
+      <div><dt>Sportliche Kompetenz</dt><dd>Langjährige Trainings- und Wettkampferfahrung.</dd></div>
+      <div><dt>Pädagogische Kompetenz</dt><dd>Bachelorabschluss in Erziehungswissenschaften.</dd></div>
+      <div><dt>Trainingsschwerpunkt</dt><dd>Kinder- und Jugendförderung.</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="team-editorial" id="mannschaft" aria-labelledby="team-editorial-heading"><div class="container team-editorial-layout">
+  <div class="team-mark" data-reveal="left" aria-label="U12-Nachwuchsmannschaft"><span>Nachwuchsmannschaft</span><strong aria-hidden="true">U12</strong></div>
+  <div class="team-copy" data-reveal="right">
+    <span class="eyebrow light">Mannschaft &amp; Wettkampf</span>
+    <h2 class="h2" id="team-editorial-heading">GEMEINSAM TRAINIEREN.<br /><span>GEMEINSAM WACHSEN.</span></h2>
+    <h3>U12-Nachwuchsmannschaft</h3>
+    <p>Mit unserer U12-Mannschaft ermöglichen wir jungen Ringern den Einstieg in den Mannschafts- und Wettkampfsport.</p>
+    <p>Gemeinsam trainieren, sich gegenseitig unterstützen und erste Wettkampferfahrungen sammeln – wir begleiten unsere Nachwuchssportler entsprechend ihren individuellen Fähigkeiten und sportlichen Zielen.</p>
+  </div>
+</div></section>
+
+<section class="contact-cta" id="kontakt" aria-labelledby="contact-heading"><div class="container cta-inner">
+  <div class="contact-intro" data-reveal="left"><span class="eyebrow">Dein erster Schritt</span><h2 class="h2" id="contact-heading">BEREIT FÜR DIE MATTE?</h2><p>Lerne uns bei einem kostenlosen Probetraining kennen. Vorkenntnisse brauchst du nicht.</p><a class="contact-email" href={`mailto:${club.email}`}>{club.email}</a></div>
+  <div class="contact-actions" data-reveal="right"><a class="btn btn-primary trial-action" href={`mailto:${club.email}?subject=Anfrage%20Probetraining%20WSC`}>Probetraining anfragen</a><div class="membership-option"><p>Du möchtest bereits Mitglied werden?</p><a class="membership-action" href={club.membership.applicationUrl}>Mitglied werden <span aria-hidden="true">↗</span></a></div></div>
+</div></section>
 
 <style>
-  .contact-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 12px;
+  .coach-profile { background: var(--white); padding-block: clamp(64px, 7vw, 92px); }
+  .coach-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(34px, 6vw, 78px); }
+  .coach-art { position: relative; display: flex; min-height: 430px; flex-direction: column; justify-content: space-between; overflow: hidden; margin: 0; padding: 26px 28px 20px; background: var(--navy); color: var(--white); }
+  .coach-art::before { position: absolute; top: 16%; right: -15%; width: 75%; aspect-ratio: 1; border: 1px solid rgb(255 255 255 / 16%); border-radius: 50%; content: ''; }
+  .coach-art-label, .coach-art figcaption { position: relative; z-index: 1; color: #c9d8f3; font-size: .68rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+  .coach-art-type { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; font-family: var(--font-display); font-size: clamp(3.2rem, 6vw, 5.7rem); font-weight: 800; letter-spacing: -.025em; line-height: .78; text-transform: uppercase; }
+  .coach-art-type span:nth-child(2) { color: #9ebcf5; }
+  .coach-copy .h2 { margin: 12px 0 4px; font-size: clamp(3.2rem, 6vw, 5.8rem); line-height: .9; }
+  .coach-role { margin: 0 0 21px; color: var(--blue); font-family: var(--font-display); font-size: clamp(1.35rem, 2.2vw, 1.8rem); font-weight: 600; }
+  .coach-bio { max-width: 690px; color: var(--ink); font-size: .94rem; line-height: 1.65; }
+  .coach-bio p { margin: 0 0 12px; }
+  .coach-qualifications { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 23px 0 0; padding: 17px 0 0; border-top: 1px solid var(--line); }
+  .coach-qualifications div { min-width: 0; }
+  .coach-qualifications dt { margin-bottom: 5px; color: var(--blue); font-size: .67rem; font-weight: 800; letter-spacing: .08em; line-height: 1.35; text-transform: uppercase; }
+  .coach-qualifications dd { margin: 0; color: var(--navy); font-size: .8rem; line-height: 1.45; }
+  .team-editorial { overflow: hidden; padding-block: clamp(70px, 8vw, 108px); background: var(--navy); color: var(--white); }
+  .team-editorial-layout { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); align-items: center; gap: clamp(32px, 6vw, 82px); }
+  .team-mark { position: relative; display: flex; min-height: 320px; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 16px 0; border-block: 1px solid rgb(255 255 255 / 28%); }
+  .team-mark::after { position: absolute; top: 0; bottom: 0; left: 20%; width: 1px; background: rgb(255 255 255 / 14%); content: ''; }
+  .team-mark span { position: relative; z-index: 1; color: #b9c9e6; font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .team-mark strong { position: relative; z-index: 1; color: var(--white); font-family: var(--font-display); font-size: clamp(11rem, 22vw, 19rem); font-weight: 800; letter-spacing: -.01em; line-height: .72; }
+  .team-copy .eyebrow { color: #9ebcf5; }
+  .team-copy .h2 { margin: 14px 0 15px; color: var(--white); font-size: clamp(2.4rem, 4.5vw, 4rem); line-height: .95; }
+  .team-copy .h2 span { color: #a9c5ff; }
+  .team-copy h3 { margin: 0 0 18px; color: #d7e3f7; font-family: var(--font-display); font-size: 1.45rem; line-height: 1; text-transform: uppercase; }
+  .team-copy > p { max-width: 700px; margin: 0 0 12px; color: #e0e8f5; font-size: .94rem; line-height: 1.65; }
+  @media (max-width: 900px) {
+    .coach-qualifications { grid-template-columns: minmax(0, 1fr); }
   }
-
-  .contact-actions a:focus-visible {
-    outline: 2px solid var(--navy);
-    outline-offset: 3px;
+  .training-offers { background: var(--navy); color: var(--white); padding-block: clamp(64px, 7vw, 92px); }
+  .offers-heading { display: flex; align-items: end; justify-content: space-between; gap: 48px; margin-bottom: 30px; }
+  .offers-heading .eyebrow { color: #a9c5ff; }
+  .offers-heading .h2 { max-width: 700px; margin: 14px 0 0; color: var(--white); font-size: clamp(2.5rem, 5vw, 4.5rem); }
+  .offers-heading > p { max-width: 410px; margin: 0 0 4px; color: #d3def3; font-size: 1rem; line-height: 1.65; }
+  .training-offer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .training-offer { position: relative; display: flex; min-width: 0; min-height: 238px; aspect-ratio: 1.85 / 1; align-items: flex-end; overflow: hidden; background: #19345f; }
+  .offer-image, .offer-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .offer-image { object-fit: cover; object-position: center; transition: transform 450ms var(--motion-ease); }
+  .offer-shade { background: linear-gradient(180deg, rgb(4 17 60 / 5%) 4%, rgb(4 17 60 / 24%) 42%, rgb(4 17 60 / 91%) 100%); }
+  .offer-copy { position: relative; z-index: 1; max-width: 540px; padding: 22px 24px; }
+  .offer-category { display: block; margin-bottom: 8px; color: #c5d6f5; font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+  .offer-copy h3 { margin: 0 0 7px; color: var(--white); font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.45rem); line-height: .98; text-transform: uppercase; }
+  .offer-copy p { max-width: 440px; margin: 0; color: #f0f4fc; font-size: .93rem; line-height: 1.5; }
+  .offer-status { position: absolute; z-index: 2; top: 16px; right: 16px; padding: 7px 10px; background: rgb(5 22 77 / 88%); color: white; font-size: .66rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .training-offer-typographic { align-items: flex-end; background: linear-gradient(125deg, #17335d, #0d2450 58%, #0a1d45); }
+  .training-offer-typographic::before { position: absolute; inset: 0 0 0 auto; width: 42%; background: linear-gradient(135deg, transparent 49.7%, rgb(142 178 255 / 13%) 50%, transparent 50.3%); content: ''; }
+  .training-offer-typographic .offer-shade { background: linear-gradient(90deg, transparent, rgb(5 22 77 / 24%)); }
+  .offers-note { max-width: 900px; margin: 19px 0 0; color: #d3def3; font-size: .85rem; line-height: 1.55; }
+  .training-times.section { padding-block: clamp(58px, 7vw, 86px); }
+  .training-times-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(36px, 7vw, 96px); align-items: center; }
+  .times-intro .h2 { margin: 14px 0 13px; }
+  .times-intro > p { max-width: 430px; margin: 0 0 22px; color: var(--muted); line-height: 1.65; }
+  .times-intro .btn { margin-top: 2px; }
+  .active-group { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 16px; padding-bottom: 16px; border-bottom: 2px solid var(--navy); }
+  .active-group strong { color: var(--navy); font-family: var(--font-display); font-size: 1.8rem; line-height: 1; text-transform: uppercase; }
+  .active-group span { color: var(--muted); font-size: .82rem; }
+  .session-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, auto); align-items: center; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .session-row strong { color: var(--ink); font-size: 1rem; }
+  .session-row span { color: var(--navy); font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .training-address { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 15px 0 0; color: var(--muted); font-size: .86rem; }
+  .training-address strong { color: var(--navy); }
+  @media (max-width: 900px) {
+    .training-offer { min-height: 225px; aspect-ratio: auto; }
   }
+  .contact-cta { background: var(--off-blue); padding-block: clamp(56px, 6vw, 78px); }
+  .contact-cta .cta-inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); align-items: center; gap: clamp(32px, 6vw, 80px); }
+  .contact-cta .h2 { margin: 13px 0 11px; font-size: clamp(2.6rem, 5vw, 4rem); }
+  .contact-intro > p { max-width: 570px; margin: 0 0 10px; color: var(--ink); line-height: 1.6; }
+  .contact-email { display: inline-flex; min-height: 44px; align-items: center; color: var(--navy); font-size: .94rem; font-weight: 700; }
+  .contact-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 21px; }
+  .contact-actions .trial-action { min-height: 52px; background: var(--navy); }
+  .contact-actions .trial-action:hover { background: var(--navy2); }
+  .membership-option p { margin: 0 0 4px; color: var(--ink); font-size: .86rem; }
+  .membership-action { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; color: var(--navy); font-size: .9rem; font-weight: 800; text-decoration: underline; text-decoration-color: #9aa8be; text-underline-offset: 4px; }
+  .membership-action:hover { text-decoration-color: currentColor; }
+  .contact-email:focus-visible, .membership-action:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
 
   @media (max-width: 800px) {
+    .coach-layout { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 26px; }
+    .coach-art { min-height: 380px; padding: 20px; }
+    .coach-art-type { font-size: clamp(2.8rem, 7vw, 4rem); }
+    .coach-qualifications { grid-template-columns: 1fr; gap: 10px; }
+    .team-editorial-layout { grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: 28px; }
+    .team-mark { min-height: 280px; }
+    .team-mark strong { font-size: clamp(9rem, 20vw, 14rem); }
+    .team-copy .h2 { font-size: clamp(2.1rem, 5vw, 3rem); }
+    .offers-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+    .offers-heading > p { max-width: 650px; }
+    .training-offer { min-height: 225px; aspect-ratio: auto; }
+    .training-offer-grid { gap: 12px; }
+    .offer-copy { padding: 18px; }
+    .training-times-grid { grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+    .active-group { align-items: flex-start; flex-direction: column; gap: 6px; }
+    .session-row { grid-template-columns: 1fr; gap: 3px; }
     .contact-actions {
       justify-content: flex-start;
     }
+  }
+  @media (max-width: 600px) {
+    .coach-profile { padding-block: 54px; }
+    .coach-layout, .team-editorial-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .coach-art { min-height: 260px; padding: 18px; }
+    .coach-art::after { bottom: 28%; }
+    .coach-art-type { font-size: clamp(3rem, 15vw, 4.7rem); }
+    .coach-copy .h2 { font-size: clamp(3rem, 14vw, 4.3rem); }
+    .coach-role { margin-bottom: 17px; }
+    .coach-qualifications { grid-template-columns: 1fr; gap: 9px; margin-top: 18px; }
+    .coach-qualifications div { display: block; }
+    .coach-qualifications dt { margin: 0 0 3px; }
+    .team-editorial { padding-block: 58px; }
+    .team-editorial-layout { gap: 24px; }
+    .team-mark { min-height: 172px; padding: 10px 0; }
+    .team-mark::after { left: 25%; }
+    .team-mark strong { font-size: clamp(8.5rem, 39vw, 11rem); }
+    .team-copy .h2 { font-size: clamp(2.3rem, 10.5vw, 3.2rem); }
+    .contact-cta .cta-inner { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .contact-actions { align-items: stretch; gap: 15px; }
+    .contact-actions .trial-action { align-self: flex-start; }
+    .team-copy h3 { margin-bottom: 13px; }
+    .training-offers { padding-block: 54px; }
+    .offers-heading { margin-bottom: 23px; }
+    .offers-heading .h2 { font-size: clamp(2.35rem, 10vw, 3.2rem); }
+    .training-offer-grid { grid-template-columns: 1fr; gap: 10px; }
+    .training-offer { min-height: 220px; aspect-ratio: 1.52 / 1; }
+    .offer-copy { padding: 18px 19px; }
+    .offer-copy h3 { font-size: 1.85rem; }
+    .offer-copy p { font-size: .88rem; }
+    .offer-status { top: 12px; right: 12px; }
+    .offers-note { margin-top: 16px; }
+    .training-times.section { padding-block: 54px; }
+    .training-times-grid { grid-template-columns: 1fr; gap: 32px; }
+    .times-intro .h2 { font-size: clamp(2.45rem, 10vw, 3.2rem); }
+    .session-row { grid-template-columns: minmax(0, 1fr) minmax(135px, auto); gap: 10px; }
+  }
+  @media (max-width: 360px) {
+    .training-offer { min-height: 210px; aspect-ratio: auto; }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .training-offer:hover .offer-image { transform: scale(1.025); }
   }
 </style>

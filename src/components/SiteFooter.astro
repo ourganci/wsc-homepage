@@ -3,4 +3,56 @@ import { club } from '../data/club';
 const isHome = Astro.url.pathname === '/';
 const homeLink = (fragment: string) => isHome ? fragment : `/${fragment}`;
 ---
-<footer class="footer"><div class="container"><div class="footer-main"><div><a class="brand" href={homeLink('#start')}><span class="brand-emblem" aria-hidden="true">W</span><span class="brand-text"><strong>{club.name}</strong><small>{club.discipline}</small></span></a><p>Leidenschaft für den Ringsport. Zusammenhalt, Respekt und sportliche Entwicklung.</p></div><div><h4>Entdecken</h4><ul><li><a href={homeLink('#verein')}>Unser Verein</a></li><li><a href={homeLink('#angebote')}>Trainingsgruppen</a></li><li><a href={homeLink('#team')}>Trainerteam</a></li></ul></div><div><h4>Training</h4><ul><li><a href={homeLink('#zeiten')}>Trainingszeiten</a></li><li><a href={homeLink('#kontakt')}>Probetraining</a></li><li><a href={homeLink('#kontakt')}>Kontakt</a></li></ul></div><div><h4>Rechtliches</h4><ul><li><a href="/impressum">Impressum</a></li><li><a href="/datenschutz">Datenschutz</a></li></ul></div></div><div class="footer-bottom"><span>© {new Date().getFullYear()} {club.legalName}</span><span>Sport. Respekt. Gemeinschaft.</span></div></div></footer>
+
+<footer class="footer"><div class="container">
+  <div class="footer-main">
+    <div class="footer-brand-block"><a class="brand" href={homeLink('#start')} aria-label={`${club.name} – zur Startseite`}><img class="brand-crest" src={`${import.meta.env.BASE_URL}/images/brand/wsc-mainz-crest.webp`} width="1306" height="1497" alt="" loading="lazy" /><span class="brand-divider"></span><span class="brand-text"><strong>{club.name}</strong><small>WRESTLING<br />SPORT CLUB</small></span></a></div>
+    <nav class="footer-group" aria-label="Verein"><h2>Verein</h2><ul><li><a href={homeLink('#verein')}>Unser Verein</a></li><li><a href={homeLink('#angebote')}>Training</a></li><li><a href={homeLink('#team')}>Trainer</a></li><li><a href={homeLink('#mannschaft')}>Mannschaft</a></li></ul></nav>
+    <nav class="footer-group" aria-label="Mitgliedschaft"><h2>Mitgliedschaft</h2><ul><li><a href={homeLink('#kontakt')}>Probetraining</a></li><li><a href={club.membership.applicationUrl}>Mitglied werden</a></li></ul></nav>
+    <div class="footer-group footer-contact"><h2>Kontakt</h2><ul><li><a href={`mailto:${club.email}`}>{club.email}</a></li><li><address>{club.trainingAddress}</address></li></ul></div>
+    <nav class="footer-group" aria-label="Rechtliches"><h2>Rechtliches</h2><ul><li><a href={`${import.meta.env.BASE_URL}/impressum`}>Impressum</a></li><li><a href={`${import.meta.env.BASE_URL}/datenschutz`}>Datenschutz</a></li></ul></nav>
+  </div>
+  <div class="footer-bottom"><span>© {new Date().getFullYear()} {club.legalName}</span></div>
+</div></footer>
+
+<style>
+  .footer { position: relative; isolation: isolate; padding: 38px 0 17px; background-color: var(--navy); background-image: url('../images/footer.webp'); background-size: cover; background-position: right center; color: #e0e8f5; }
+  .footer::before { position: absolute; inset: 0; z-index: -1; content: ''; background: linear-gradient(90deg, rgb(4 17 60 / 96%) 0%, rgb(4 17 60 / 88%) 54%, rgb(4 17 60 / 58%) 100%); }
+  .footer > .container { position: relative; z-index: 1; }
+  .footer-main { display: grid; grid-template-columns: minmax(230px, 1.4fr) repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2.5vw, 36px); padding: 0 0 28px; }
+  .footer-brand-block { min-width: 0; }
+  .footer .brand { display: inline-flex; align-items: center; gap: 12px; margin: 0; color: var(--white); }
+  .footer .brand-crest { width: auto; height: 50px; flex: none; object-fit: contain; }
+  .footer .brand-divider { width: 1px; height: 36px; flex: none; background: currentColor; opacity: .48; }
+  .footer .brand-text { display: flex; flex-direction: row; align-items: center; gap: 10px; line-height: 1; }
+  .footer .brand-text strong { color: currentColor; font-family: var(--font-body); font-size: clamp(1.55rem, 2vw, 1.9rem); font-weight: 800; letter-spacing: -.06em; white-space: nowrap; }
+  .footer .brand-text small { margin: 0; color: #bfcee5; font-size: .55rem; font-weight: 800; letter-spacing: .03em; line-height: 1.15; text-transform: uppercase; }
+  .footer-group { min-width: 0; }
+  .footer-group h2 { margin: 4px 0 8px; color: #a9c5ff; font-size: .75rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+  .footer-group ul { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
+  .footer-group li { min-width: 0; margin: 0; color: #e0e8f5; font-size: .82rem; }
+  .footer-group a { display: flex; min-height: 44px; align-items: center; color: inherit; line-height: 1.35; overflow-wrap: anywhere; transition: none; }
+  .footer-group a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+  .footer-group a:focus-visible { outline: 2px solid #c5d6f5; outline-offset: 2px; }
+  .footer-group address { display: flex; min-height: 44px; align-items: center; color: #c3d0e4; font-size: .78rem; font-style: normal; line-height: 1.45; }
+  .footer-bottom { padding-top: 13px; border-top: 1px solid rgb(255 255 255 / 18%); color: #b7c5dd; font-size: .72rem; line-height: 1.5; }
+  @media (max-width: 1150px) {
+    .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
+    .footer-brand-block { grid-column: 1 / -1; }
+  }
+  @media (max-width: 600px) {
+    .footer { padding-top: 30px; }
+    .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; padding-bottom: 20px; }
+    .footer-brand-block { grid-column: 1 / -1; margin-bottom: 3px; }
+    .footer .brand { gap: 9px; }
+    .footer .brand-crest { height: 44px; }
+    .footer .brand-divider { height: 32px; }
+    .footer .brand-text { gap: 7px; }
+    .footer .brand-text strong { font-size: 1.45rem; }
+    .footer .brand-text small { font-size: .48rem; }
+    .footer-group h2 { margin-bottom: 6px; }
+    .footer-group li { font-size: .78rem; }
+    .footer-group a, .footer-group address { min-height: 44px; }
+    .footer-contact li:first-child a { max-width: 100%; }
+  }
+</style>

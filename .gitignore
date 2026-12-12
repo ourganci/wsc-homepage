@@ -1,5 +1,7 @@
 node_modules/
 dist/
+screenshots/
+artifacts/
 .astro/
 .env
 .env.*

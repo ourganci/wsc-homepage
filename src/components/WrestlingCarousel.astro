@@ -1,0 +1,345 @@
+---
+const cards = [
+  {
+    number: '01',
+    title: 'Athletik & Technik',
+    description: 'Kraft, Schnelligkeit und Beweglichkeit verbinden sich mit präziser Technik – für vielseitige Bewegung und kluge Aktionen auf der Matte.',
+    image: `${import.meta.env.BASE_URL}/images/erwachsene.webp`,
+    alt: 'Erwachsene trainieren gemeinsam eine Ringtechnik',
+    position: 'center',
+  },
+  {
+    number: '02',
+    title: 'Ausdauer & Koordination',
+    description: 'In intensiven Situationen den Überblick behalten, das Gleichgewicht finden und Bewegungen kontrolliert miteinander verbinden.',
+    image: `${import.meta.env.BASE_URL}/images/kinder.webp`,
+    alt: 'Kinder üben gemeinsam Bewegungsabläufe im Ringertraining',
+    position: 'center',
+  },
+  {
+    number: '03',
+    title: 'Disziplin & Willensstärke',
+    description: 'Herausforderungen annehmen, Rückschläge bewältigen und mit Ausdauer Schritt für Schritt an sich arbeiten.',
+    image: `${import.meta.env.BASE_URL}/images/finalkampf-wide.webp`,
+    alt: 'Zwei Ringer treten konzentriert im Wettkampf gegeneinander an',
+    position: 'center',
+  },
+  {
+    number: '04',
+    title: 'Respekt & Gemeinschaft',
+    description: 'Miteinander trainieren, voneinander lernen und Verantwortung füreinander übernehmen – auf und neben der Matte.',
+    image: `${import.meta.env.BASE_URL}/images/verein.webp`,
+    alt: 'Das WSC-Team steht nach dem Training gemeinsam auf der Matte',
+    position: 'center',
+  },
+];
+---
+
+<section class="wrestling-values" id="wrestling-values" aria-labelledby="wrestling-values-title" data-carousel>
+  <div class="container">
+    <header class="values-heading">
+      <div>
+        <span class="eyebrow">Die Vielseitigkeit des Ringsports</span>
+        <h2 id="wrestling-values-title">Mehr als ein Zweikampf.</h2>
+      </div>
+      <p>Ringen verbindet körperliche Leistungsfähigkeit, technisches Können und mentale Stärke. Eine Sportart, die den ganzen Menschen fordert und fördert.</p>
+    </header>
+
+    <div class="values-stage" data-stage aria-label="Vier Facetten des Ringsports">
+      <div class="values-track" data-track>
+        {cards.map((card, index) => (
+          <article
+            class="value-card"
+            data-card
+            data-index={index}
+          >
+            <img src={card.image} alt={card.alt} loading={index < 2 ? 'eager' : 'lazy'} width="1672" height="941" style={`object-position:${card.position}`} />
+            <div class="value-card-shade"></div>
+            <span class="value-card-number">{card.number} <span>/ 04</span></span>
+            <div class="value-card-copy">
+              <h3>{card.title}</h3>
+              <p>{card.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="values-controls">
+      <button class="carousel-nav-button" type="button" data-prev aria-label="Vorherige Karte" disabled>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M18 12H6m5-5-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+      <p class="values-position" aria-live="polite" aria-atomic="true"><span data-current>01</span><span aria-hidden="true"> / </span><span class="visually-hidden">von</span><span>04</span></p>
+      <button class="carousel-nav-button" type="button" data-next aria-label="Nächste Karte">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 12h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const carousels = document.querySelectorAll<HTMLElement>('[data-carousel]');
+
+  carousels.forEach((carousel) => {
+    const stage = carousel.querySelector<HTMLElement>('[data-stage]');
+    const cards = Array.from(carousel.querySelectorAll<HTMLElement>('[data-card]'));
+    const previous = carousel.querySelector<HTMLButtonElement>('[data-prev]');
+    const next = carousel.querySelector<HTMLButtonElement>('[data-next]');
+    const currentLabel = carousel.querySelector<HTMLElement>('[data-current]');
+    if (!stage || !previous || !next || !currentLabel || cards.length !== 4) return;
+
+    let active = 0;
+    let pointerStart: { x: number; y: number; id: number } | null = null;
+    let dragged = false;
+    let suppressClick = false;
+
+    const render = () => {
+      cards.forEach((card, index) => {
+        const offset = index - active;
+        card.dataset.offset = String(offset);
+        card.dataset.position = offset === 0 ? 'active' : Math.abs(offset) === 1 ? 'near' : 'far';
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `${String(index + 1).padStart(2, '0')} von 04: ${card.querySelector('h3')?.textContent}. Karte aktivieren.`);
+        card.setAttribute('aria-pressed', String(offset === 0));
+        card.tabIndex = Math.abs(offset) <= 1 ? 0 : -1;
+        card.setAttribute('aria-hidden', String(Math.abs(offset) > 1));
+      });
+      currentLabel.textContent = String(active + 1).padStart(2, '0');
+      previous.disabled = active === 0;
+      next.disabled = active === cards.length - 1;
+    };
+
+    const goTo = (index: number) => {
+      active = Math.max(0, Math.min(cards.length - 1, index));
+      render();
+    };
+
+    previous.addEventListener('click', () => goTo(active - 1));
+    next.addEventListener('click', () => goTo(active + 1));
+
+    cards.forEach((card, index) => {
+      card.addEventListener('click', () => {
+        if (suppressClick) { suppressClick = false; return; }
+        goTo(index);
+      });
+    });
+
+    stage.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); goTo(active - 1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); goTo(active + 1); }
+      if ((event.key === 'Enter' || event.key === ' ') && event.target instanceof HTMLElement && event.target.matches('[data-card]')) {
+        event.preventDefault();
+        goTo(Number(event.target.dataset.index));
+      }
+    });
+
+    stage.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      pointerStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
+      dragged = false;
+    });
+
+    stage.addEventListener('pointermove', (event) => {
+      if (!pointerStart || event.pointerId !== pointerStart.id) return;
+      const dx = event.clientX - pointerStart.x;
+      const dy = event.clientY - pointerStart.y;
+      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.25) dragged = true;
+    });
+
+    const finishPointer = (event: PointerEvent) => {
+      if (!pointerStart || event.pointerId !== pointerStart.id) return;
+      const dx = event.clientX - pointerStart.x;
+      const dy = event.clientY - pointerStart.y;
+      const movedHorizontally = Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.25;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        goTo(active + (dx < 0 ? 1 : -1));
+      }
+      if (dragged || movedHorizontally) {
+        suppressClick = true;
+        window.setTimeout(() => { suppressClick = false; }, 0);
+      }
+      pointerStart = null;
+      dragged = false;
+    };
+    stage.addEventListener('pointerup', finishPointer);
+    stage.addEventListener('pointercancel', () => { pointerStart = null; dragged = false; });
+
+    stage.addEventListener('click', (event) => {
+      if (!dragged) return;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+
+    carousel.dataset.enhanced = 'true';
+    render();
+  });
+</script>
+
+<style>
+  .wrestling-values {
+    overflow: clip;
+    padding-block: clamp(28px, 3.2vw, 44px);
+    background: #edf2f8;
+    color: var(--navy-brand);
+  }
+
+  .values-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, .7fr);
+    align-items: end;
+    gap: clamp(20px, 4vw, 60px);
+    margin-bottom: clamp(18px, 2.4vw, 30px);
+  }
+
+  .values-heading .eyebrow { color: #355f9d; }
+  .values-heading h2 {
+    margin: 12px 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+    line-height: .9;
+    letter-spacing: -.025em;
+    text-transform: uppercase;
+  }
+  .values-heading > p {
+    max-width: 470px;
+    margin: 0 0 3px;
+    color: #4a5b74;
+    font-size: clamp(.92rem, 1.05vw, 1.02rem);
+    line-height: 1.65;
+  }
+
+  .values-stage {
+    position: relative;
+    height: clamp(370px, min(28vw, 48svh), 410px);
+    perspective: 1200px;
+    perspective-origin: 50% 46%;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .values-track { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+  .value-card {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: clamp(290px, 22vw, 320px);
+    height: 100%;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #102a50;
+    color: white;
+    box-shadow: 0 7px 19px rgb(6 21 51 / 10%);
+    transform: translateX(-50%);
+    transform-origin: center center;
+    transition: transform 620ms var(--motion-ease), opacity 450ms var(--motion-ease), filter 450ms var(--motion-ease), box-shadow 450ms var(--motion-ease);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .value-card[data-position="active"] { z-index: 3; box-shadow: 0 11px 26px rgb(6 21 51 / 15%); cursor: grab; }
+  .value-card[data-position="near"] { z-index: 2; filter: saturate(.82); }
+  .value-card[data-position="far"] { z-index: 1; opacity: .7; filter: saturate(.6); }
+  .value-card[data-offset="-1"] { transform: translateX(calc(-50% - clamp(180px, 23vw, 245px))) translateZ(-48px) rotateY(19deg) scale(.9); }
+  .value-card[data-offset="1"] { transform: translateX(calc(-50% + clamp(180px, 23vw, 245px))) translateZ(-48px) rotateY(-19deg) scale(.9); }
+  .value-card[data-offset="-2"] { transform: translateX(calc(-50% - clamp(180px, 23vw, 245px) - clamp(180px, 23vw, 245px))) translateZ(-96px) rotateY(29deg) scale(.76); }
+  .value-card[data-offset="2"] { transform: translateX(calc(-50% + clamp(180px, 23vw, 245px) + clamp(180px, 23vw, 245px))) translateZ(-96px) rotateY(-29deg) scale(.76); }
+  .value-card[data-offset="-3"] { transform: translateX(calc(-50% - clamp(180px, 23vw, 245px) - clamp(180px, 23vw, 245px) - clamp(180px, 23vw, 245px))) translateZ(-144px) rotateY(32deg) scale(.7); }
+  .value-card[data-offset="3"] { transform: translateX(calc(-50% + clamp(180px, 23vw, 245px) + clamp(180px, 23vw, 245px) + clamp(180px, 23vw, 245px))) translateZ(-144px) rotateY(-32deg) scale(.7); }
+  .values-stage:active .value-card[data-position="active"] { cursor: grabbing; }
+  .value-card img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .value-card-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(5 20 48 / 12%) 0%, transparent 36%, rgb(5 20 48 / 35%) 58%, rgb(5 20 48 / 93%) 100%); pointer-events: none; }
+  .value-card-number {
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    color: white;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .15em;
+  }
+  .value-card-number span { opacity: .7; }
+  .value-card-copy { position: absolute; right: 18px; bottom: 20px; left: 18px; pointer-events: none; }
+  .value-card h3 {
+    margin: 0 0 8px;
+    color: white;
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 2.6vw, 2.15rem);
+    font-weight: 800;
+    line-height: .95;
+    text-transform: uppercase;
+  }
+  .value-card p { margin: 0; max-width: 36ch; color: rgb(255 255 255 / 90%); font-size: .8rem; line-height: 1.5; }
+
+  [data-carousel]:not([data-enhanced="true"]) .values-stage { height: auto; perspective: none; }
+  [data-carousel]:not([data-enhanced="true"]) .values-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  [data-carousel]:not([data-enhanced="true"]) .value-card { position: relative; inset: auto; width: 100%; height: auto; min-height: 470px; transform: none; cursor: default; }
+  [data-carousel]:not([data-enhanced="true"]) .values-controls { display: none; }
+
+  .values-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: clamp(12px, 1.4vw, 18px); }
+  .carousel-nav-button {
+    display: inline-grid;
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 0;
+    box-sizing: border-box;
+    line-height: 1;
+    flex: 0 0 44px;
+    place-items: center;
+    border: 1px solid #aeb9ca;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--navy-brand);
+    cursor: pointer;
+    transition: color var(--motion-fast) var(--motion-ease), background var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease), opacity var(--motion-fast) var(--motion-ease);
+  }
+  .carousel-nav-button svg { display: block; width: 18px; height: 18px; flex-shrink: 0; }
+  .carousel-nav-button:hover:not(:disabled) { border-color: var(--navy-brand); background: var(--navy-brand); color: white; }
+  .carousel-nav-button:disabled { opacity: .38; cursor: default; }
+  .values-position { width: 6ch; flex: 0 0 6ch; margin: 0; color: var(--navy-brand); font-size: .8rem; font-variant-numeric: tabular-nums; font-weight: 800; letter-spacing: .11em; text-align: center; white-space: nowrap; }
+  .values-position [data-current] { color: #315f9f; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+  @media (max-width: 1100px) {
+    .wrestling-values { padding-block: clamp(26px, 3.2vw, 36px); }
+    .values-heading { gap: clamp(18px, 3vw, 40px); margin-bottom: 20px; }
+    .values-heading h2 { font-size: clamp(2.5rem, 5vw, 4rem); }
+    .values-stage { height: clamp(310px, min(38vw, 48svh), 340px); }
+    .value-card { width: clamp(240px, 31vw, 260px); }
+    .value-card[data-offset="-1"] { transform: translateX(calc(-50% - clamp(175px, 25vw, 220px))) translateZ(-38px) rotateY(17deg) scale(.9); }
+    .value-card[data-offset="1"] { transform: translateX(calc(-50% + clamp(175px, 25vw, 220px))) translateZ(-38px) rotateY(-17deg) scale(.9); }
+    .value-card[data-offset="-2"] { transform: translateX(calc(-50% - clamp(175px, 25vw, 220px) - clamp(175px, 25vw, 220px))) translateZ(-76px) rotateY(26deg) scale(.76); }
+    .value-card[data-offset="2"] { transform: translateX(calc(-50% + clamp(175px, 25vw, 220px) + clamp(175px, 25vw, 220px))) translateZ(-76px) rotateY(-26deg) scale(.76); }
+    .value-card[data-offset="-3"] { transform: translateX(calc(-50% - 175px - 175px - 175px)) translateZ(-114px) rotateY(30deg) scale(.7); }
+    .value-card[data-offset="3"] { transform: translateX(calc(-50% + 175px + 175px + 175px)) translateZ(-114px) rotateY(-30deg) scale(.7); }
+  }
+
+  @media (max-width: 800px) {
+    .values-heading { grid-template-columns: 1fr; gap: 12px; margin-bottom: 20px; }
+    .values-heading h2 { font-size: clamp(2.4rem, 5vw, 3.4rem); }
+    .values-heading > p { max-width: 620px; }
+    [data-carousel]:not([data-enhanced="true"]) .values-track { gap: 14px; }
+    [data-carousel]:not([data-enhanced="true"]) .value-card { min-height: 400px; }
+  }
+  @media (max-width: 600px) {
+    .wrestling-values { padding-block: clamp(24px, 6vw, 34px); }
+    .values-heading h2 { max-width: 13ch; font-size: clamp(2.35rem, 9.5vw, 3.35rem); }
+    .values-heading > p { font-size: .88rem; line-height: 1.55; }
+    .values-heading { margin-bottom: 16px; }
+    .values-stage { height: clamp(300px, min(82vw, 42svh), 330px); min-height: 0; margin-inline: calc(-1 * var(--gutter)); }
+    .value-card { width: clamp(220px, 64vw, 250px); }
+    .value-card[data-offset="-1"] { transform: translateX(calc(-50% - clamp(145px, 54vw, 215px))) translateZ(-30px) rotateY(13deg) scale(.92); }
+    .value-card[data-offset="1"] { transform: translateX(calc(-50% + clamp(145px, 54vw, 215px))) translateZ(-30px) rotateY(-13deg) scale(.92); }
+    .value-card[data-offset="-2"] { transform: translateX(calc(-50% - clamp(145px, 54vw, 215px) - clamp(145px, 54vw, 215px))) translateZ(-60px) rotateY(21deg) scale(.8); }
+    .value-card[data-offset="2"] { transform: translateX(calc(-50% + clamp(145px, 54vw, 215px) + clamp(145px, 54vw, 215px))) translateZ(-60px) rotateY(-21deg) scale(.8); }
+    .value-card[data-offset="-3"] { transform: translateX(calc(-50% - clamp(145px, 54vw, 215px) - clamp(145px, 54vw, 215px) - clamp(145px, 54vw, 215px))) translateZ(-90px) rotateY(28deg) scale(.74); }
+    .value-card[data-offset="3"] { transform: translateX(calc(-50% + clamp(145px, 54vw, 215px) + clamp(145px, 54vw, 215px) + clamp(145px, 54vw, 215px))) translateZ(-90px) rotateY(-28deg) scale(.74); }
+    .value-card[data-position="far"] { opacity: .54; }
+    .value-card-number { top: 13px; left: 15px; }
+    .value-card-copy { right: 15px; bottom: 16px; left: 15px; }
+    .value-card h3 { font-size: clamp(1.45rem, 6.2vw, 1.8rem); margin-bottom: 6px; }
+    .value-card p { font-size: .78rem; line-height: 1.45; }
+    [data-carousel]:not([data-enhanced="true"]) .values-track { grid-template-columns: 1fr; }
+    [data-carousel]:not([data-enhanced="true"]) .value-card { min-height: 440px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .value-card, .carousel-nav-button { transition: none; }
+  }
+</style>

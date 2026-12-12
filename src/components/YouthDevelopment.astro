@@ -1,0 +1,122 @@
+---
+const stages = [
+  { number: '01', title: 'Entdecken', text: 'Freude an Bewegung und erste Erfahrungen auf der Ringermatte sammeln.' },
+  { number: '02', title: 'Lernen', text: 'Spielerisch sportliche Grundlagen und erste Ringtechniken entwickeln.' },
+  { number: '03', title: 'Entwickeln', text: 'Fähigkeiten vertiefen, Selbstvertrauen aufbauen und eigene Fortschritte erleben.' },
+  { number: '04', title: 'Wettkampf', text: 'Bei Interesse und entsprechender Vorbereitung erste Wettkampferfahrungen sammeln.', optional: true },
+];
+---
+
+<section class="youth section" id="nachwuchs" aria-labelledby="youth-heading">
+  <div class="container">
+    <header class="youth-header">
+      <span class="eyebrow">Unser Nachwuchs. Unsere Zukunft.</span>
+      <h2 class="h2" id="youth-heading">KINDER BEGEISTERN.<br /><span>PERSÖNLICHKEITEN STÄRKEN.</span></h2>
+      <p class="youth-intro">Wir möchten Kinder und Jugendliche für Bewegung und den Ringsport begeistern. Mit altersgerechtem Training, sportlicher Erfahrung und pädagogischer Kompetenz begleiten wir sie in ihrer individuellen Entwicklung.</p>
+    </header>
+
+    <div class="youth-editorial">
+      <figure class="youth-photo" data-reveal="right">
+        <img src={`${import.meta.env.BASE_URL}/images/kinder.webp`} alt="Zwei junge Ringer üben gemeinsam einen Griff auf der Matte" loading="lazy" width="1672" height="941" />
+        <figcaption><span>Gemeinsam lernen</span><span>Bewegung · Technik · Miteinander</span></figcaption>
+      </figure>
+      <article class="youth-block sport" data-reveal="up" style="--reveal-order: 1">
+        <span class="youth-index">01 / SPORTLICH</span>
+        <h3>Stark auf der Matte.</h3>
+        <p>Kraft, Ausdauer, Koordination und Ringtechnik bilden die Grundlage einer vielseitigen körperlichen Ausbildung.</p>
+      </article>
+      <article class="youth-block personal" data-reveal="up" style="--reveal-order: 2">
+        <span class="youth-index">02 / PERSÖNLICH</span>
+        <h3>Wachsen an Herausforderungen.</h3>
+        <p>Kinder lernen, Herausforderungen anzunehmen, Vertrauen in ihre Fähigkeiten zu entwickeln und mit Ausdauer an ihren Zielen zu arbeiten.</p>
+      </article>
+      <article class="youth-block social" data-reveal="up" style="--reveal-order: 3">
+        <span class="youth-index">03 / MITEINANDER</span>
+        <h3>Respekt gehört dazu.</h3>
+        <p>Respekt, Fairness, Verantwortung und gegenseitige Unterstützung sind feste Bestandteile unseres Trainings.</p>
+      </article>
+      <aside class="youth-approach" data-reveal="left">
+        <span class="youth-index">PÄDAGOGISCH BEGLEITET</span>
+        <p>Wir berücksichtigen das Alter, die individuellen Fähigkeiten und den Entwicklungsstand jedes Kindes.</p>
+      </aside>
+    </div>
+
+    <div class="youth-pathway" aria-labelledby="pathway-heading">
+      <div class="pathway-heading"><span class="eyebrow">Schritt für Schritt</span><h3 id="pathway-heading">EIN WEG, DER MITWÄCHST.</h3></div>
+      <ol class="pathway-list">
+        {stages.map((stage) => <li class:list={{ optional: stage.optional }}><span class="pathway-marker" aria-hidden="true"></span><div class="pathway-copy"><span class="pathway-number">{stage.number}</span><h4>{stage.title}</h4>{stage.optional && <span class="pathway-optional">Bei Interesse</span>}<p>{stage.text}</p></div></li>)}
+      </ol>
+      <p class="pathway-note">Jedes Kind entwickelt sich in seinem eigenen Tempo. Die Teilnahme an Wettkämpfen ist freiwillig.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .youth { background: var(--white); }
+  .youth-header { max-width: 930px; margin-bottom: clamp(30px, 4vw, 52px); }
+  .youth-header .eyebrow, .pathway-heading .eyebrow { color: var(--blue); }
+  .youth-header h2 { margin: 12px 0 16px; max-width: 900px; font-size: clamp(2.4rem, 5vw, 4.65rem); line-height: .96; }
+  .youth-header h2 span { color: var(--navy); }
+  .youth-intro { max-width: 700px; margin: 0; color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.125rem); line-height: 1.65; }
+  .youth-editorial { display: grid; grid-template-columns: 1.17fr .83fr 1fr; grid-template-rows: auto auto; gap: 0 clamp(20px, 3vw, 42px); align-items: stretch; }
+  .youth-photo { position: relative; grid-column: 1; grid-row: 1 / span 2; min-width: 0; margin: 0; align-self: stretch; }
+  .youth-photo img { display: block; width: 100%; height: 100%; min-height: 390px; max-height: 520px; object-fit: cover; object-position: center; }
+  .youth-photo figcaption { display: flex; justify-content: space-between; gap: 12px; padding-top: 11px; color: var(--muted); font-size: .72rem; }
+  .youth-photo figcaption span:first-child { color: var(--navy); font-weight: 700; }
+  .youth-block { min-width: 0; padding: 21px 0 23px; border-top: 1px solid var(--line); }
+  .youth-block.sport { grid-column: 2; grid-row: 1; }
+  .youth-block.personal { grid-column: 3; grid-row: 1; }
+  .youth-block.social { grid-column: 2; grid-row: 2; }
+  .youth-index { display: block; color: var(--blue); font-size: .66rem; font-weight: 750; letter-spacing: .12em; }
+  .youth-block h3 { margin: 17px 0 9px; color: var(--navy); font-family: var(--font-display); font-size: clamp(1.65rem, 2.4vw, 2.25rem); font-weight: 700; line-height: 1; text-transform: uppercase; }
+  .youth-block p, .youth-approach p { margin: 0; color: var(--ink); font-size: .94rem; line-height: 1.6; }
+  .youth-approach { grid-column: 3; grid-row: 2; align-self: center; padding: 22px 24px; background: var(--off-blue); border-left: 3px solid var(--blue); }
+  .youth-approach p { margin-top: 12px; font-size: 1rem; font-weight: 600; }
+  .youth-pathway { margin-top: clamp(44px, 6vw, 74px); padding-top: 28px; border-top: 1px solid var(--line); }
+  .pathway-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 25px; }
+  .pathway-heading h3 { margin: 0; color: var(--navy); font-family: var(--font-display); font-size: clamp(1.55rem, 2.4vw, 2.1rem); line-height: 1; }
+  .pathway-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; }
+  .pathway-list li { position: relative; min-width: 0; padding: 17px 20px 8px 0; }
+  .pathway-list li::before { position: absolute; top: 0; right: 0; left: 0; height: 2px; background: var(--blue); content: ''; }
+  .pathway-list li:nth-last-child(2)::before { background: repeating-linear-gradient(90deg, var(--blue) 0 6px, transparent 6px 11px); }
+  .pathway-marker { position: absolute; top: -4px; left: 0; width: 10px; height: 10px; border: 2px solid var(--blue); border-radius: 50%; background: var(--blue); }
+  .pathway-list li.optional .pathway-marker { background: var(--white); }
+  .pathway-copy { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 11px; }
+  .pathway-number { color: var(--blue); font-size: .75rem; font-weight: 750; }
+  .pathway-list h4 { margin: 0 0 7px; color: var(--navy); font-family: var(--font-display); font-size: 1.5rem; line-height: 1; text-transform: uppercase; }
+  .pathway-list p { grid-column: 2; max-width: 235px; margin: 0; color: var(--muted); font-size: .84rem; line-height: 1.5; }
+  .pathway-optional { grid-column: 2; margin: -4px 0 6px; color: var(--blue); font-size: .67rem; font-weight: 700; }
+  .pathway-note { margin: 22px 0 0; color: var(--muted); font-size: .82rem; }
+  @media (max-width: 850px) {
+    .youth-editorial { grid-template-columns: 1.05fr .95fr; gap: 0 25px; }
+    .youth-photo { grid-row: 1 / span 3; }
+    .youth-block.sport { grid-column: 2; grid-row: 1; }
+    .youth-block.personal { grid-column: 2; grid-row: 2; }
+    .youth-block.social { grid-column: 2; grid-row: 3; }
+    .youth-approach { grid-column: 1 / -1; grid-row: 4; margin-top: 22px; }
+    .pathway-list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .pathway-list li { padding: 0 0 20px 30px; }
+    .pathway-list li::before { top: 8px; bottom: -1px; left: 4px; width: 2px; height: auto; background: var(--blue); }
+    .pathway-list li:nth-last-child(2)::before { background: repeating-linear-gradient(180deg, var(--blue) 0 6px, transparent 6px 11px); }
+    .pathway-list li:last-child::before { display: none; }
+    .pathway-marker { top: 2px; left: 0; width: 10px; height: 10px; }
+    .pathway-copy { grid-template-columns: 28px minmax(0, 1fr); column-gap: 8px; }
+    .pathway-list h4 { margin-bottom: 5px; }
+    .pathway-list p { grid-column: 2; max-width: 38ch; }
+    .pathway-optional { margin: -2px 0 5px; }
+  }
+  @media (max-width: 600px) {
+    .youth-header h2 { font-size: clamp(2.05rem, 9.5vw, 3rem); }
+    .youth-editorial { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .youth-photo { grid-column: 1; grid-row: 1; margin-bottom: 18px; }
+    .youth-photo img { height: auto; min-height: 0; max-height: none; aspect-ratio: 1.35; }
+    .youth-photo figcaption { flex-wrap: wrap; }
+    .youth-block.sport, .youth-block.personal, .youth-block.social { grid-column: 1; grid-row: auto; padding: 17px 0; }
+    .youth-block h3 { margin-top: 10px; }
+    .youth-approach { grid-column: 1; grid-row: auto; margin-top: 10px; padding: 18px; }
+    .pathway-heading { display: block; }
+    .pathway-heading h3 { margin-top: 8px; }
+    .pathway-list li { padding-bottom: 16px; }
+    .pathway-note { margin-top: 14px; }
+  }
+</style>

@@ -1,0 +1,135 @@
+---
+const strengths = [
+  {
+    title: 'Sportliche Erfahrung',
+    description: 'Langjährige Trainings- und Wettkampferfahrung auf nationaler und internationaler Ebene fließt in unsere sportliche Ausbildung ein.',
+  },
+  {
+    title: 'Pädagogische Kompetenz',
+    description: 'Wir verbinden sportliches Training mit altersgerechter Förderung und unterstützen insbesondere Kinder und Jugendliche in ihrer persönlichen und sozialen Entwicklung.',
+  },
+  {
+    title: 'Ehrenamtliches Engagement',
+    description: 'Hinter unserem Sport steht eine Gemeinschaft engagierter Menschen, die mit unterschiedlichen Fähigkeiten Verantwortung übernehmen und unseren Verein aktiv mitgestalten.',
+  },
+  {
+    title: 'Offenheit & Entwicklung',
+    description: 'Vom Anfänger bis zum erfahrenen Sportler – wir bieten Raum für individuelle Entwicklung, gemeinsame Ziele und neue sportliche Herausforderungen.',
+  },
+];
+---
+
+<section class="distinctions" id="profil" aria-labelledby="distinctions-heading">
+  <div class="container distinctions-grid">
+    <div class="distinctions-intro" data-reveal="left">
+      <span class="eyebrow distinctions-eyebrow">Was uns auszeichnet</span>
+      <h2 class="distinctions-heading" id="distinctions-heading">ERFAHRUNG.<br />KOMPETENZ.<br /><span>ENGAGEMENT.</span></h2>
+      <div class="distinctions-lead">
+        <p>Der WSC Mainz vereint Menschen mit unterschiedlichen Erfahrungen, Fähigkeiten und Stärken. Sportliches Fachwissen, pädagogische Kompetenz und ehrenamtliches Engagement bilden das Fundament unserer Vereinsarbeit.</p>
+        <p>Gemeinsam schaffen wir die Voraussetzungen für eine fundierte sportliche Ausbildung, eine nachhaltige Nachwuchsförderung und ein lebendiges Vereinsleben.</p>
+      </div>
+    </div>
+
+    <div class="strengths" aria-label="Unsere Stärken">
+      {strengths.map((strength, index) => (
+        <article class="strength" data-reveal="right" style={`--reveal-order: ${index}`}>
+          <span class="strength-index" aria-hidden="true">0{index + 1}</span>
+          <div>
+            <h3>{strength.title}</h3>
+            <p>{strength.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .distinctions {
+    overflow: clip;
+    padding-block: var(--section-space);
+    background: var(--navy-brand);
+    color: var(--white);
+  }
+
+  .distinctions-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: center;
+    column-gap: clamp(44px, 7vw, 100px);
+    row-gap: 48px;
+  }
+
+  .distinctions-intro { max-width: 560px; }
+  .distinctions-eyebrow { margin-bottom: 20px; color: #b7c9ed; }
+
+  .distinctions-heading {
+    margin: 0 0 28px;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 5.7vw, 6.25rem);
+    font-weight: 900;
+    line-height: .88;
+    letter-spacing: -.025em;
+  }
+
+  .distinctions-heading span { color: #9eb9e9; }
+
+  .distinctions-lead {
+    max-width: 500px;
+    color: #e0e7f2;
+    font-size: clamp(.98rem, 1.1vw, 1.0625rem);
+    line-height: 1.75;
+  }
+
+  .distinctions-lead p { margin: 0 0 15px; }
+  .strengths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 52px); }
+
+  .strength {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    align-content: start;
+    gap: 12px;
+    min-width: 0;
+    padding: 21px 0 26px;
+    border-top: 1px solid rgb(255 255 255 / 28%);
+  }
+
+  .strength-index {
+    padding-top: 5px;
+    color: #9eb9e9;
+    font-size: .625rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+  }
+
+  .strength h3 {
+    margin: 0 0 9px;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.2vw, 2rem);
+    font-weight: 800;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .strength p { max-width: 34ch; margin: 0; color: #d3ddec; font-size: .875rem; line-height: 1.65; }
+
+  @media (max-width: 900px) {
+    .distinctions-grid { grid-template-columns: minmax(0, 1fr); align-items: start; row-gap: 34px; }
+    .distinctions-intro { max-width: 720px; }
+    .distinctions-heading { font-size: clamp(3.4rem, 8vw, 5rem); }
+    .distinctions-lead { max-width: 680px; }
+  }
+
+  @media (max-width: 600px) {
+    .distinctions { padding-block: clamp(64px, 17vw, 84px); }
+    .distinctions-grid { row-gap: 26px; }
+    .distinctions-heading { margin-bottom: 22px; font-size: clamp(2.85rem, 11vw, 4rem); }
+    .distinctions-lead { font-size: .9375rem; line-height: 1.68; }
+    .distinctions-lead p { margin-bottom: 12px; }
+    .strengths { grid-template-columns: minmax(0, 1fr); }
+    .strength { padding-block: 17px 19px; }
+    .strength h3 { font-size: 1.55rem; }
+  }
+</style>

@@ -1,16 +1,18 @@
 ---
 import { club } from '../data/club';
-const isHome = Astro.url.pathname === '/';
-const homeLink = (fragment: string) => isHome ? fragment : `/${fragment}`;
+const base = import.meta.env.BASE_URL;
+const isHome = Astro.url.pathname === base || Astro.url.pathname === `${base}index.html`;
+const homeLink = (fragment: string) => isHome ? fragment : `${base}${fragment}`;
 ---
 <header class="site-header"><div class="container header-inner">
-  <a class="brand" href={homeLink('#start')} aria-label={`${club.name} – zur Startseite`}><svg class="brand-wrestlers" viewBox="0 0 84 64" aria-hidden="true"><circle cx="35" cy="9" r="5"/><circle cx="49" cy="9" r="5"/><path d="M34 17c-7 2-12 7-15 14l-8 9 4 4 12-9 7-8 5 5-8 9-8 16h7l11-13 8 9 5-3-7-13 8-8 7 10 7-2-9-15c-4-7-10-10-16-10l-7 6-7-1z"/><path d="M39 18c3 5 8 6 13 1M15 43 7 56h7l9-11m45 0 9 11h-7l-9-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-divider"></span><span class="brand-text"><strong>{club.name}</strong><small>WRESTLING<br/>SPORT CLUB</small></span></a>
-  <nav id="navigation" class="nav" aria-label="Hauptnavigation"><a class={isHome ? 'active' : undefined} href={homeLink('#start')}>Start</a><a href={homeLink('#verein')}>Verein</a><a href={homeLink('#angebote')}>Training</a><a href={homeLink('#team')}>Trainer</a><a href={homeLink('#aktuelles')}>Aktuelles</a><a href={homeLink('#kontakt')}>Kontakt</a></nav>
+  <a class="brand" href={homeLink('#start')} aria-label={`${club.name} – zur Startseite`}><img class="brand-crest" src={`${import.meta.env.BASE_URL}/images/brand/wsc-mainz-crest.webp`} width="1306" height="1497" alt="" fetchpriority="high" /><span class="brand-divider"></span><span class="brand-text"><strong>{club.name}</strong><small>WRESTLING<br/>SPORT CLUB</small></span></a>
+  <nav id="navigation" class="nav" aria-label="Hauptnavigation"><a class={isHome ? 'active' : undefined} href={homeLink('#start')}>Start</a><a href={homeLink('#verein')}>Verein</a><a href={homeLink('#angebote')}>Training</a><a href={homeLink('#team')}>Trainer</a><a href={homeLink('#mannschaft')}>Mannschaft</a><a href={homeLink('#kontakt')}>Kontakt</a></nav>
   <a class="btn btn-primary header-cta" href={homeLink('#kontakt')}>Probetraining</a><button class="menu-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navigation">☰</button>
 </div></header>
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
   const nav = document.querySelector<HTMLElement>('.nav');
+  if (toggle && nav) toggle.closest('.site-header')?.setAttribute('data-menu-ready', '');
   toggle?.addEventListener('click', () => {
     const open = nav?.classList.toggle('open') ?? false;
     toggle.setAttribute('aria-expanded', String(open));
