@@ -1,7 +1,8 @@
 ---
 import { club } from '../data/club';
-const isHome = Astro.url.pathname === '/';
-const homeLink = (fragment: string) => isHome ? fragment : `/${fragment}`;
+const base = import.meta.env.BASE_URL;
+const isHome = Astro.url.pathname === base || Astro.url.pathname === `${base}index.html`;
+const homeLink = (fragment: string) => isHome ? fragment : `${base}${fragment}`;
 ---
 
 <footer class="footer"><div class="container">
