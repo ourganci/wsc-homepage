@@ -1,0 +1,62 @@
+---
+import { club } from '../data/club';
+---
+<section class="section coach-profile" id="team" aria-labelledby="coach-heading"><div class="container coach-layout">
+  <figure class="coach-art" data-reveal="left" aria-label="Typografische Komposition zu Ringsport und Pädagogik">
+    <span class="coach-art-label">Ringsport · Pädagogik</span>
+    <div class="coach-art-type" aria-hidden="true"><span>Ringen.</span><span>Lehren.</span><span>Begleiten.</span></div>
+  </figure>
+  <div class="coach-copy" data-reveal="right">
+    <span class="eyebrow">Unser Trainer</span>
+    <h2 class="h2" id="coach-heading">{club.trainers[0].name.toUpperCase()}</h2>
+    <p class="coach-role">Ringer. Trainer. Erziehungswissenschaftler.</p>
+    <div class="coach-bio"><p>Hakan Cakici verbindet langjährige Erfahrung im Ringsport mit fundierter pädagogischer Kompetenz. Als erfahrener Wettkampfsportler und studierter Erziehungswissenschaftler begleitet er die sportliche und persönliche Entwicklung unseres Nachwuchses.</p><p>Sein Trainingsansatz verbindet technische Ausbildung, vielseitige Bewegung und individuelle Förderung. Dabei steht die Freude am Sport ebenso im Mittelpunkt wie die Bereitschaft, zu lernen und sich weiterzuentwickeln.</p></div>
+    <dl class="coach-qualifications">
+      <div><dt>Sportliche Kompetenz</dt><dd>Langjährige Trainings- und Wettkampferfahrung.</dd></div>
+      <div><dt>Pädagogische Kompetenz</dt><dd>Bachelorabschluss in Erziehungswissenschaften.</dd></div>
+      <div><dt>Trainingsschwerpunkt</dt><dd>Kinder- und Jugendförderung.</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<style>
+  .coach-profile { background: var(--white); padding-block: clamp(64px, 7vw, 92px); }
+  .coach-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(34px, 6vw, 78px); }
+  .coach-art { position: relative; display: flex; min-height: 430px; flex-direction: column; justify-content: space-between; overflow: hidden; margin: 0; padding: 26px 28px 20px; background: var(--navy); color: var(--white); }
+  .coach-art::before { position: absolute; top: 16%; right: -15%; width: 75%; aspect-ratio: 1; border: 1px solid rgb(255 255 255 / 16%); border-radius: 50%; content: ''; }
+  .coach-art-label, .coach-art figcaption { position: relative; z-index: 1; color: #c9d8f3; font-size: .68rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+  .coach-art-type { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; font-family: var(--font-display); font-size: clamp(3.2rem, 6vw, 5.7rem); font-weight: 800; letter-spacing: -.025em; line-height: .78; text-transform: uppercase; }
+  .coach-art-type span:nth-child(2) { color: #9ebcf5; }
+  .coach-copy .h2 { margin: 12px 0 4px; font-size: clamp(3.2rem, 6vw, 5.8rem); line-height: .9; }
+  .coach-role { margin: 0 0 21px; color: var(--blue); font-family: var(--font-display); font-size: clamp(1.35rem, 2.2vw, 1.8rem); font-weight: 600; }
+  .coach-bio { max-width: 690px; color: var(--ink); font-size: .94rem; line-height: 1.65; }
+  .coach-bio p { margin: 0 0 12px; }
+  .coach-qualifications { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 23px 0 0; padding: 17px 0 0; border-top: 1px solid var(--line); }
+  .coach-qualifications div { min-width: 0; }
+  .coach-qualifications dt { margin-bottom: 5px; color: var(--blue); font-size: .67rem; font-weight: 800; letter-spacing: .08em; line-height: 1.35; text-transform: uppercase; }
+  .coach-qualifications dd { margin: 0; color: var(--navy); font-size: .8rem; line-height: 1.45; }
+
+  @media (max-width: 900px) {
+    .coach-qualifications { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 800px) {
+    .coach-layout { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 26px; }
+    .coach-art { min-height: 380px; padding: 20px; }
+    .coach-art-type { font-size: clamp(2.8rem, 7vw, 4rem); }
+    .coach-qualifications { grid-template-columns: 1fr; gap: 10px; }
+  }
+
+  @media (max-width: 600px) {
+    .coach-profile { padding-block: 54px; }
+    .coach-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .coach-art { min-height: 260px; padding: 18px; }
+    .coach-art::after { bottom: 28%; }
+    .coach-art-type { font-size: clamp(3rem, 15vw, 4.7rem); }
+    .coach-copy .h2 { font-size: clamp(3rem, 14vw, 4.3rem); }
+    .coach-role { margin-bottom: 17px; }
+    .coach-qualifications { grid-template-columns: 1fr; gap: 9px; margin-top: 18px; }
+    .coach-qualifications div { display: block; }
+    .coach-qualifications dt { margin: 0 0 3px; }
+  }
+</style>

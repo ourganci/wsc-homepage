@@ -1,0 +1,18 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import TrainingOffers from '../components/TrainingOffers.astro';
+import TrainingSchedule from '../components/TrainingSchedule.astro';
+import YouthDevelopment from '../components/YouthDevelopment.astro';
+import TrainerProfile from '../components/TrainerProfile.astro';
+import TrialTrainingCTA from '../components/TrialTrainingCTA.astro';
+import { club } from '../data/club';
+---
+<PageLayout title={`Ringertraining in Mainz | ${club.name}`} description="Entdecke das Ringertraining beim WSC Mainz e.V. – Trainingsangebote, Trainingszeiten, Nachwuchsförderung und Informationen zum Probetraining.">
+  <PageIntro eyebrow="Training" title="Dein Weg auf die Matte." description="Ringen verbindet Bewegung, Kraft, Technik und Gemeinschaft." />
+  <TrainingOffers heading="Finde dein Trainingsangebot." />
+  <TrainingSchedule />
+  <YouthDevelopment />
+  <TrainerProfile />
+  <TrialTrainingCTA />
+</PageLayout>

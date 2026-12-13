@@ -1,0 +1,193 @@
+---
+import { club } from '../data/club';
+---
+
+<section class="section club-history" id="geschichte" aria-labelledby="history-title">
+  <div class="container">
+    <header class="history-header" data-reveal="up">
+      <span class="eyebrow">Unsere Geschichte</span>
+      <h2 id="history-title">Aus Leidenschaft entstanden.<br />Für Gemeinschaft gegründet.</h2>
+    </header>
+
+    <div class="history-facts" aria-label="Vereinsgeschichte in Zahlen" data-reveal="up">
+      <div class="history-fact">
+        <strong>{club.foundingYear}</strong>
+        <span>Gründungsjahr</span>
+      </div>
+      <div class="history-fact">
+        <strong>20+</strong>
+        <span>Mitglieder im Gründungsjahr</span>
+      </div>
+    </div>
+
+    <div class="history-chapters">
+      <article class="history-chapter" aria-labelledby="history-founding" data-reveal="up">
+        <h3 id="history-founding">Unsere Gründung</h3>
+        <div class="history-copy">
+          <p>Der WSC Mainz e.V. wurde {club.foundingYear} von sportbegeisterten Freunden und Wegbegleitern gegründet. Unsere gemeinsame Idee: den Ringsport in Mainz für Menschen unterschiedlicher Altersgruppen und sportlicher Erfahrungsstufen zugänglich zu machen.</p>
+          <p>Als breitensportorientierter Verein verbinden wir qualifiziertes Training mit Freude an der Bewegung, individueller Entwicklung und Gemeinschaft.</p>
+        </div>
+      </article>
+
+      <article class="history-chapter" aria-labelledby="history-first-steps" data-reveal="up">
+        <h3 id="history-first-steps">Die ersten Schritte</h3>
+        <div class="history-copy">
+          <p>Bereits im Gründungsjahr wuchs unser Verein auf mehr als 20 Mitglieder. Besonders unser Kinder- und Jugendtraining stößt auf große Resonanz.</p>
+          <p>Die kontinuierliche technische und athletische Entwicklung unserer Nachwuchssportler bestärkt uns darin, den Verein verantwortungsvoll und nachhaltig weiterzuentwickeln.</p>
+        </div>
+      </article>
+
+      <article class="history-chapter" aria-labelledby="history-future" data-reveal="up">
+        <h3 id="history-future">Gemeinsam in die Zukunft</h3>
+        <div class="history-copy">
+          <p>Wir möchten unsere Trainingsangebote für Jugendliche und Erwachsene erweitern und einen Ort für Fitness, sportlichen Ausgleich und gemeinschaftlichen Erfahrungsaustausch schaffen.</p>
+          <p>Unsere Nachwuchssportler wollen wir außerdem behutsam an den Wettkampfsport heranführen und ihnen durch geeignete Einsteigerturniere erste Wettkampferfahrungen ermöglichen.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .club-history {
+    padding-block: clamp(36px, 5vw, 64px);
+    background: var(--off);
+  }
+
+  .history-header {
+    max-width: 850px;
+  }
+
+  .history-header h2 {
+    margin: 18px 0 0;
+    color: var(--navy);
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -.025em;
+    line-height: .96;
+    text-transform: uppercase;
+  }
+
+  .history-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 650px;
+    margin-top: 24px;
+    border-block: 1px solid var(--line);
+  }
+
+  .history-fact {
+    display: flex;
+    min-height: 80px;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px 24px 10px 0;
+  }
+
+  .history-fact + .history-fact {
+    padding-left: 25px;
+    border-left: 1px solid var(--line);
+  }
+
+  .history-fact strong {
+    color: var(--blue);
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 4.6vw, 3.8rem);
+    font-weight: 800;
+    letter-spacing: -.025em;
+    line-height: .9;
+  }
+
+  .history-fact span {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .history-chapters {
+    margin-top: clamp(24px, 3vw, 36px);
+    border-top: 1px solid var(--line);
+  }
+
+  .history-chapter {
+    display: grid;
+    grid-template-columns: minmax(170px, .7fr) minmax(0, 1.3fr);
+    gap: clamp(25px, 5vw, 72px);
+    padding-block: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .history-chapter h3 {
+    margin: 0;
+    color: var(--navy);
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .history-copy {
+    max-width: 770px;
+  }
+
+  .history-copy p {
+    margin: 0;
+    color: var(--ink);
+    font-size: var(--type-body);
+    line-height: 1.7;
+  }
+
+  .history-copy p + p {
+    margin-top: 13px;
+  }
+
+  @media (max-width: 640px) {
+    .history-header h2 {
+      font-size: clamp(2.35rem, 10.3vw, 3.25rem);
+      line-height: .98;
+    }
+
+    .history-facts {
+      margin-top: 27px;
+    }
+
+    .history-fact {
+      min-height: 72px;
+      padding-right: 12px;
+    }
+
+    .history-fact + .history-fact {
+      padding-left: 16px;
+    }
+
+    .history-fact strong {
+      font-size: 2.65rem;
+    }
+
+    .history-fact span {
+      font-size: .68rem;
+    }
+
+    .history-chapters {
+      margin-top: 22px;
+    }
+
+    .history-chapter {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      padding-block: 16px;
+    }
+
+    .history-chapter h3 {
+      font-size: 1.55rem;
+    }
+
+    .history-copy p + p {
+      margin-top: 11px;
+    }
+  }
+</style>

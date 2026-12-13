@@ -1,0 +1,34 @@
+---
+import { club } from '../data/club';
+---
+<section class="contact-cta" id="kontakt" aria-labelledby="contact-heading"><div class="container cta-inner">
+  <div class="contact-intro" data-reveal="left"><span class="eyebrow">Dein erster Schritt</span><h2 class="h2" id="contact-heading">BEREIT FÜR DIE MATTE?</h2><p>Lerne uns bei einem kostenlosen Probetraining kennen. Vorkenntnisse brauchst du nicht.</p><a class="contact-email" href={`mailto:${club.email}`}>{club.email}</a></div>
+  <div class="contact-actions" data-reveal="right"><a class="btn btn-primary trial-action" href={`mailto:${club.email}?subject=Anfrage%20Probetraining%20WSC`}>Probetraining anfragen</a><div class="membership-option"><p>Du möchtest bereits Mitglied werden?</p><a class="membership-action" href={club.membership.applicationUrl}>Mitglied werden <span aria-hidden="true">↗</span></a></div></div>
+</div></section>
+
+<style>
+  .contact-cta { background: var(--off-blue); padding-block: clamp(56px, 6vw, 78px); }
+  .contact-cta .cta-inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); align-items: center; gap: clamp(32px, 6vw, 80px); }
+  .contact-cta .h2 { margin: 13px 0 11px; font-size: clamp(2.6rem, 5vw, 4rem); }
+  .contact-intro > p { max-width: 570px; margin: 0 0 10px; color: var(--ink); line-height: 1.6; }
+  .contact-email { display: inline-flex; min-height: 44px; align-items: center; color: var(--navy); font-size: .94rem; font-weight: 700; }
+  .contact-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 21px; }
+  .contact-actions .trial-action { min-height: 52px; background: var(--navy); }
+  .contact-actions .trial-action:hover { background: var(--navy2); }
+  .membership-option p { margin: 0 0 4px; color: var(--ink); font-size: .86rem; }
+  .membership-action { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; color: var(--navy); font-size: .9rem; font-weight: 800; text-decoration: underline; text-decoration-color: #9aa8be; text-underline-offset: 4px; }
+  .membership-action:hover { text-decoration-color: currentColor; }
+  .contact-email:focus-visible, .membership-action:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+
+  @media (max-width: 800px) {
+    .contact-actions {
+      justify-content: flex-start;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .contact-cta .cta-inner { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .contact-actions { align-items: stretch; gap: 15px; }
+    .contact-actions .trial-action { align-self: flex-start; }
+  }
+</style>

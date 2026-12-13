@@ -1,0 +1,79 @@
+---
+import { sitePath } from '../utils/site-path';
+
+interface Props { heading?: string }
+const { heading = 'DEIN WEG AUF DIE MATTE.' } = Astro.props;
+
+const groups = [
+  { name: 'Kinder', heading: 'Bewegung entdecken.', description: 'Spielerisch sportliche Grundlagen und erste Ringtechniken erlernen.', image: sitePath('/images/kinder.webp'), alt: 'Junge Ringer üben gemeinsam einen Griff auf der Matte' },
+  { name: 'Jugend', heading: 'Fähigkeiten entwickeln.', description: 'Technik und Athletik vertiefen, eigene sportliche Ziele entdecken.', image: sitePath('/images/jugend.webp'), alt: 'Jugendliche Ringer trainieren eine Bodentechnik' },
+  { name: 'Erwachsene', heading: 'Neue Herausforderungen.', description: 'Ringsport für Einsteiger, Wiedereinsteiger und erfahrene Sportler.', image: sitePath('/images/wettkampf.webp'), alt: 'Ringer messen sich in einem Wettkampf' , planned: true },
+  { name: 'Masters', heading: 'Aktiv aus Leidenschaft.', description: 'Fitness, Ringtechnik und Freude an gemeinsamer sportlicher Aktivität.', planned: true, typographic: true },
+];
+---
+<section class="section training-offers" id="angebote" aria-labelledby="offers-heading"><div class="container">
+  <header class="offers-heading"><div><span class="eyebrow">Unser Trainingsangebot</span><h2 class="h2" id="offers-heading">{heading}</h2></div><p>Ob Anfänger, Wiedereinsteiger oder erfahrener Ringer – bei uns zählen die Freude am Sport und die Bereitschaft, sich weiterzuentwickeln.</p></header>
+  <div class="training-offer-grid" data-reveal="up">
+    {groups.map((group, index) => <article class:list={['training-offer', group.typographic && 'training-offer-typographic']} style={`--reveal-order: ${index}`}>
+      {group.image && <img class="offer-image" src={group.image} alt={group.alt} loading="lazy" width="1672" height="941" />}
+      <div class="offer-shade"></div>
+      {group.planned && <span class="offer-status">In Planung</span>}
+      <div class="offer-copy"><span class="offer-category">{group.name}</span><h3>{group.heading}</h3><p>{group.description}</p></div>
+    </article>)}
+  </div>
+  <p class="offers-note">Aktuell trainieren Kinder und Jugendliche im Alter von 6 bis 15 Jahren gemeinsam. Weitere Trainingsangebote befinden sich in Planung.</p>
+</div></section>
+
+<style>
+  .training-offers { background: var(--navy); color: var(--white); padding-block: clamp(64px, 7vw, 92px); }
+  .offers-heading { display: flex; align-items: end; justify-content: space-between; gap: 48px; margin-bottom: 30px; }
+  .offers-heading .eyebrow { color: #a9c5ff; }
+  .offers-heading .h2 { max-width: 700px; margin: 14px 0 0; color: var(--white); font-size: clamp(2.5rem, 5vw, 4.5rem); }
+  .offers-heading > p { max-width: 410px; margin: 0 0 4px; color: #d3def3; font-size: 1rem; line-height: 1.65; }
+  .training-offer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .training-offer { position: relative; display: flex; min-width: 0; min-height: 238px; aspect-ratio: 1.85 / 1; align-items: flex-end; overflow: hidden; background: #19345f; }
+  .offer-image, .offer-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .offer-image { object-fit: cover; object-position: center; transition: transform 450ms var(--motion-ease); }
+  .offer-shade { background: linear-gradient(180deg, rgb(4 17 60 / 5%) 4%, rgb(4 17 60 / 24%) 42%, rgb(4 17 60 / 91%) 100%); }
+  .offer-copy { position: relative; z-index: 1; max-width: 540px; padding: 22px 24px; }
+  .offer-category { display: block; margin-bottom: 8px; color: #c5d6f5; font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+  .offer-copy h3 { margin: 0 0 7px; color: var(--white); font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.45rem); line-height: .98; text-transform: uppercase; }
+  .offer-copy p { max-width: 440px; margin: 0; color: #f0f4fc; font-size: .93rem; line-height: 1.5; }
+  .offer-status { position: absolute; z-index: 2; top: 16px; right: 16px; padding: 7px 10px; background: rgb(5 22 77 / 88%); color: white; font-size: .66rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .training-offer-typographic { align-items: flex-end; background: linear-gradient(125deg, #17335d, #0d2450 58%, #0a1d45); }
+  .training-offer-typographic::before { position: absolute; inset: 0 0 0 auto; width: 42%; background: linear-gradient(135deg, transparent 49.7%, rgb(142 178 255 / 13%) 50%, transparent 50.3%); content: ''; }
+  .training-offer-typographic .offer-shade { background: linear-gradient(90deg, transparent, rgb(5 22 77 / 24%)); }
+  .offers-note { max-width: 900px; margin: 19px 0 0; color: #d3def3; font-size: .85rem; line-height: 1.55; }
+
+  @media (max-width: 900px) {
+    .training-offer { min-height: 225px; aspect-ratio: auto; }
+  }
+
+  @media (max-width: 800px) {
+    .offers-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+    .offers-heading > p { max-width: 650px; }
+    .training-offer { min-height: 225px; aspect-ratio: auto; }
+    .training-offer-grid { gap: 12px; }
+    .offer-copy { padding: 18px; }
+  }
+
+  @media (max-width: 600px) {
+    .training-offers { padding-block: 54px; }
+    .offers-heading { margin-bottom: 23px; }
+    .offers-heading .h2 { font-size: clamp(2.35rem, 10vw, 3.2rem); }
+    .training-offer-grid { grid-template-columns: 1fr; gap: 10px; }
+    .training-offer { min-height: 220px; aspect-ratio: 1.52 / 1; }
+    .offer-copy { padding: 18px 19px; }
+    .offer-copy h3 { font-size: 1.85rem; }
+    .offer-copy p { font-size: .88rem; }
+    .offer-status { top: 12px; right: 12px; }
+    .offers-note { margin-top: 16px; }
+  }
+
+  @media (max-width: 360px) {
+    .training-offer { min-height: 210px; aspect-ratio: auto; }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .training-offer:hover .offer-image { transform: scale(1.025); }
+  }
+</style>

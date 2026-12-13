@@ -2,6 +2,10 @@
 import { sitePath } from '../utils/site-path';
 import { club } from '../data/club';
 const home = sitePath('/');
+const clubPage = sitePath('/verein/');
+const trainingPage = sitePath('/training/');
+const isClubPage = [clubPage, clubPage.slice(0, -1), `${clubPage}index.html`].includes(Astro.url.pathname);
+const isTrainingPage = [trainingPage, trainingPage.slice(0, -1), `${trainingPage}index.html`].includes(Astro.url.pathname);
 const isHome = Astro.url.pathname === home || Astro.url.pathname === home.slice(0, -1) || Astro.url.pathname === `${home}index.html`;
 const homeLink = (fragment: string) => isHome ? fragment : `${home}${fragment}`;
 ---
@@ -10,8 +14,8 @@ const homeLink = (fragment: string) => isHome ? fragment : `${home}${fragment}`;
   <button class="menu-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navigation">☰</button>
   <nav id="navigation" class="nav" aria-label="Hauptnavigation">
     <a class="mobile-home" href={homeLink('#start')} aria-current={isHome ? 'page' : undefined}>Startseite</a>
-    <a href={homeLink('#verein')}>Verein</a>
-    <a href={homeLink('#angebote')}>Training</a>
+    <a href={clubPage} class:list={{ active: isClubPage }} aria-current={isClubPage ? 'page' : undefined}>Verein</a>
+    <a href={trainingPage} class:list={{ active: isTrainingPage }} aria-current={isTrainingPage ? 'page' : undefined}>Training</a>
     <a href={homeLink('#mannschaft')}>Wettkampf</a>
     <a href={homeLink('#kontakt')}>Kontakt</a>
     <a class="mobile-membership" href={club.membership.applicationUrl}>Mitglied werden</a>
@@ -35,3 +39,12 @@ const homeLink = (fragment: string) => isHome ? fragment : `${home}${fragment}`;
     if (toggle) toggle.textContent = '☰';
   }));
 </script>
+
+<style>
+  @media (max-width: 1350px) {
+    .nav a.active {
+      text-decoration: underline;
+      text-underline-offset: .25em;
+    }
+  }
+</style>
