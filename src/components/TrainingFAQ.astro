@@ -1,0 +1,90 @@
+---
+import { club } from '../data/club';
+
+const entries = [
+  {
+    question: 'Ab welchem Alter kann mein Kind mitmachen?',
+    answer: 'Unser aktuelles Trainingsangebot richtet sich an Kinder und Jugendliche zwischen 6 und 15 Jahren.',
+  },
+  {
+    question: 'Sind Vorkenntnisse erforderlich?',
+    answer: 'Nein. Auch Anfänger ohne Erfahrung im Ringsport sind willkommen.',
+  },
+  {
+    question: 'Was kostet ein Probetraining?',
+    answer: 'Das Probetraining ist kostenlos.',
+  },
+  {
+    question: 'Was muss ich zum Probetraining mitbringen?',
+    answer: 'Bequeme Sportbekleidung und Sportschuhe.',
+  },
+  {
+    question: 'Muss mein Kind an Wettkämpfen teilnehmen?',
+    answer: 'Nein. Die Teilnahme an Wettkämpfen ist freiwillig.',
+  },
+];
+---
+<section class="section training-faq" id="faq" aria-labelledby="faq-heading">
+  <div class="container faq-layout">
+    <header>
+      <span class="eyebrow">Gut zu wissen</span>
+      <h2 class="h2" id="faq-heading">Häufig gestellte Fragen.</h2>
+    </header>
+    <div class="faq-list">
+      {entries.map(({ question, answer }) => (
+        <details>
+          <summary>{question}</summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+      <details>
+        <summary>Wie kann ich ein Probetraining vereinbaren?</summary>
+        <p>Kontaktiere uns vorab <a href={`mailto:${club.email}`}>per E-Mail</a>. Wir stimmen die Möglichkeiten für ein Probetraining individuell mit dir ab.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<style>
+  .training-faq { padding-block: clamp(44px, 5vw, 72px); }
+  .faq-layout {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: clamp(30px, 5vw, 70px);
+  }
+  .h2 { margin: 12px 0 0; font-size: clamp(2.35rem, 5vw, 4rem); }
+  .faq-list { border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 14px;
+    align-items: center;
+    gap: 16px;
+    padding-block: 13px;
+    color: var(--navy);
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    width: 14px;
+    height: 14px;
+    background:
+      linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat;
+    color: var(--blue);
+    content: '';
+  }
+  details[open] > summary::after { background-size: 12px 2px, 0 0; }
+  summary:focus-visible, a:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+  }
+  p { margin: 0 30px 14px 0; color: var(--ink); line-height: 1.6; }
+  a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 800px) {
+    .faq-layout { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  }
+</style>

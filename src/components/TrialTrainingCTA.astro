@@ -1,8 +1,11 @@
 ---
 import { club } from '../data/club';
+
+interface Props { showIntro?: boolean }
+const { showIntro = true } = Astro.props;
 ---
 <section class="contact-cta" id="kontakt" aria-labelledby="contact-heading"><div class="container cta-inner">
-  <div class="contact-intro" data-reveal="left"><span class="eyebrow">Dein erster Schritt</span><h2 class="h2" id="contact-heading">BEREIT FÜR DIE MATTE?</h2><p>Lerne uns bei einem kostenlosen Probetraining kennen. Vorkenntnisse brauchst du nicht.</p><a class="contact-email" href={`mailto:${club.email}`}>{club.email}</a></div>
+  <div class="contact-intro" data-reveal="left"><span class="eyebrow">Dein erster Schritt</span><h2 class="h2" id="contact-heading">BEREIT FÜR DIE MATTE?</h2>{showIntro && <p>Lerne uns bei einem kostenlosen Probetraining kennen. Vorkenntnisse brauchst du nicht.</p>}<a class="contact-email" href={`mailto:${club.email}`}>{club.email}</a></div>
   <div class="contact-actions" data-reveal="right"><a class="btn btn-primary trial-action" href={`mailto:${club.email}?subject=Anfrage%20Probetraining%20WSC`}>Probetraining anfragen</a><div class="membership-option"><p>Du möchtest bereits Mitglied werden?</p><a class="membership-action" href={club.membership.applicationUrl}>Mitglied werden <span aria-hidden="true">↗</span></a></div></div>
 </div></section>
 

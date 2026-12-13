@@ -13,6 +13,7 @@ const groups = [
 ---
 <section class="section training-offers" id="angebote" aria-labelledby="offers-heading"><div class="container">
   <header class="offers-heading"><div><span class="eyebrow">Unser Trainingsangebot</span><h2 class="h2" id="offers-heading">{heading}</h2></div><p>Ob Anfänger, Wiedereinsteiger oder erfahrener Ringer – bei uns zählen die Freude am Sport und die Bereitschaft, sich weiterzuentwickeln.</p></header>
+  <slot name="group-note" />
   <div class="training-offer-grid" data-reveal="up">
     {groups.map((group, index) => <article class:list={['training-offer', group.typographic && 'training-offer-typographic']} style={`--reveal-order: ${index}`}>
       {group.image && <img class="offer-image" src={group.image} alt={group.alt} loading="lazy" width="1672" height="941" />}
@@ -21,7 +22,7 @@ const groups = [
       <div class="offer-copy"><span class="offer-category">{group.name}</span><h3>{group.heading}</h3><p>{group.description}</p></div>
     </article>)}
   </div>
-  <p class="offers-note">Aktuell trainieren Kinder und Jugendliche im Alter von 6 bis 15 Jahren gemeinsam. Weitere Trainingsangebote befinden sich in Planung.</p>
+  {!Astro.slots.has('group-note') && <p class="offers-note">Aktuell trainieren Kinder und Jugendliche im Alter von 6 bis 15 Jahren gemeinsam. Weitere Trainingsangebote befinden sich in Planung.</p>}
 </div></section>
 
 <style>
