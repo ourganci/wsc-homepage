@@ -4,8 +4,10 @@ import { club } from '../data/club';
 const home = sitePath('/');
 const clubPage = sitePath('/verein/');
 const trainingPage = sitePath('/training/');
+const competitionPage = sitePath('/wettkampf/');
 const isClubPage = [clubPage, clubPage.slice(0, -1), `${clubPage}index.html`].includes(Astro.url.pathname);
 const isTrainingPage = [trainingPage, trainingPage.slice(0, -1), `${trainingPage}index.html`].includes(Astro.url.pathname);
+const isCompetitionPage = [competitionPage, competitionPage.slice(0, -1), `${competitionPage}index.html`].includes(Astro.url.pathname);
 const isHome = Astro.url.pathname === home || Astro.url.pathname === home.slice(0, -1) || Astro.url.pathname === `${home}index.html`;
 const homeLink = (fragment: string) => isHome ? fragment : `${home}${fragment}`;
 ---
@@ -16,7 +18,7 @@ const homeLink = (fragment: string) => isHome ? fragment : `${home}${fragment}`;
     <a class="mobile-home" href={homeLink('#start')} aria-current={isHome ? 'page' : undefined}>Startseite</a>
     <a href={clubPage} class:list={{ active: isClubPage }} aria-current={isClubPage ? 'page' : undefined}>Verein</a>
     <a href={trainingPage} class:list={{ active: isTrainingPage }} aria-current={isTrainingPage ? 'page' : undefined}>Training</a>
-    <a href={homeLink('#mannschaft')}>Wettkampf</a>
+    <a href={competitionPage} class:list={{ active: isCompetitionPage }} aria-current={isCompetitionPage ? 'page' : undefined}>Wettkampf</a>
     <a href={homeLink('#kontakt')}>Kontakt</a>
     <a class="mobile-membership" href={club.membership.applicationUrl}>Mitglied werden</a>
   </nav>
