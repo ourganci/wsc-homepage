@@ -1,10 +1,11 @@
 ---
+import { sitePath } from '../utils/site-path';
 const cards = [
   {
     number: '01',
     title: 'Athletik & Technik',
     description: 'Kraft, Schnelligkeit und Beweglichkeit verbinden sich mit präziser Technik – für vielseitige Bewegung und kluge Aktionen auf der Matte.',
-    image: `${import.meta.env.BASE_URL}/images/erwachsene.webp`,
+    image: sitePath('/images/erwachsene.webp'),
     alt: 'Erwachsene trainieren gemeinsam eine Ringtechnik',
     position: 'center',
   },
@@ -12,7 +13,7 @@ const cards = [
     number: '02',
     title: 'Ausdauer & Koordination',
     description: 'In intensiven Situationen den Überblick behalten, das Gleichgewicht finden und Bewegungen kontrolliert miteinander verbinden.',
-    image: `${import.meta.env.BASE_URL}/images/kinder.webp`,
+    image: sitePath('/images/kinder.webp'),
     alt: 'Kinder üben gemeinsam Bewegungsabläufe im Ringertraining',
     position: 'center',
   },
@@ -20,7 +21,7 @@ const cards = [
     number: '03',
     title: 'Disziplin & Willensstärke',
     description: 'Herausforderungen annehmen, Rückschläge bewältigen und mit Ausdauer Schritt für Schritt an sich arbeiten.',
-    image: `${import.meta.env.BASE_URL}/images/finalkampf-wide.webp`,
+    image: sitePath('/images/finalkampf-wide.webp'),
     alt: 'Zwei Ringer treten konzentriert im Wettkampf gegeneinander an',
     position: 'center',
   },
@@ -28,7 +29,7 @@ const cards = [
     number: '04',
     title: 'Respekt & Gemeinschaft',
     description: 'Miteinander trainieren, voneinander lernen und Verantwortung füreinander übernehmen – auf und neben der Matte.',
-    image: `${import.meta.env.BASE_URL}/images/verein.webp`,
+    image: sitePath('/images/verein.webp'),
     alt: 'Das WSC-Team steht nach dem Training gemeinsam auf der Matte',
     position: 'center',
   },

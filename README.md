@@ -10,6 +10,16 @@ Statische, responsive Vereinswebsite auf Basis des vorhandenen WSC-Homepage-Entw
 - Der Workflow installiert exakt `package-lock.json` mit `npm ci`, prüft TypeScript und erstellt den statischen Astro-Build.
 - Die Pages-Testversion sendet `noindex, nofollow`. Lokale Builds und eine spätere STRATO-Bereitstellung übernehmen diese Test-Metadaten nicht.
 
+## Seitenarchitektur und Navigation
+
+`src/layouts/BaseLayout.astro` verwaltet Dokumentgerüst, Seitentitel, Meta-Beschreibung, Favicons und globale Styles. `src/layouts/PageLayout.astro` bindet Header, Hauptinhalt, Footer und die Reveal-Initialisierung für reguläre Seiten ein. `src/layouts/LegalLayout.astro` baut darauf auf und ergänzt die schmale Lesespalte der Rechtsseiten. `src/components/PageIntro.astro` ist als kompakter Einstieg für künftige Inhaltsseiten vorbereitet. Seine visuelle Abnahme erfolgt mit dem ersten Einsatz auf einer Fachseite.
+
+Interne Seiten- und Ressourcenpfade werden über `sitePath()` in `src/utils/site-path.ts` gebildet. Der Root-Build verwendet `/`, GitHub Pages verwendet `/wsc-homepage/`. So bleiben interne Seitenlinks, Anker und öffentliche Assets in beiden Ausgaben im passenden Basisverzeichnis.
+
+Die sichtbare Vereinsbezeichnung wird zentral in `src/data/club.ts` als `WSC Mainz e.V.` gepflegt. Der rechtliche Vereinsname bleibt separat. Die aktuelle Hauptnavigation führt zu Verein, Training, Wettkampf und Kontakt. „Mitglied werden“ ist der primäre Header-CTA und verweist auf die Vereinsapp. Die Startseite ist über das Logo erreichbar und erscheint zusätzlich im mobilen Menü. Noch nicht vorhandene Seiten wie Aktuelles und Sponsoren werden erst verlinkt, sobald ihre Inhalte und Routen veröffentlicht werden.
+
+Die technische Grundlagenphase WEB-07C ist abgeschlossen. Die vorhandenen Seiten und gemeinsamen Layouts bereiten die Multi-Page-Struktur vor. Die Migration der Inhalte auf Fachseiten und die Erstellung dieser Seiten stehen noch aus.
+
 ## Entwicklung und Build
 
 ```sh

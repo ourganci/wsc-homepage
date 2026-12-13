@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../utils/site-path';
 const stages = [
   { number: '01', title: 'Entdecken', text: 'Freude an Bewegung und erste Erfahrungen auf der Ringermatte sammeln.' },
   { number: '02', title: 'Lernen', text: 'Spielerisch sportliche Grundlagen und erste Ringtechniken entwickeln.' },
@@ -17,7 +18,7 @@ const stages = [
 
     <div class="youth-editorial">
       <figure class="youth-photo" data-reveal="right">
-        <img src={`${import.meta.env.BASE_URL}/images/kinder.webp`} alt="Zwei junge Ringer üben gemeinsam einen Griff auf der Matte" loading="lazy" width="1672" height="941" />
+        <img src={sitePath('/images/kinder.webp')} alt="Zwei junge Ringer üben gemeinsam einen Griff auf der Matte" loading="lazy" width="1672" height="941" />
         <figcaption><span>Gemeinsam lernen</span><span>Bewegung · Technik · Miteinander</span></figcaption>
       </figure>
       <article class="youth-block sport" data-reveal="up" style="--reveal-order: 1">

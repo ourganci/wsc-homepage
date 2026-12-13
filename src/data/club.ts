@@ -2,7 +2,7 @@ const membershipOrigin = 'https://app.wsc-mainz.de';
 
 /** Zentral gepflegte Vereinsangaben und bestätigte Trainingsinformationen. */
 export const club = {
-  name: 'WSC Mainz',
+  name: 'WSC Mainz e.V.',
   fullName: 'WSC Mainz e. V. – Wrestling Sport Club Mainz',
   membership: {
     applicationUrl: `${membershipOrigin}/antrag`,
