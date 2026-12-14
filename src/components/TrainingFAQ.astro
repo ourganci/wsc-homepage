@@ -26,20 +26,20 @@ const entries = [
 ---
 <section class="section training-faq" id="faq" aria-labelledby="faq-heading">
   <div class="container faq-layout">
-    <header>
+    <header class="section-intro">
       <span class="eyebrow">Gut zu wissen</span>
-      <h2 class="h2" id="faq-heading">Häufig gestellte Fragen.</h2>
+      <h2 class="section-title" id="faq-heading">Häufig gestellte Fragen.</h2>
     </header>
     <div class="faq-list">
       {entries.map(({ question, answer }) => (
         <details>
           <summary>{question}</summary>
-          <p>{answer}</p>
+          <p class="section-description">{answer}</p>
         </details>
       ))}
       <details>
         <summary>Wie kann ich ein Probetraining vereinbaren?</summary>
-        <p>Kontaktiere uns vorab <a href={`mailto:${club.email}`}>per E-Mail</a>. Wir stimmen die Möglichkeiten für ein Probetraining individuell mit dir ab.</p>
+        <p class="section-description">Kontaktiere uns vorab <a href={`mailto:${club.email}`}>per E-Mail</a>. Wir stimmen die Möglichkeiten für ein Probetraining individuell mit dir ab.</p>
       </details>
     </div>
   </div>
@@ -49,10 +49,10 @@ const entries = [
   .training-faq { padding-block: clamp(44px, 5vw, 72px); }
   .faq-layout {
     display: grid;
+    align-items: start;
     grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
     gap: clamp(30px, 5vw, 70px);
   }
-  .h2 { margin: 12px 0 0; font-size: clamp(2.35rem, 5vw, 4rem); }
   .faq-list { border-top: 1px solid var(--line); }
   details { border-bottom: 1px solid var(--line); }
   summary {
@@ -81,7 +81,7 @@ const entries = [
     outline: 2px solid var(--blue);
     outline-offset: 3px;
   }
-  p { margin: 0 30px 14px 0; color: var(--ink); line-height: 1.6; }
+  .section-description { margin: 0 30px 14px 0; }
   a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
 
   @media (max-width: 800px) {

@@ -1,0 +1,56 @@
+---
+import ActionIcon from './ActionIcon.astro';
+
+interface Action {
+  label: string;
+  href: string;
+  icon?: 'mail' | 'external';
+}
+interface Props {
+  id: string;
+  eyebrow: string;
+  title: string;
+  description?: string;
+  primary: Action;
+  secondary?: Action;
+  secondaryNote?: string;
+}
+const { id, eyebrow, title, description, primary, secondary, secondaryNote } = Astro.props;
+const headingId = `${id}-heading`;
+---
+
+<section class="section-cta" id={id} aria-labelledby={headingId}>
+  <div class="container section-cta-inner">
+    <header class="section-intro" data-reveal="left">
+      <span class="eyebrow">{eyebrow}</span>
+      <h2 class="section-title" id={headingId}>{title}</h2>
+      {description && <p class="section-description">{description}</p>}
+    </header>
+    <div class="section-cta-actions" data-reveal="right">
+      <a class="btn btn-standard btn-primary" href={primary.href}>
+        {primary.label}
+        {primary.icon && <ActionIcon icon={primary.icon} />}
+      </a>
+      {secondary && <div>
+        {secondaryNote && <p class="section-description">{secondaryNote}</p>}
+        <a class="btn btn-standard btn-secondary" href={secondary.href}>
+          {secondary.label}
+          {secondary.icon && <ActionIcon icon={secondary.icon} />}
+        </a>
+      </div>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-cta { background: var(--off-blue); padding-block: clamp(34px, 5vw, 68px); }
+  .section-cta-inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); align-items: start; gap: clamp(32px, 6vw, 80px); }
+  .section-cta .section-description { max-width: 540px; }
+  .section-cta-actions { display: grid; gap: 24px; width: min(100%, 312px); }
+  .section-cta-actions .btn-standard { width: 100%; }
+  .section-cta-actions .section-description { margin-bottom: 14px; }
+
+  @media (max-width: 600px) {
+    .section-cta-inner { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  }
+</style>

@@ -39,6 +39,8 @@
   text-transform: uppercase;
 }
 
+.section-intro > .section-subtitle { margin: 0; }
+
 .section-lead,
 .section-description {
   max-width: var(--section-copy-width);

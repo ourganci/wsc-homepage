@@ -1,4 +1,5 @@
 ---
+import ActionIcon from './ActionIcon.astro';
 import { club } from '../data/club';
 
 const activeTraining = club.training[0];
@@ -6,20 +7,17 @@ const activeGroup = activeTraining.group.replace(/\s*\([^)]*\)/, '');
 const activeAge = activeTraining.group.match(/\(([^)]+)\)/)?.[1] ?? '';
 ---
 <section class="section training-times" id="zeiten" aria-labelledby="times-heading"><div class="container training-times-grid">
-  <div class="times-intro"><span class="eyebrow">Alle Infos auf einen Blick</span><h2 class="h2" id="times-heading">ZEIT FÜR<br />DEIN TRAINING.</h2><p>Kostenloses Probetraining – Vorkenntnisse brauchst du nicht. Bitte vorher per E-Mail anfragen. Bring Sportbekleidung und Sportschuhe mit.</p><a class="btn btn-primary" href={`mailto:${club.email}?subject=Anfrage%20Probetraining%20WSC`}>Probetraining anfragen <span class="arrow">↗</span></a></div>
-  <div class="times-details"><div class="active-group"><strong>{activeGroup}</strong><span>{activeAge} · Gemeinsame Trainingsgruppe</span></div><div class="session-list" aria-label="Trainingszeiten">
+  <div class="times-intro section-intro"><span class="eyebrow">Alle Infos auf einen Blick</span><h2 class="section-title" id="times-heading">Zeit für dein Training.</h2><p class="section-description">Kostenloses Probetraining – Vorkenntnisse brauchst du nicht. Bitte vorher per E-Mail anfragen. Bring Sportbekleidung und Sportschuhe mit.</p><a class="btn btn-standard btn-primary" href={`mailto:${club.email}?subject=Anfrage%20Probetraining%20WSC`}>Probetraining anfragen <ActionIcon icon="mail" /></a></div>
+  <div class="times-details"><div class="active-group"><h3 class="section-subtitle">{activeGroup}</h3><span>{activeAge} · Gemeinsame Trainingsgruppe</span></div><div class="session-list" aria-label="Trainingszeiten">
     {club.training.map((item) => <div class="session-row"><strong>{item.days}</strong><span>{item.time} Uhr</span></div>)}
   </div><p class="training-address"><strong>Trainingsort</strong><span>{club.trainingAddress}</span></p></div>
 </div></section>
 
 <style>
   .training-times.section { padding-block: clamp(58px, 7vw, 86px); }
-  .training-times-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(36px, 7vw, 96px); align-items: center; }
-  .times-intro .h2 { margin: 14px 0 13px; }
-  .times-intro > p { max-width: 430px; margin: 0 0 22px; color: var(--muted); line-height: 1.65; }
-  .times-intro .btn { margin-top: 2px; }
+  .training-times-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(36px, 7vw, 96px); align-items: start; }
   .active-group { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 16px; padding-bottom: 16px; border-bottom: 2px solid var(--navy); }
-  .active-group strong { color: var(--navy); font-family: var(--font-display); font-size: 1.8rem; line-height: 1; text-transform: uppercase; }
+  .active-group h3 { margin: 0; }
   .active-group span { color: var(--muted); font-size: .82rem; }
   .session-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, auto); align-items: center; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); }
   .session-row strong { color: var(--ink); font-size: 1rem; }
@@ -36,7 +34,6 @@ const activeAge = activeTraining.group.match(/\(([^)]+)\)/)?.[1] ?? '';
   @media (max-width: 600px) {
     .training-times.section { padding-block: 54px; }
     .training-times-grid { grid-template-columns: 1fr; gap: 32px; }
-    .times-intro .h2 { font-size: clamp(2.45rem, 10vw, 3.2rem); }
     .session-row { grid-template-columns: minmax(0, 1fr) minmax(135px, auto); gap: 10px; }
   }
 </style>

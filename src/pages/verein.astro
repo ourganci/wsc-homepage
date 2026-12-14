@@ -4,7 +4,7 @@ import ClubIntroduction from '../components/ClubIntroduction.astro';
 import ClubHistory from '../components/ClubHistory.astro';
 import Distinctions from '../components/Distinctions.astro';
 import ClubOfficials from '../components/ClubOfficials.astro';
-import ClubMembershipCTA from '../components/ClubMembershipCTA.astro';
+import SectionCTA from '../components/SectionCTA.astro';
 import { club } from '../data/club';
 ---
 <PageLayout title={`Unser Verein | ${club.name}`} description="Lerne den WSC Mainz e.V. kennen: einen Ringverein in Mainz, der sportliche Erfahrung, Nachwuchsförderung und ehrenamtliches Engagement verbindet.">
@@ -12,5 +12,11 @@ import { club } from '../data/club';
   <ClubHistory />
   <Distinctions />
   <ClubOfficials />
-  <ClubMembershipCTA />
+  <SectionCTA
+    id="mitgliedschaft"
+    eyebrow="Dein nächster Schritt"
+    title="Gemeinsam mehr erreichen."
+    description={`Werde Teil des ${club.name}`}
+    primary={{ label: 'Mitglied werden', href: club.membership.applicationUrl, icon: 'external' }}
+  />
 </PageLayout>

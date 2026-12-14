@@ -1,6 +1,5 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import PageIntro from '../components/PageIntro.astro';
 import TrainingOffers from '../components/TrainingOffers.astro';
 import TrainingSchedule from '../components/TrainingSchedule.astro';
 import YouthDevelopment from '../components/YouthDevelopment.astro';
@@ -10,15 +9,14 @@ import TrialTrainingCTA from '../components/TrialTrainingCTA.astro';
 import { club } from '../data/club';
 ---
 <PageLayout mainClass="training-page" title={`Ringertraining in Mainz | ${club.name}`} description="Entdecke das Ringertraining beim WSC Mainz e.V. – Trainingsangebote, Trainingszeiten, Nachwuchsförderung und Informationen zum Probetraining.">
-  <PageIntro eyebrow="Training" title="Dein Weg auf die Matte." description="Ringen verbindet Bewegung, Kraft, Technik und Gemeinschaft." />
-  <TrainingOffers heading="Finde dein Trainingsangebot.">
-    <p slot="group-note" class="training-group-note">Derzeit trainieren Kinder und Jugendliche im Alter von 6 bis 15 Jahren gemeinsam. Mit der Weiterentwicklung unseres Vereins möchten wir zusätzliche altersgerechte Trainingsangebote schaffen.</p>
+  <TrainingOffers>
+    <p slot="group-note" class="section-description training-group-note">Derzeit trainieren Kinder und Jugendliche im Alter von 6 bis 15 Jahren gemeinsam. Mit der Weiterentwicklung unseres Vereins möchten wir zusätzliche altersgerechte Trainingsangebote schaffen.</p>
   </TrainingOffers>
   <TrainingSchedule />
   <YouthDevelopment />
   <TrainerProfile />
   <TrainingFAQ />
-  <TrialTrainingCTA showIntro={false} />
+  <TrialTrainingCTA />
 </PageLayout>
 
 <style>
@@ -26,20 +24,14 @@ import { club } from '../data/club';
     max-width: 75ch;
     margin: 0 0 18px;
     color: #d3def3;
-    font-size: .94rem;
-    line-height: 1.6;
   }
 </style>
 
 <style is:global>
-  .training-page :is(.training-offers, .training-times.section, .youth, .coach-profile, .training-faq, .contact-cta) {
+  .training-page :is(.training-offers, .training-times.section, .youth, .coach-profile, .training-faq) {
     padding-block: clamp(30px, 3.6vw, 50px);
   }
-  .training-page .offers-heading { margin-bottom: 16px; }
-  .training-page .training-group-note { margin-bottom: 14px; }
 
-  .training-page .times-intro .h2 { font-size: clamp(2.35rem, 4.7vw, 3.65rem); margin-block: 9px 10px; }
-  .training-page .times-intro > p { margin-bottom: 12px; }
   .training-page .active-group { padding-bottom: 10px; }
   .training-page .session-row { padding-block: 10px; }
   .training-page .training-address { margin-top: 10px; }
@@ -55,14 +47,11 @@ import { club } from '../data/club';
   .training-page .youth-approach { padding: 14px 18px; }
   .training-page .youth-approach p { margin-top: 6px; }
   .training-page .youth-pathway { margin-top: clamp(20px, 3vw, 38px); padding-top: 16px; }
-  .training-page .pathway-heading { margin-bottom: 14px; }
   .training-page .pathway-note { margin-top: 10px; }
 
   .training-page .coach-art { min-height: 350px; }
-  .training-page .coach-role { margin-bottom: 14px; }
   .training-page .coach-qualifications { margin-top: 16px; padding-top: 12px; }
   .training-page .faq-list summary { padding-block: 10px; }
-  .training-page .contact-actions { gap: 12px; }
 
   @media (min-width: 901px) {
     .training-page .training-offer { width: 100%; aspect-ratio: 2 / 1; }
@@ -84,7 +73,5 @@ import { club } from '../data/club';
     .training-page #nachwuchs .youth-photo img { aspect-ratio: 1.9; }
     .training-page .coach-layout { gap: 20px; }
     .training-page .coach-art { min-height: 0; gap: 14px; }
-    .training-page .faq-layout { gap: 14px; }
-    .training-page .contact-cta .cta-inner { gap: 14px; }
   }
 </style>

@@ -1,0 +1,9 @@
+---
+interface Props { icon: 'mail' | 'external' }
+const { icon } = Astro.props;
+---
+{icon === 'mail' ? (
+  <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
+) : (
+  <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9m7-1v6H5V7h6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
+)}

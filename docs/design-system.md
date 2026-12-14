@@ -46,3 +46,31 @@ Textlinks verwenden die globale Ankergrundlage mit geerbter Farbe. Im Kontext k�
 ## Bestehende Ausnahmen
 
 Der Hero, der Header, gestaffelte Karussellkarten samt Navigation, Layouts von Trainerprofil und Trainingsplan sowie die Rechtstexte besitzen eigene Anforderungen. Auch der kompaktere Seitentitel auf der Wettkampfseite bei höchstens 600 px bleibt eine bestehende Ausnahme. Die globalen Rollen stehen für reguläre Inhalte bereit. Für Altbestand gelten bis zur Einzelabnahme weiterhin die vorhandenen `.h2`- und nicht aktivierten `.btn`-Stile.
+
+## Abschnitt mit Handlungsaufforderung
+
+`SectionCTA.astro` verwaltet den hellblauen Hintergrund, die Abschnittsabstände und
+das Raster mit Text und Aktionen. Text und Aktionen beginnen oben auf gleicher Höhe.
+Sekundäre Layoutregeln in einzelnen Seiten sind dafür nicht erforderlich.
+Bis einschließlich 600 px stehen beide Bereiche
+untereinander. Die Komponente nutzt `.section-intro`, `.eyebrow`, `.section-title`
+und `.section-description` sowie `.btn-standard` mit `.btn-primary` oder
+`.btn-secondary`. Die vorhandenen Reveal- und Reduced-Motion-Regeln gelten auch hier.
+
+- Pflichtfelder sind `id`, `eyebrow`, `title` und `primary`.
+- Optional sind `description`, `secondary` und `secondaryNote`. Der Begleittext
+  erscheint nur mit einer sekundären Aktion.
+- Aktionen haben `label`, `href` und optional `icon` (`mail` oder `external`).
+  Beide Links füllen dieselbe Aktionsbreite und verwenden die globalen Buttonmaße.
+
+Startseite und Trainingsseite verwenden die Komponente über
+`TrialTrainingCTA.astro`. Die Vereinsseite bindet sie mit einer einzelnen
+Mitgliedschaftsaktion direkt ein. Der Wettkampf-CTA und das Kontaktlayout
+behalten ihre bestehenden Implementierungen.
+
+Reguläre Abschnittseinleitungen beginnen oben links am gemeinsamen Container.
+Eyebrow, Titel und optionaler Untertitel stehen in `.section-intro` untereinander
+mit dem globalen Abstand. Breakpoints dürfen das Inhaltsraster verändern. Die
+Reihenfolge und Ausrichtung der Einleitung gelten bei jeder Breite.
+Individuelle Inhaltslayouts bleiben möglich. Reguläre abschließende CTAs
+verwenden `SectionCTA.astro`.
