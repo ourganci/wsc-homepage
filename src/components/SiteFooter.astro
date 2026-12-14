@@ -6,7 +6,9 @@ const isHome = Astro.url.pathname === home || Astro.url.pathname === home.slice(
 const homeLink = (fragment: string) => isHome ? fragment : `${home}${fragment}`;
 const training = sitePath('/training/');
 const competition = sitePath('/wettkampf/');
+const contact = sitePath('/kontakt/');
 const isCompetitionPage = [competition, competition.slice(0, -1), `${competition}index.html`].includes(Astro.url.pathname);
+const isContactPage = [contact, contact.slice(0, -1), `${contact}index.html`].includes(Astro.url.pathname);
 ---
 
 <footer class="footer"><div class="container">
@@ -14,7 +16,7 @@ const isCompetitionPage = [competition, competition.slice(0, -1), `${competition
     <div class="footer-brand-block"><a class="brand" href={homeLink('#start')} aria-label={`${club.name} – zur Startseite`}><img class="brand-crest" src={sitePath('/images/brand/wsc-mainz-crest.webp')} width="1306" height="1497" alt="" loading="lazy" /><span class="brand-divider"></span><span class="brand-text"><strong>{club.name}</strong><small>WRESTLING<br />SPORT CLUB</small></span></a></div>
     <nav class="footer-group" aria-label="Verein"><h2>Verein</h2><ul><li><a href={sitePath('/verein/')}>Unser Verein</a></li><li><a href={training}>Training</a></li><li><a href={`${training}#team`}>Trainer</a></li><li><a href={competition} aria-current={isCompetitionPage ? 'page' : undefined}>Wettkampf</a></li></ul></nav>
     <nav class="footer-group" aria-label="Mitgliedschaft"><h2>Mitgliedschaft</h2><ul><li><a href={`${training}#kontakt`}>Probetraining</a></li><li><a href={club.membership.applicationUrl}>Mitglied werden</a></li></ul></nav>
-    <div class="footer-group footer-contact"><h2>Kontakt</h2><ul><li><a href={`mailto:${club.email}`}>{club.email}</a></li><li><address>{club.trainingAddress}</address></li></ul></div>
+    <div class="footer-group footer-contact"><h2>Kontakt</h2><ul><li><a href={`mailto:${club.email}`}>{club.email}</a></li><li><address>{club.trainingAddress}</address></li><li><a href={contact} aria-current={isContactPage ? 'page' : undefined}>Zur Kontaktseite</a></li></ul></div>
     <nav class="footer-group" aria-label="Rechtliches"><h2>Rechtliches</h2><ul><li><a href={sitePath('/impressum/')}>Impressum</a></li><li><a href={sitePath('/datenschutz/')}>Datenschutz</a></li></ul></nav>
   </div>
   <div class="footer-bottom"><span>© {new Date().getFullYear()} {club.legalName}</span></div>
