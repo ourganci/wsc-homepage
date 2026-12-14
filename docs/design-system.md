@@ -78,6 +78,40 @@ Reihenfolge und Ausrichtung der Einleitung gelten bei jeder Breite.
 Individuelle Inhaltslayouts bleiben möglich. Reguläre abschließende CTAs
 verwenden `SectionCTA.astro`.
 
+## Rechtsseiten
+
+Das Rechtslayout in `LegalLayout.astro` ist der verbindliche Standard für
+Impressum und Datenschutzerklärung. Das Impressum verwendet es über
+`editorial`. Die Datenschutzerklärung behält bis zur Umstellung in VISUAL-07
+ihren bisherigen Layoutzweig.
+
+Der kurze Navy-Einstieg verwendet die helle Eyebrow und den weißen globalen
+Seitentitel. Der weiße Rechtsinhalt beginnt an derselben Containerkante und bleibt
+auf `--section-copy-width` begrenzt. Einstieg und Rechtsinhalt verwenden je die
+Hälfte von `--section-space` als oberen und unteren Innenabstand. Zwischen
+Rechtsabschnitten gilt `--grid-gap`, innerhalb eines Abschnitts
+`--section-intro-gap`.
+
+Zwischenüberschriften verwenden Barlow Condensed und die globalen Größen für
+Untertitel und Kartentitel unter Wahrung der Schreibweise. In schmalen
+Lesespalten begrenzt die Spaltenbreite die H2-Größe. Der Inter-Fließtext
+folgt der Beschreibungsskala und verwendet `--ink`. Textlinks sind unterstrichen,
+verwenden `--blue` und wechseln bei Hover auf `--navy`. Der Tastaturfokus folgt
+der globalen Kontur. Lange Inhalte und Links können an schmalen Viewports umbrechen.
+
+### Abschluss VISUAL-06
+
+Das Impressum wurde manuell visuell abgenommen. Der Status gilt für jede ID
+der jeweiligen Befundgruppe.
+
+| Findings | Status | Abgenommener Stand |
+|---|---|---|
+| V06-F01–F03 | PASS | Kompakter Navy-Einstieg mit heller Eyebrow, weißem Seitentitel und gemeinsamer linker Inhaltskante. |
+| V06-F04–F07 | PASS | Einspaltiger Rechtsinhalt bis 720 px, Zwischenüberschriften in der ursprünglichen Schreibweise und abgestufte globale Abstände. |
+| V06-F08–F09 | PASS | Unterstrichene, umbrechbare Textlinks für Telefon und E-Mail mit geprüften Zielen, Hover und Tastaturfokus. |
+| V06-F10 | PASS | Gemeinsames Rechtslayout für Impressum und VISUAL-07. Die bisherige Datenschutzdarstellung blieb bei 320, 768, 1440 und 1920 px pixelgleich. |
+| V06-F11–F15 | PASS | Globale Farb- und Typografierollen, semantische Überschriften und unveränderte Rechtsangaben. Die gemessenen Textkontraste erfüllen WCAG AA. |
+
 ## Kontaktseite
 
 Der kompakte Seiteneinstieg enthält Eyebrow, H1 und Einleitung auf `--navy`.

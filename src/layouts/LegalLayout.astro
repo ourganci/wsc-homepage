@@ -4,17 +4,73 @@ import PageLayout from './PageLayout.astro';
 interface Props {
   title: string;
   heading: string;
+  editorial?: boolean;
 }
-const { title, heading } = Astro.props;
+const { title, heading, editorial = false } = Astro.props;
 ---
-<PageLayout title={title} description={heading} mainClass="legal-page">
+<PageLayout title={title} description={heading} mainClass={editorial ? undefined : 'legal-page'}>
+  {editorial ? (
+    <>
+      <header class="section legal-intro">
+        <div class="container section-intro">
+          <span class="eyebrow light">Rechtliches</span>
+          <h1 class="page-title" id="legal-heading">{heading}</h1>
+        </div>
+      </header>
+      <article class="container section legal-article" aria-labelledby="legal-heading">
+        <div class="legal-copy"><slot /></div>
+      </article>
+    </>
+  ) : (
     <article aria-labelledby="legal-heading">
       <h1 id="legal-heading">{heading}</h1>
       <slot />
     </article>
+  )}
 </PageLayout>
 
 <style>
+  .legal-intro,
+  .legal-article {
+    padding-block: calc(var(--section-space) / 2);
+  }
+
+  .legal-intro { background: var(--navy); }
+  .legal-intro .page-title { color: var(--white); }
+
+  .legal-copy {
+    max-width: var(--section-copy-width);
+    container-type: inline-size;
+    color: var(--ink);
+    font: 400 var(--type-section-description)/1.6 var(--font-body);
+    overflow-wrap: anywhere;
+  }
+
+  .legal-copy > :global(*) { margin-block: 0; }
+  .legal-copy > :global(* + *) { margin-block-start: var(--section-intro-gap); }
+  .legal-copy > :global(:where(h2, h3)) {
+    color: var(--navy);
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .legal-copy > :global(h2) {
+    /* Keep the 9.1em legal heading word intact in narrow columns. */
+    font-size: min(var(--type-section-subtitle), 10.5cqi);
+  }
+  .legal-copy > :global(h3) { font-size: var(--type-card); }
+  .legal-copy > :global(* + :is(h2, h3)) { margin-block-start: var(--grid-gap); }
+  .legal-copy > :global(:where(ul, ol)) { padding-inline-start: 1.4em; }
+
+  .legal-copy :global(a) {
+    color: var(--blue);
+    text-decoration: underline;
+  }
+
+  .legal-copy :global(a:hover) { color: var(--navy); }
+
   :global(.legal-page) {
     max-width: 850px;
     width: calc(100% - 40px);
