@@ -1,48 +1,72 @@
-<section class="team-editorial" id="mannschaft" aria-labelledby="team-editorial-heading">
+<section class="section team-editorial" id="mannschaft" aria-labelledby="team-editorial-heading">
   <div class="container team-editorial-layout">
-    <div class="team-mark" data-reveal="left" aria-hidden="true">Dein<br />Nächster<br />Schritt.</div>
+    <div class="section-subtitle team-mark" data-reveal="left" aria-hidden="true">
+      <span>Mut.</span>
+      <span>Ehrgeiz.</span>
+      <span>Respekt.</span>
+    </div>
     <div class="team-copy" data-reveal="right">
-      <span class="eyebrow light">Nachwuchs &amp; Wettkampf</span>
-      <h2 class="h2" id="team-editorial-heading">Heute trainieren. <span>Morgen Erfahrungen sammeln.</span></h2>
-      <p>Unser Verein befindet sich im Aufbau. Derzeit konzentrieren wir uns auf die sportliche Ausbildung und individuelle Entwicklung unserer Nachwuchssportler.</p>
-      <p>Perspektivisch möchten wir interessierten Kindern und Jugendlichen durch geeignete Einsteigerturniere erste Wettkampferfahrungen ermöglichen.</p>
-      <p>Dabei begleiten wir unsere Sportler entsprechend ihren individuellen Fähigkeiten und ihrem Entwicklungsstand.</p>
-      <p>Die Teilnahme an Wettkämpfen ist freiwillig. Freude am Sport und persönliche Entwicklung stehen für uns an erster Stelle.</p>
+      <header class="section-intro">
+        <span class="eyebrow light">Nachwuchs &amp; Wettkampf</span>
+        <h2 class="section-title" id="team-editorial-heading">Erste Schritte auf der Wettkampfmatte.</h2>
+      </header>
+      <p class="section-description">Eine fundierte sportliche Ausbildung bildet die Grundlage für den Einstieg in den Wettkampfsport.</p>
+      <p class="section-description">Unser Ziel ist es, interessierten Kindern und Jugendlichen durch geeignete Einsteigerturniere erste Wettkampferfahrungen zu ermöglichen.</p>
+      <p class="section-description">Dabei begleiten wir unsere Sportler individuell und orientieren uns an ihren Fähigkeiten und ihrem Entwicklungsstand.</p>
+      <p class="section-description">Die Teilnahme an Wettkämpfen ist freiwillig. Freude am Ringen und die persönliche Entwicklung stehen für uns an erster Stelle.</p>
     </div>
   </div>
 </section>
 
 <style>
   .team-editorial {
-    overflow: hidden;
-    padding-block: clamp(58px, 8vw, 108px);
     background: var(--navy);
     color: var(--white);
   }
 
   .team-editorial-layout {
     display: grid;
-    grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
-    align-items: center;
-    gap: clamp(24px, 6vw, 82px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--grid-gap);
   }
 
   .team-mark {
-    padding-block: 20px;
-    border-block: 1px solid rgb(255 255 255 / 28%);
-    font: 800 clamp(3rem, 7vw, 7rem)/.84 var(--font-display);
-    text-transform: uppercase;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--section-intro-gap);
+    margin: 0;
+    padding-block: var(--section-intro-gap);
+    border-block: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+    color: var(--neutral-panel);
   }
 
-  .team-copy .eyebrow { color: #9ebcf5; }
-  .team-copy .h2 { margin: 14px 0 15px; color: var(--white); font-size: clamp(2.1rem, 4.5vw, 4rem); line-height: .95; }
-  .team-copy .h2 span { display: block; color: #a9c5ff; }
-  .team-copy p { max-width: 700px; margin: 0; color: #e0e8f5; font-size: .94rem; line-height: 1.65; }
-  .team-copy p + p { margin-top: 12px; }
+  .team-copy {
+    display: grid;
+    gap: var(--section-intro-gap);
+  }
 
-  @media (max-width: 600px) {
-    .team-editorial-layout { grid-template-columns: minmax(0, 1fr); }
-    .team-mark { font-size: clamp(3.75rem, 15vw, 5.5rem); }
-    .team-copy .h2 { font-size: clamp(2.3rem, 10.5vw, 3.2rem); }
+  .team-copy .section-title {
+    color: inherit;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .team-copy .section-description { color: var(--neutral-panel); }
+
+  @media (min-width: 1024px) {
+    .team-editorial-layout {
+      grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+      align-items: center;
+    }
+
+    .team-mark {
+      container-type: inline-size;
+      flex-flow: column nowrap;
+    }
+
+    .team-mark span {
+      /* The longest word is 3.48em wide in Barlow Condensed 800. */
+      font-size: 24cqi;
+    }
   }
 </style>

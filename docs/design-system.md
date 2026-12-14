@@ -45,16 +45,17 @@ Textlinks verwenden die globale Ankergrundlage mit geerbter Farbe. Im Kontext k�
 
 ## Bestehende Ausnahmen
 
-Der Hero, der Header, gestaffelte Karussellkarten samt Navigation, Layouts von Trainerprofil und Trainingsplan sowie die Rechtstexte besitzen eigene Anforderungen. Auch der kompaktere Seitentitel auf der Wettkampfseite bei höchstens 600 px bleibt eine bestehende Ausnahme. Die globalen Rollen stehen für reguläre Inhalte bereit. Für Altbestand gelten bis zur Einzelabnahme weiterhin die vorhandenen `.h2`- und nicht aktivierten `.btn`-Stile.
+Der Hero, der Header, gestaffelte Karussellkarten samt Navigation, Layouts von Trainerprofil und Trainingsplan sowie die Rechtstexte besitzen eigene Anforderungen. Die globalen Rollen stehen für reguläre Inhalte bereit. Für Altbestand gelten bis zur Einzelabnahme weiterhin die vorhandenen `.h2`- und nicht aktivierten `.btn`-Stile.
 
 ## Abschnitt mit Handlungsaufforderung
 
 `SectionCTA.astro` verwaltet den hellblauen Hintergrund, die Abschnittsabstände und
-das Raster mit Text und Aktionen. Text und Aktionen beginnen oben auf gleicher Höhe.
-Sekundäre Layoutregeln in einzelnen Seiten sind dafür nicht erforderlich.
-Bis einschließlich 600 px stehen beide Bereiche
-untereinander. Die Komponente nutzt `.section-intro`, `.eyebrow`, `.section-title`
-und `.section-description` sowie `.btn-standard` mit `.btn-primary` oder
+das Raster mit Text und Aktionen. Unter 1024 px stehen beide Bereiche
+linksbündig untereinander. Ab 1024 px stehen sie nebeneinander und sind
+vertikal zueinander zentriert. Der Aktionsblock ist bis zu 312 px breit und
+passt sich auf schmaleren Flächen der verfügbaren Breite an. Die Komponente
+nutzt `.section-intro`, `.eyebrow`, `.section-title` und `.section-description`
+sowie `.btn-standard` mit `.btn-primary` oder
 `.btn-secondary`. Die vorhandenen Reveal- und Reduced-Motion-Regeln gelten auch hier.
 
 - Pflichtfelder sind `id`, `eyebrow`, `title` und `primary`.
@@ -64,9 +65,9 @@ und `.section-description` sowie `.btn-standard` mit `.btn-primary` oder
   Beide Links füllen dieselbe Aktionsbreite und verwenden die globalen Buttonmaße.
 
 Startseite und Trainingsseite verwenden die Komponente über
-`TrialTrainingCTA.astro`. Die Vereinsseite bindet sie mit einer einzelnen
-Mitgliedschaftsaktion direkt ein. Der Wettkampf-CTA und das Kontaktlayout
-behalten ihre bestehenden Implementierungen.
+`TrialTrainingCTA.astro`. Vereins- und Wettkampfseite binden sie mit einer
+einzelnen Aktion direkt ein. Das Kontaktlayout behält seine bestehende
+Implementierung.
 
 Reguläre Abschnittseinleitungen beginnen oben links am gemeinsamen Container.
 Eyebrow, Titel und optionaler Untertitel stehen in `.section-intro` untereinander
@@ -74,3 +75,39 @@ mit dem globalen Abstand. Breakpoints dürfen das Inhaltsraster verändern. Die
 Reihenfolge und Ausrichtung der Einleitung gelten bei jeder Breite.
 Individuelle Inhaltslayouts bleiben möglich. Reguläre abschließende CTAs
 verwenden `SectionCTA.astro`.
+
+## Wettkampfseite
+
+Auf `/wettkampf/` teilen sich Seiteneinstieg und Wettkampfverständnis eine
+Inhaltskante. Die H1 verwendet die globale Seitentitelrolle und wird in schmalen
+Containern auf die verfügbare Breite begrenzt. Die beiden Sätze bilden eigene
+Zeilengruppen. Das Wettkampfverständnis nutzt die Untertitelrolle und die globale
+Lesetextbreite.
+
+Der dunkelblaue Nachwuchsbereich verwendet die globalen `.container`- und
+`.section`-Maße. Unter 1024 px steht er einspaltig. Die drei Begriffe „Mut.
+Ehrgeiz. Respekt.“ laufen nebeneinander und können an den Wortgrenzen umbrechen.
+Ab 1024 px stehen sie in drei Zeilen links vom gesamten Textblock und sind
+vertikal dazu zentriert. Die Schriftgröße beträgt dort 24 Prozent der linken
+Spaltenbreite. Schriftfamilie, Gewicht und Zeilenhöhe stammen aus der
+Untertitelrolle. Die horizontalen Trennlinien gehören zum Schmuckelement.
+
+### Abschluss VISUAL-04
+
+Die manuelle Nachprüfung von FIX.2 ist abgeschlossen. Die folgenden IDs sind nach
+den Befundgruppen des Auftrags zusammengefasst. Der Status gilt für jede ID in
+der Zeile.
+
+| Findings | Status | Abgenommener Stand |
+|---|---|---|
+| V04-F01–F05, V04-F21–F22 | PASS | Integrierter Seiteneinstieg, gemeinsame Inhaltskante, lesbare Textbreite, abgestufte H1/H2 und responsive Titelumbrüche. |
+| V04-F06–F10 | PASS | Dunkelblauer Nachwuchsbereich mit Trennlinien, klarer Hierarchie, inhaltsabhängiger Höhe und zweispaltiger Anordnung ab 1024 px. |
+| V04-F11, V04-F24 | PASS | Zentraler CTA mit „Training entdecken“ und Link zur Trainingsseite. Text und Aktionsgruppe sind im breiten Raster vertikal zentriert. |
+| V04-F12–F19 | PASS | Globale Inhaltsrollen, Farbtokens, Abstände und Buttons. Redundante lokale Regeln entfernt. Textkontraste im Seiteninhalt erfüllen WCAG AA. Fokus und Reduced Motion geprüft. |
+| V04-F20, V04-F23 | PASS | Die ursprüngliche Zeilenhöhe `0.84` bot dem Ä im Schmuckelement zu wenig Platz. Das freigegebene Statement nutzt die globale Untertitel-Zeilenhöhe `1`. Mehrzeilige Titel wurden auf Überlappungen geprüft. |
+| V04-FIX-01 | PASS | Großformatiges, spaltenbezogenes und vertikal zentriertes Statement auf dem Desktop. |
+| V04-FIX-02 | PASS | Einspaltiger Nachwuchsbereich unter 1024 px, zweispaltig ab 1024 px. |
+| V04-FIX-03 | PASS | Drei Begriffe mit natürlichem Umbruch auf schmalen Viewports und drei Zeilen auf dem Desktop. |
+| V04-FIX-04 | PASS | Zentraler CTA-Wechsel bei 1024 px. Startseite, Verein, Training und Wettkampf mit ihren jeweiligen Texten und Aktionen geprüft. |
+| V04-FIX-05 | PASS | Globale Abschnittsabstände und inhaltsabhängige Höhe. |
+| VISUAL-04-FIX.2 | PASS | Vergrößertes Desktop-Statement mit 24 Prozent der linken Spaltenbreite. Mobile und Tablet pixelgleich zu FIX.1. Manuell freigegeben. |

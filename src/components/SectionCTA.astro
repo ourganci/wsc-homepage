@@ -44,13 +44,17 @@ const headingId = `${id}-heading`;
 
 <style>
   .section-cta { background: var(--off-blue); padding-block: clamp(34px, 5vw, 68px); }
-  .section-cta-inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); align-items: start; gap: clamp(32px, 6vw, 80px); }
+  .section-cta-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .section-cta .section-description { max-width: 540px; }
   .section-cta-actions { display: grid; gap: 24px; width: min(100%, 312px); }
   .section-cta-actions .btn-standard { width: 100%; }
   .section-cta-actions .section-description { margin-bottom: 14px; }
 
-  @media (max-width: 600px) {
-    .section-cta-inner { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  @media (min-width: 1024px) {
+    .section-cta-inner {
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
+      align-items: center;
+      gap: min(6vw, 80px);
+    }
   }
 </style>

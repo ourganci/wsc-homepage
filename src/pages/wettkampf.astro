@@ -1,76 +1,53 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import PageIntro from '../components/PageIntro.astro';
 import CompetitionTeam from '../components/CompetitionTeam.astro';
+import SectionCTA from '../components/SectionCTA.astro';
 import { sitePath } from '../utils/site-path';
 ---
 <PageLayout mainClass="competition-page" title="Wettkampf und Nachwuchsentwicklung | WSC Mainz e.V." description="Erfahre, wie der WSC Mainz e.V. seine Nachwuchssportler individuell fördert und behutsam an erste Wettkampferfahrungen im Ringsport heranführt.">
-  <PageIntro eyebrow="Wettkampf" title="Herausforderungen annehmen. Gemeinsam wachsen." description="Sportliche Entwicklung, wertvolle Erfahrungen und Gemeinschaft auf der Matte." />
-
-  <section class="competition-approach container" aria-labelledby="competition-approach-title">
-    <div class="approach-copy" data-reveal="up">
-      <h2 class="h2" id="competition-approach-title">Unser Wettkampfverständnis.</h2>
-      <p>Wettkämpfe bieten die Möglichkeit, das Erlernte anzuwenden, wertvolle Erfahrungen zu sammeln und sich sportlich weiterzuentwickeln.</p>
-      <p>Beim WSC Mainz e.V. steht dabei nicht allein das Ergebnis im Mittelpunkt. Mut, Fairness, Selbstvertrauen und Teamgeist sind für uns ebenso wichtig wie die sportliche Leistung.</p>
+  <section class="section competition-approach" aria-labelledby="competition-title">
+    <div class="container">
+      <header class="section-intro competition-intro">
+        <span class="eyebrow">Wettkampf</span>
+        <h1 class="page-title" id="competition-title"><span>Herausforderungen annehmen.</span> <span>Gemeinsam wachsen.</span></h1>
+        <p class="section-lead">Sportliche Entwicklung, wertvolle Erfahrungen und Gemeinschaft auf der Matte.</p>
+      </header>
+      <div class="approach-copy" data-reveal="up">
+        <h2 class="section-subtitle">Unser Wettkampf&shy;verständnis.</h2>
+        <p class="section-description">Auf der Ringermatte lernen unsere Sportler, Herausforderungen anzunehmen, Verantwortung zu übernehmen und über sich hinauszuwachsen.</p>
+        <p class="section-description">Dabei zählt für uns nicht allein das Ergebnis. Mut, Fairness, Respekt und Selbstvertrauen sind ebenso wichtig wie die sportliche Leistung. Wir verstehen Wettkämpfe als Chance, sich sportlich und persönlich weiterzuentwickeln.</p>
+      </div>
     </div>
   </section>
 
   <CompetitionTeam />
 
-  <section class="competition-cta" aria-labelledby="competition-cta-title">
-    <div class="container cta-inner" data-reveal="up">
-      <h2 id="competition-cta-title">Dein Weg beginnt im Training.</h2>
-      <a class="btn btn-primary" href={sitePath('/training/')}>Training entdecken</a>
-    </div>
-  </section>
+  <SectionCTA id="wettkampf-training" eyebrow="Dein nächster Schritt" title="Dein Weg beginnt im Training." primary={{ label: 'Training entdecken', href: sitePath('/training/') }} />
 </PageLayout>
 
 <style>
-  @media (max-width: 600px) {
-    :global(.competition-page .page-intro h1) {
-      font-size: clamp(1.75rem, 9.5vw, 2.75rem);
-    }
-  }
+  .competition-intro { container-type: inline-size; }
 
-  .competition-approach {
-    padding-block: clamp(20px, 3vw, 40px) clamp(40px, 5vw, 70px);
-  }
-
-  .approach-copy {
-    max-width: 720px;
-    padding-top: clamp(24px, 4vw, 48px);
-    border-top: 1px solid var(--line);
-  }
-
-  .approach-copy .h2 {
-    margin: 0;
-    font-size: clamp(1.75rem, 4.8vw, 3.65rem);
+  .page-title {
+    max-width: 100%;
+    /* The longest title line on narrow screens measures 8.11em in Barlow Condensed. */
+    font-size: min(var(--type-page-title), 12.2cqi);
     overflow-wrap: anywhere;
   }
 
-  .approach-copy p {
-    margin: .85rem 0 0;
-    color: var(--muted);
-    line-height: 1.65;
+  .page-title span { display: block; }
+
+  .competition-intro .section-lead { text-wrap: pretty; }
+
+  .approach-copy {
+    display: grid;
+    gap: var(--section-intro-gap);
+    max-width: var(--section-copy-width);
+    margin-top: var(--grid-gap);
   }
 
-  .competition-cta {
-    background: var(--off-blue);
-    padding-block: clamp(24px, 4vw, 44px);
-  }
-
-  .cta-inner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px 24px;
-  }
-
-  .cta-inner h2 {
+  .approach-copy .section-subtitle {
     margin: 0;
-    color: var(--navy);
-    font: 800 var(--type-card)/1 var(--font-display);
-    text-transform: uppercase;
+    overflow-wrap: anywhere;
   }
 </style>
