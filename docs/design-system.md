@@ -80,10 +80,10 @@ verwenden `SectionCTA.astro`.
 
 ## Rechtsseiten
 
-Das Rechtslayout in `LegalLayout.astro` ist der verbindliche Standard für
-Impressum und Datenschutzerklärung. Das Impressum verwendet es über
-`editorial`. Die Datenschutzerklärung behält bis zur Umstellung in VISUAL-07
-ihren bisherigen Layoutzweig.
+`LegalLayout.astro` ist der einzige verbindliche Layoutstandard für Rechtsseiten.
+Impressum und Datenschutzerklärung verwenden denselben Layoutzweig. Die bisherige
+`editorial`-Umschaltung und die zugehörigen `.legal-page`-Sonderregeln wurden
+mit der Migration entfernt.
 
 Der kurze Navy-Einstieg verwendet die helle Eyebrow und den weißen globalen
 Seitentitel. Der weiße Rechtsinhalt beginnt an derselben Containerkante und bleibt
@@ -111,6 +111,20 @@ der jeweiligen Befundgruppe.
 | V06-F08–F09 | PASS | Unterstrichene, umbrechbare Textlinks für Telefon und E-Mail mit geprüften Zielen, Hover und Tastaturfokus. |
 | V06-F10 | PASS | Gemeinsames Rechtslayout für Impressum und VISUAL-07. Die bisherige Datenschutzdarstellung blieb bei 320, 768, 1440 und 1920 px pixelgleich. |
 | V06-F11–F15 | PASS | Globale Farb- und Typografierollen, semantische Überschriften und unveränderte Rechtsangaben. Die gemessenen Textkontraste erfüllen WCAG AA. |
+
+### Abschluss VISUAL-07
+
+Die Datenschutzerklärung wurde manuell visuell abgenommen. Der Status gilt für
+jede ID der jeweiligen Befundgruppe.
+
+| Findings | Status | Abgenommener Stand |
+|---|---|---|
+| V07-F01–F05 | PASS | Gemeinsames Rechtslayout mit kompaktem Navy-Einstieg, globaler H1, durchgehender linker Inhaltskante und maximal 720 px Lesebreite. |
+| V07-F06–F10 | PASS | Globale Schriftrollen und abgestufte Abstände für Überschriften, Fließtext und Listen. Unterstrichene Textlinks mit geprüftem Hover und Tastaturfokus. |
+| V07-F11–F12 | PASS | Der vollständige rechtliche Inhalt ist unverändert. Alle vier Linkziele einschließlich des PDF-Verweises wurden geprüft. |
+| V07-F13 | PASS | Alter Layoutzweig, Umschaltung und redundante Regeln entfernt. |
+| V07-F14–F15 | PASS | Darstellung bei 14 Breiten von 320 bis 1920 px geprüft. Gemessene Textkontraste erfüllen WCAG AA. |
+| V07-F16 | PASS | Impressum bei allen 14 Breiten pixelgleich zum abgenommenen Stand. Root- und Pages-Build sowie technische Prüfungen erfolgreich. |
 
 ## Kontaktseite
 
