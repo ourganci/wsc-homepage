@@ -19,6 +19,7 @@ export const club = {
   name: 'WSC Mainz e.V.',
   fullName: 'WSC Mainz e. V. – Wrestling Sport Club Mainz',
   foundingYear: 2026,
+  foundingMonth: 'September',
   membership: {
     applicationUrl: `${membershipOrigin}/antrag`,
     privacyNoticeUrl: `${membershipOrigin}/downloads/datenschutzhinweise.pdf`,

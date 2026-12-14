@@ -1,6 +1,5 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import PageIntro from '../components/PageIntro.astro';
 import ClubIntroduction from '../components/ClubIntroduction.astro';
 import ClubHistory from '../components/ClubHistory.astro';
 import Distinctions from '../components/Distinctions.astro';
@@ -9,18 +8,9 @@ import ClubMembershipCTA from '../components/ClubMembershipCTA.astro';
 import { club } from '../data/club';
 ---
 <PageLayout title={`Unser Verein | ${club.name}`} description="Lerne den WSC Mainz e.V. kennen: einen Ringverein in Mainz, der sportliche Erfahrung, Nachwuchsförderung und ehrenamtliches Engagement verbindet.">
-  <div class="club-page-opening">
-    <PageIntro eyebrow={club.name} title="Unser Verein" description="Gemeinschaft. Leidenschaft. Verantwortung." />
-    <ClubIntroduction />
-  </div>
+  <ClubIntroduction />
   <ClubHistory />
   <Distinctions />
   <ClubOfficials />
   <ClubMembershipCTA />
 </PageLayout>
-
-<style>
-  .club-page-opening :global(.club-editorial) {
-    padding-block-start: clamp(1.5rem, 3vw, 2.25rem);
-  }
-</style>

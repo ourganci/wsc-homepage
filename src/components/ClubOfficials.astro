@@ -5,10 +5,10 @@ import { sitePath } from '../utils/site-path';
 
 <section class="section club-officials" id="funktionaere" aria-labelledby="officials-title">
   <div class="container">
-    <header class="officials-header">
+    <header class="officials-header section-intro">
       <span class="eyebrow">Vorstand &amp; Funktionäre</span>
-      <h2 id="officials-title">Die Menschen hinter dem Verein.</h2>
-      <p>Hinter dem WSC Mainz e.V. stehen Menschen, die mit Leidenschaft und ehrenamtlichem Engagement Verantwortung für die sportliche und organisatorische Entwicklung des Vereins übernehmen.</p>
+      <h2 class="section-title" id="officials-title">Die Menschen hinter dem Verein.</h2>
+      <p class="section-description">Hinter dem WSC Mainz e.V. stehen Menschen, die mit Leidenschaft und ehrenamtlichem Engagement Verantwortung für die sportliche und organisatorische Entwicklung des Vereins übernehmen.</p>
     </header>
 
     <div class="officials-grid">
@@ -42,25 +42,6 @@ import { sitePath } from '../utils/site-path';
   .officials-header {
     max-width: 780px;
     margin-bottom: clamp(20px, 3vw, 30px);
-  }
-
-  .officials-header h2 {
-    margin: 14px 0 12px;
-    color: var(--navy);
-    font-family: var(--font-display);
-    font-size: clamp(2.5rem, 5vw, 4.25rem);
-    font-weight: 800;
-    letter-spacing: -.025em;
-    line-height: .96;
-    text-transform: uppercase;
-  }
-
-  .officials-header p {
-    max-width: 700px;
-    margin: 0;
-    color: var(--muted);
-    font-size: var(--type-body);
-    line-height: 1.7;
   }
 
   .officials-grid {
@@ -130,14 +111,7 @@ import { sitePath } from '../utils/site-path';
     border-top: 2px solid var(--blue);
   }
 
-  .official-info h3 {
-    margin: 0 0 6px;
-    color: var(--navy);
-    font-family: var(--font-display);
-    font-size: clamp(1.35rem, 2.2vw, 1.8rem);
-    font-weight: 700;
-    line-height: 1;
-  }
+  .official-info h3 { margin: 0 0 6px; color: var(--navy); font: 800 var(--type-card)/1.1 var(--font-display); }
 
   .official-info ul {
     display: grid;
@@ -145,7 +119,7 @@ import { sitePath } from '../utils/site-path';
     margin: 0;
     padding: 0;
     color: var(--muted);
-    font-size: .82rem;
+    font-size: var(--type-body);
     line-height: 1.45;
     list-style: none;
   }

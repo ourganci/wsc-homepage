@@ -1,13 +1,18 @@
 ---
 import { club } from '../data/club';
 ---
+
 <section class="club-membership" aria-labelledby="membership-title">
   <div class="container membership-inner" data-reveal="up">
-    <div>
-      <h2 id="membership-title">Gemeinsam mehr erreichen.</h2>
-      <p>Werde Teil des {club.name}</p>
+    <div class="membership-copy">
+      <span class="eyebrow">Dein nächster Schritt</span>
+      <h2 class="section-title" id="membership-title">Gemeinsam mehr erreichen.</h2>
+      <p class="section-description">Werde Teil des {club.name}</p>
     </div>
-    <a class="btn btn-primary" href={club.membership.applicationUrl}>Mitglied werden</a>
+    <a class="btn btn-standard btn-primary" href={club.membership.applicationUrl}>
+      Mitglied werden
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </a>
   </div>
 </section>
 
@@ -22,18 +27,14 @@ import { club } from '../data/club';
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 14px 24px;
+    gap: 18px 24px;
   }
 
-  h2 {
-    margin: 0;
-    color: var(--navy);
-    font: 800 var(--type-card)/1 var(--font-display);
-    text-transform: uppercase;
-  }
+  .membership-copy { display: grid; justify-items: start; gap: 10px; }
+  .membership-copy .section-title { font-size: clamp(2rem, 3.2vw, 3rem); }
+  .membership-copy .section-description { color: var(--ink); }
 
-  p {
-    margin: .35rem 0 0;
-    color: var(--ink);
+  @media (max-width: 600px) {
+    .membership-inner { align-items: flex-start; }
   }
 </style>

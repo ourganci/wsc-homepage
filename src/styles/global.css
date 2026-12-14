@@ -136,8 +136,8 @@
 
 .club-editorial-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
-  grid-template-areas: "eyebrow image" "heading image" "intro image" "principles principles";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-areas: "eyebrow image" "heading image" "intro image";
   align-items: start;
   column-gap: clamp(42px, 7vw, 104px);
   row-gap: 22px;
@@ -147,59 +147,15 @@
 .club-editorial-heading { grid-area: heading; }
 .club-editorial-intro { grid-area: intro; }
 .club-editorial-image { grid-area: image; }
-.club-principles { grid-area: principles; }
 
 .club-editorial-heading {
   margin-bottom: 27px;
-  font-size: clamp(3.2rem, 6.4vw, 6.5rem);
+  max-width: 700px;
 }
 
-.club-intro {
+.club-editorial-intro .section-description {
   max-width: 620px;
   margin: 0 0 15px;
-  color: #46566d;
-  font-size: clamp(1rem, 1.15vw, 1.125rem);
-  line-height: 1.75;
-}
-
-.club-principles {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: clamp(20px, 4vw, 54px);
-  margin-top: 12px;
-  border-top: 1px solid var(--line);
-}
-
-.club-principle {
-  display: grid;
-  grid-template-columns: 34px minmax(0, 1fr);
-  gap: 14px;
-  padding: 20px 0 0;
-}
-
-.club-principle-number {
-  padding-top: 4px;
-  color: var(--blue);
-  font-size: .6875rem;
-  font-weight: 800;
-  letter-spacing: .12em;
-}
-
-.club-principle h3 {
-  margin: 0 0 4px;
-  color: var(--navy);
-  font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2vw, 1.8rem);
-  line-height: 1.05;
-  text-transform: uppercase;
-}
-
-.club-principle p {
-  max-width: 520px;
-  margin: 0;
-  color: var(--muted);
-  font-size: .875rem;
-  line-height: 1.6;
 }
 
 .club-editorial-image {
@@ -248,7 +204,7 @@
   .hero-photo { object-position: right center; }
   .club-editorial-grid {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "eyebrow" "heading" "intro" "image" "principles";
+    grid-template-areas: "eyebrow" "heading" "intro" "image";
     gap: 0;
   }
   .club-editorial-heading { margin-top: 12px; }
@@ -258,10 +214,6 @@
     aspect-ratio: 4 / 3;
     margin: 18px 0 0;
   }
-  .club-principles { margin-top: clamp(30px, 5vw, 44px); }
-  .club-principles { grid-template-columns: minmax(0, 1fr); }
-  .club-principle { padding-block: 15px; border-bottom: 1px solid var(--line); }
-  .club-editorial-heading { font-size: clamp(3rem, 7vw, 4.5rem); }
 }
 
 @media (max-width: 600px) {
@@ -278,7 +230,6 @@
   .club-editorial-grid { gap: 0; }
   .club-editorial-heading { font-size: clamp(3rem, 12vw, 4rem); }
   .club-editorial-image { margin-top: 16px; }
-  .club-principle { grid-template-columns: 34px minmax(0, 1fr); gap: 10px; padding-block: 15px; }
 }
 
 .site-header .mobile-home,

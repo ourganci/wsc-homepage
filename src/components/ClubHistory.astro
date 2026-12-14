@@ -6,13 +6,13 @@ import { club } from '../data/club';
   <div class="container">
     <header class="history-header" data-reveal="up">
       <span class="eyebrow">Unsere Geschichte</span>
-      <h2 id="history-title">Aus Leidenschaft entstanden.<br />Für Gemeinschaft gegründet.</h2>
+      <h2 class="section-title" id="history-title">Aus Leidenschaft entstanden.<br />Für Gemeinschaft gegründet.</h2>
     </header>
 
     <div class="history-facts" aria-label="Vereinsgeschichte in Zahlen" data-reveal="up">
       <div class="history-fact">
         <strong>{club.foundingYear}</strong>
-        <span>Gründungsjahr</span>
+        <span>Gegründet im {club.foundingMonth}</span>
       </div>
       <div class="history-fact">
         <strong>20+</strong>
@@ -22,26 +22,26 @@ import { club } from '../data/club';
 
     <div class="history-chapters">
       <article class="history-chapter" aria-labelledby="history-founding" data-reveal="up">
-        <h3 id="history-founding">Unsere Gründung</h3>
+        <h3 class="section-subtitle" id="history-founding">Unsere Gründung</h3>
         <div class="history-copy">
-          <p>Der WSC Mainz e.V. wurde {club.foundingYear} von sportbegeisterten Freunden und Wegbegleitern gegründet. Unsere gemeinsame Idee: den Ringsport in Mainz für Menschen unterschiedlicher Altersgruppen und sportlicher Erfahrungsstufen zugänglich zu machen.</p>
-          <p>Als breitensportorientierter Verein verbinden wir qualifiziertes Training mit Freude an der Bewegung, individueller Entwicklung und Gemeinschaft.</p>
+          <p class="section-description">Der WSC Mainz e.V. wurde im {club.foundingMonth} {club.foundingYear} von sportbegeisterten Freunden und Wegbegleitern gegründet. Unsere gemeinsame Idee: den Ringsport in Mainz für Menschen unterschiedlicher Altersgruppen und sportlicher Erfahrungsstufen zugänglich zu machen.</p>
+          <p class="section-description">Als breitensportorientierter Verein verbinden wir qualifiziertes Training mit Freude an der Bewegung, individueller Entwicklung und Gemeinschaft.</p>
         </div>
       </article>
 
       <article class="history-chapter" aria-labelledby="history-first-steps" data-reveal="up">
-        <h3 id="history-first-steps">Die ersten Schritte</h3>
+        <h3 class="section-subtitle" id="history-first-steps">Die ersten Schritte</h3>
         <div class="history-copy">
-          <p>Bereits im Gründungsjahr wuchs unser Verein auf mehr als 20 Mitglieder. Besonders unser Kinder- und Jugendtraining stößt auf große Resonanz.</p>
-          <p>Die kontinuierliche technische und athletische Entwicklung unserer Nachwuchssportler bestärkt uns darin, den Verein verantwortungsvoll und nachhaltig weiterzuentwickeln.</p>
+          <p class="section-description">Bereits im Gründungsjahr wuchs unser Verein auf mehr als 20 Mitglieder. Besonders unser Kinder- und Jugendtraining stößt auf große Resonanz.</p>
+          <p class="section-description">Die kontinuierliche technische und athletische Entwicklung unserer Nachwuchssportler bestärkt uns darin, den Verein verantwortungsvoll und nachhaltig weiterzuentwickeln.</p>
         </div>
       </article>
 
       <article class="history-chapter" aria-labelledby="history-future" data-reveal="up">
-        <h3 id="history-future">Gemeinsam in die Zukunft</h3>
+        <h3 class="section-subtitle" id="history-future">Gemeinsam in die Zukunft</h3>
         <div class="history-copy">
-          <p>Wir möchten unsere Trainingsangebote für Jugendliche und Erwachsene erweitern und einen Ort für Fitness, sportlichen Ausgleich und gemeinschaftlichen Erfahrungsaustausch schaffen.</p>
-          <p>Unsere Nachwuchssportler wollen wir außerdem behutsam an den Wettkampfsport heranführen und ihnen durch geeignete Einsteigerturniere erste Wettkampferfahrungen ermöglichen.</p>
+          <p class="section-description">Wir möchten unsere Trainingsangebote für Jugendliche und Erwachsene erweitern und einen Ort für Fitness, sportlichen Ausgleich und gemeinschaftlichen Erfahrungsaustausch schaffen.</p>
+          <p class="section-description">Unsere Nachwuchssportler wollen wir außerdem behutsam an den Wettkampfsport heranführen und ihnen durch geeignete Einsteigerturniere erste Wettkampferfahrungen ermöglichen.</p>
         </div>
       </article>
     </div>
@@ -56,17 +56,6 @@ import { club } from '../data/club';
 
   .history-header {
     max-width: 850px;
-  }
-
-  .history-header h2 {
-    margin: 18px 0 0;
-    color: var(--navy);
-    font-family: var(--font-display);
-    font-size: clamp(2.5rem, 5.2vw, 4.5rem);
-    font-weight: 800;
-    letter-spacing: -.025em;
-    line-height: .96;
-    text-transform: uppercase;
   }
 
   .history-facts {
@@ -120,37 +109,15 @@ import { club } from '../data/club';
     border-bottom: 1px solid var(--line);
   }
 
-  .history-chapter h3 {
-    margin: 0;
-    color: var(--navy);
-    font-family: var(--font-display);
-    font-size: clamp(1.45rem, 2.2vw, 1.9rem);
-    font-weight: 700;
-    line-height: 1;
-    text-transform: uppercase;
-  }
-
   .history-copy {
     max-width: 770px;
   }
 
-  .history-copy p {
-    margin: 0;
-    color: var(--ink);
-    font-size: var(--type-body);
-    line-height: 1.7;
-  }
-
-  .history-copy p + p {
+  .history-copy .section-description + .section-description {
     margin-top: 13px;
   }
 
   @media (max-width: 640px) {
-    .history-header h2 {
-      font-size: clamp(2.35rem, 10.3vw, 3.25rem);
-      line-height: .98;
-    }
-
     .history-facts {
       margin-top: 27px;
     }
@@ -182,11 +149,7 @@ import { club } from '../data/club';
       padding-block: 16px;
     }
 
-    .history-chapter h3 {
-      font-size: 1.55rem;
-    }
-
-    .history-copy p + p {
+    .history-copy .section-description + .section-description {
       margin-top: 11px;
     }
   }
