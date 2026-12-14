@@ -32,7 +32,16 @@ export const club = {
     { group: 'Kinder & Jugendliche (6–15 Jahre)', days: 'Dienstag', time: '18:45–20:15' },
     { group: 'Kinder & Jugendliche (6–15 Jahre)', days: 'Freitag', time: '17:15–18:45' },
   ],
+  officials: [
+    { name: 'İlyas Duranoğlu', role: 'Sponsorenbeauftragter', focus: 'Sponsoring und Partnerschaften' },
+    { name: 'Özden Urgancı', role: 'Jugendbeauftragter', focus: 'Jugendarbeit, IT & Digitalisierung' },
+    { name: 'Levent Yılmaz', role: 'Kassenprüfer', focus: 'Kassenprüfung' },
+  ],
   trainers: [
-    { name: 'Hakan Cakici', focus: 'Kinder- und Jugendtraining · 6–15 Jahre' },
+    { name: 'Hakan Cakici', focus: 'Sportlicher Leiter und Trainer · Kinder- und Jugendtraining' },
+    { name: 'Kubilay Çakıcı', focus: 'Trainer · 6-facher Deutscher Meister · Bundesligaringer' },
+    { name: 'Mehmet Çakıcı', focus: 'Trainer · Türkischer Meister · EM-Teilnehmer für die Türkei · langjähriger Bundesligaringer' },
+    { name: 'Koray Çakıcı', focus: 'Trainer' },
+    { name: 'Alican Çakıcı', focus: 'Trainer' },
   ],
 } as const;
