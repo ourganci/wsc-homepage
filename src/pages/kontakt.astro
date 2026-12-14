@@ -1,6 +1,7 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import PageIntro from '../components/PageIntro.astro';
+import ActionIcon from '../components/ActionIcon.astro';
+import SectionCTA from '../components/SectionCTA.astro';
 import { club } from '../data/club';
 import { sitePath } from '../utils/site-path';
 
@@ -10,107 +11,112 @@ const emailHref = `mailto:${club.email}`;
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(club.trainingAddress)}`;
 ---
 <PageLayout title="Kontakt und Probetraining | WSC Mainz e.V." description="Kontaktiere den WSC Mainz e.V. bei Fragen zum Ringertraining, Probetraining oder zur Mitgliedschaft. Hier findest du unsere Kontaktdaten und den Trainingsort in Mainz.">
-  <PageIntro eyebrow="Kontakt" title="Wir freuen uns auf dich." description="Du hast Fragen zu unserem Verein, zum Training oder zur Mitgliedschaft? Nimm gerne Kontakt mit uns auf." />
+  <section class="section contact-intro" aria-labelledby="contact-title">
+    <div class="container">
+      <header class="section-intro">
+        <span class="eyebrow light">Kontakt</span>
+        <h1 class="page-title" id="contact-title">Wir freuen uns auf dich.</h1>
+        <p class="section-lead">Du hast Fragen zu unserem Verein, zum Training oder zur Mitgliedschaft? Nimm gerne Kontakt mit uns auf.</p>
+      </header>
+    </div>
+  </section>
 
-  <div class="container contact-grid contact-details">
-    <section aria-labelledby="club-contact-title">
-      <h2 id="club-contact-title">Kontakt zum Verein.</h2>
-      <address>
-        {club.name}<br />
-        {street}<br />
-        {postalCode} {city}
-      </address>
-      <a class="contact-link" href={emailHref}>{club.email}</a>
-    </section>
-    <section aria-labelledby="training-location-title">
-      <h2 id="training-location-title">Hier trainieren wir.</h2>
-      <address>
-        {trainingStreet}<br />
-        {trainingCity}
-      </address>
-      <a class="contact-link" href={directions}>Route planen</a>
-    </section>
-  </div>
-
-  <div class="contact-next">
+  <div class="section contact-details">
     <div class="container contact-grid">
-      <section aria-labelledby="trial-title">
-        <h2 id="trial-title">Dein erstes Training.</h2>
-        <p>Lerne unseren Verein bei einem kostenlosen Probetraining kennen. Vorkenntnisse sind nicht erforderlich. Frage deinen Termin vorab per E-Mail an.</p>
+      <section class="section-intro contact-group" aria-labelledby="club-contact-title">
+        <h2 class="section-subtitle" id="club-contact-title">Vereinsanschrift.</h2>
+        <address class="section-description">
+          {club.name.replace('e.V.', 'e. V.')}<br />
+          {street}<br />
+          {postalCode} {city}
+        </address>
         <div class="contact-actions">
-          <a class="btn btn-primary" href={`${emailHref}?subject=Anfrage%20Probetraining%20WSC`}>Probetraining anfragen</a>
-          <a class="contact-link" href={sitePath('/training/')}>Trainingszeiten und Infos</a>
+          <a class="btn btn-standard btn-secondary contact-email" href={emailHref}>
+            <span>{club.email}</span>
+            <ActionIcon icon="mail" />
+          </a>
         </div>
       </section>
-      <section aria-labelledby="membership-title">
-        <h2 id="membership-title">Mitglied werden.</h2>
-        <p>Werde Teil unserer Gemeinschaft und stelle deine Mitgliedsanfrage bequem online.</p>
+
+      <section class="section-intro contact-group" aria-labelledby="training-location-title">
+        <h2 class="section-subtitle" id="training-location-title">Trainingsort.</h2>
+        <address class="section-description">
+          {trainingStreet}<br />
+          {trainingCity}
+        </address>
         <div class="contact-actions">
-          <a class="btn btn-primary" href={club.membership.applicationUrl}>Mitglied werden</a>
+          <a class="btn btn-standard btn-secondary" href={directions}>
+            Route planen
+            <ActionIcon icon="external" />
+          </a>
+          <a class="btn btn-standard btn-secondary" href={sitePath('/training/')}>Trainingszeiten und Infos</a>
         </div>
       </section>
     </div>
   </div>
+
+  <SectionCTA
+    id="kontakt-einstieg"
+    eyebrow="Dein nächster Schritt"
+    title="Werde Teil unseres Vereins."
+    description="Lerne uns bei einem kostenlosen Probetraining kennen oder stelle direkt deine Mitgliedsanfrage online. Vorkenntnisse sind nicht erforderlich."
+    primary={{ label: 'Probetraining anfragen', href: `${emailHref}?subject=Anfrage%20Probetraining%20WSC`, icon: 'mail' }}
+    secondary={{ label: 'Mitglied werden', href: club.membership.applicationUrl, icon: 'external' }}
+  />
 </PageLayout>
 
 <style>
+  .contact-intro,
+  .contact-details {
+    padding-block: calc(var(--section-space) / 2);
+  }
+
+  .contact-intro {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .contact-intro .page-title {
+    color: inherit;
+    text-wrap: balance;
+  }
+
+  .contact-intro .section-lead { color: var(--neutral-panel); }
+
   .contact-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(24px, 5vw, 72px);
-    padding-block: clamp(22px, 3.2vw, 44px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--grid-gap);
   }
 
-  .contact-grid section {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+  .contact-group {
+    align-content: start;
+    border-top: 1px solid var(--line);
+    padding-top: var(--section-intro-gap);
   }
 
-  .contact-details section { border-top: 1px solid var(--line); padding-top: 16px; }
-  .contact-next { background: var(--off-blue); }
-
-  h2 {
-    margin: 0 0 .65rem;
-    color: var(--navy);
-    font: 800 var(--type-card)/1 var(--font-display);
-    text-transform: uppercase;
-  }
-
-  address, p {
-    margin: 0;
+  .contact-group address {
     color: var(--ink);
     font-style: normal;
-    line-height: 1.55;
   }
-
-  p { max-width: 54ch; }
-  .contact-details address { flex: 1; }
 
   .contact-actions {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 16px;
-    margin-top: auto;
-    padding-top: 12px;
+    gap: var(--section-intro-gap);
   }
 
-  .contact-actions .btn { min-height: 44px; text-align: center; }
-
-  .contact-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
+  .contact-email {
     max-width: 100%;
-    color: var(--navy);
-    font-weight: 700;
     overflow-wrap: anywhere;
-    text-decoration: underline;
-    text-underline-offset: .2em;
   }
 
   @media (max-width: 600px) {
-    .contact-grid { grid-template-columns: minmax(0, 1fr); }
+    .contact-actions { width: min(100%, 312px); }
+    .contact-actions .btn-standard { width: 100%; }
+  }
+
+  @media (min-width: 1024px) {
+    .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>

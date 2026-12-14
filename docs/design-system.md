@@ -56,7 +56,9 @@ vertikal zueinander zentriert. Der Aktionsblock ist bis zu 312 px breit und
 passt sich auf schmaleren Flächen der verfügbaren Breite an. Die Komponente
 nutzt `.section-intro`, `.eyebrow`, `.section-title` und `.section-description`
 sowie `.btn-standard` mit `.btn-primary` oder
-`.btn-secondary`. Die vorhandenen Reveal- und Reduced-Motion-Regeln gelten auch hier.
+`.btn-secondary`. Beschreibung und Begleittext verwenden auf `--off-blue` den
+Texttoken `--ink` und erreichen 14,88:1 Kontrast. Die vorhandenen Reveal- und
+Reduced-Motion-Regeln gelten auch hier.
 
 - Pflichtfelder sind `id`, `eyebrow`, `title` und `primary`.
 - Optional sind `description`, `secondary` und `secondaryNote`. Der Begleittext
@@ -66,8 +68,8 @@ sowie `.btn-standard` mit `.btn-primary` oder
 
 Startseite und Trainingsseite verwenden die Komponente über
 `TrialTrainingCTA.astro`. Vereins- und Wettkampfseite binden sie mit einer
-einzelnen Aktion direkt ein. Das Kontaktlayout behält seine bestehende
-Implementierung.
+einzelnen Aktion direkt ein. Die Kontaktseite bindet sie mit einer Beschreibung
+und den Aktionen für Probetraining und Mitgliedschaft direkt ein.
 
 Reguläre Abschnittseinleitungen beginnen oben links am gemeinsamen Container.
 Eyebrow, Titel und optionaler Untertitel stehen in `.section-intro` untereinander
@@ -75,6 +77,37 @@ mit dem globalen Abstand. Breakpoints dürfen das Inhaltsraster verändern. Die
 Reihenfolge und Ausrichtung der Einleitung gelten bei jeder Breite.
 Individuelle Inhaltslayouts bleiben möglich. Reguläre abschließende CTAs
 verwenden `SectionCTA.astro`.
+
+## Kontaktseite
+
+Der kompakte Seiteneinstieg enthält Eyebrow, H1 und Einleitung auf `--navy`.
+Die H1 verwendet `--white`, die Einleitung `--neutral-panel` und die Eyebrow die
+globale helle Variante. Auf dem weißen Kontaktbereich verwenden die Anschriften
+`--ink` mit der globalen Beschreibungsrolle. Beide Bereiche teilen dieselbe
+linke Inhaltskante und verwenden je die Hälfte von `--section-space` als oberen
+und unteren Innenabstand.
+
+Vereinsanschrift und Trainingsort stehen ab 1024 px nebeneinander. Bis 600 px
+füllen die drei Kontaktaktionen jeweils die verfügbare Breite bis maximal 312 px.
+Darüber sind die Aktionen kompakt und die Links des Trainingsorts können
+nebeneinander stehen. Es gelten die globalen Maße von `.btn-standard` und die
+Variante `.btn-secondary`. Der gemeinsame CTA für Probetraining und Mitgliedschaft
+folgt auf die Kontaktinformationen.
+
+### Abschluss VISUAL-05
+
+V05-F01 bis V05-F22 sind gemeinsam mit **PASS** abgeschlossen. Der Auftrag
+führt die IDs gesammelt. Die Abschlussprüfung deckt Seiteneinstieg,
+Kontaktinformationen, responsive Hierarchie, Linkziele und Tastaturbedienung,
+den zentralen CTA, Kontraste und technische Verifikation ab.
+
+| Finding | Status | Abgenommener Stand |
+|---|---|---|
+| V05-FIX-01 | PASS | Kompakter Navy-Einstieg mit gemeinsamer Inhaltskante. |
+| V05-FIX-02 | PASS | Einheitliche Breite und Höhe der drei mobilen Kontaktaktionen. |
+| V05-FIX-03 | PASS | Kompakte Abstände aus dem globalen Abschnittsmaß. |
+| V05-FIX-04 | PASS | Anschriften in `--ink` auf Weiß mit 16,27:1. |
+| V05-FIX-05 | PASS | CTA-Beschreibung und Begleittext auf `--off-blue` erreichen mit `--ink` 14,88:1. Zuvor lagen sie mit `--muted` bei 4,35:1. Startseite, Verein, Training, Wettkampf und Kontakt geprüft. |
 
 ## Wettkampfseite
 
