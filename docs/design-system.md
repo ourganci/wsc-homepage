@@ -78,6 +78,42 @@ Reihenfolge und Ausrichtung der Einleitung gelten bei jeder Breite.
 Individuelle Inhaltslayouts bleiben möglich. Reguläre abschließende CTAs
 verwenden `SectionCTA.astro`.
 
+## Header und Navigation
+
+Der weiße Header verwendet einen eigenen Container bis 1500 px und behält die
+Wort-Bild-Marke mit Wappen, Trennlinie, Vereinsname und Zusatz bei. Die Höhe
+beträgt bis 520 px 70 px, bis 800 px 76 px und darüber 98 px. Ab 1200 px sind
+die Desktop-Navigation und der Mitgliedschaftsbutton sichtbar. Bei 1200 px
+benötigen Wort-Bild-Marke, Navigationslinks, Button und Mindestabstände zusammen
+rund 992 px im 1104 px breiten Container. Die Schriftgrößen der Navigation
+steigen im Desktopbereich von 16 auf 18 px.
+
+Unter 1200 px öffnet der 44 px große Menübutton ein vollbreites weißes Dropdown
+mit Zeilen von mindestens 44 px Höhe. Der Inhalt beginnt an der Headerkante
+und ist auf `--section-copy-width` begrenzt. `aria-current="page"` markiert
+die aktuelle Seite. Auf dem Desktop liegt die Markierung unter dem Link,
+im Dropdown am linken Zeilenrand. Beide Mitgliedschaftsbuttons verwenden
+`.btn.btn-standard.btn-primary`. Im Dropdown beträgt die Buttonbreite
+höchstens 312 px.
+
+Der Menübutton hat eine zugängliche Beschriftung, verweist mit `aria-controls`
+auf die Navigation und meldet ihren Zustand über `aria-expanded`. Das geschlossene
+Dropdown ist aus der Fokusreihenfolge entfernt. Beim Öffnen erhält der erste
+Menülink den Fokus. Das geöffnete Menü hält den Fokus im Header und lässt sich
+bei geringer Höhe separat scrollen. Ein Backdrop aus `--navy` mit 28 Prozent
+Deckkraft dunkelt den Seiteninhalt ab. Der Hintergrund ist währenddessen für
+Klicks, Tastatur und Scrollen gesperrt. Escape, Schließen-Button und ein Klick
+auf den Backdrop schließen das Menü und geben den Fokus an den Menübutton
+zurück. Die Seitenposition bleibt dabei erhalten. Beim Wechsel zur Desktopbreite
+wird der Menüzustand zurückgesetzt. Ohne JavaScript bleiben die Links im Header
+sichtbar.
+
+### Abschluss VISUAL-08
+
+V08-F01 bis V08-F25 sind abgeschlossen und manuell visuell abgenommen. Die
+optionalen Findings V08-FIX-01 und V08-FIX-02 wurden bewusst von der Umsetzung
+ausgenommen.
+
 ## Rechtsseiten
 
 `LegalLayout.astro` ist der einzige verbindliche Layoutstandard für Rechtsseiten.

@@ -1,54 +1,304 @@
 ---
+import ActionIcon from './ActionIcon.astro';
 import { sitePath } from '../utils/site-path';
 import { club } from '../data/club';
+
 const home = sitePath('/');
-const clubPage = sitePath('/verein/');
-const trainingPage = sitePath('/training/');
-const competitionPage = sitePath('/wettkampf/');
-const contactPage = sitePath('/kontakt/');
-const isClubPage = [clubPage, clubPage.slice(0, -1), `${clubPage}index.html`].includes(Astro.url.pathname);
-const isTrainingPage = [trainingPage, trainingPage.slice(0, -1), `${trainingPage}index.html`].includes(Astro.url.pathname);
-const isCompetitionPage = [competitionPage, competitionPage.slice(0, -1), `${competitionPage}index.html`].includes(Astro.url.pathname);
-const isContactPage = [contactPage, contactPage.slice(0, -1), `${contactPage}index.html`].includes(Astro.url.pathname);
-const isHome = Astro.url.pathname === home || Astro.url.pathname === home.slice(0, -1) || Astro.url.pathname === `${home}index.html`;
-const homeLink = (fragment: string) => isHome ? fragment : `${home}${fragment}`;
+const navItems = [
+  { label: 'Startseite', href: home },
+  { label: 'Verein', href: sitePath('/verein/') },
+  { label: 'Training', href: sitePath('/training/') },
+  { label: 'Wettkampf', href: sitePath('/wettkampf/') },
+  { label: 'Kontakt', href: sitePath('/kontakt/') },
+];
+const isCurrent = (href: string) => [href, href.slice(0, -1), `${href}index.html`].includes(Astro.url.pathname);
+const start = isCurrent(home) ? '#start' : `${home}#start`;
 ---
-<header class="site-header"><div class="container header-inner">
-  <a class="brand" href={homeLink('#start')} aria-label={`${club.name} – zur Startseite`}><img class="brand-crest" src={sitePath('/images/brand/wsc-mainz-crest.webp')} width="1306" height="1497" alt="" fetchpriority="high" /><span class="brand-divider"></span><span class="brand-text"><strong>{club.name}</strong><small>WRESTLING<br/> SPORT CLUB</small></span></a>
-  <button class="menu-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navigation">☰</button>
-  <nav id="navigation" class="nav" aria-label="Hauptnavigation">
-    <a class="mobile-home" href={homeLink('#start')} aria-current={isHome ? 'page' : undefined}>Startseite</a>
-    <a href={clubPage} class:list={{ active: isClubPage }} aria-current={isClubPage ? 'page' : undefined}>Verein</a>
-    <a href={trainingPage} class:list={{ active: isTrainingPage }} aria-current={isTrainingPage ? 'page' : undefined}>Training</a>
-    <a href={competitionPage} class:list={{ active: isCompetitionPage }} aria-current={isCompetitionPage ? 'page' : undefined}>Wettkampf</a>
-    <a href={contactPage} class:list={{ active: isContactPage }} aria-current={isContactPage ? 'page' : undefined}>Kontakt</a>
-    <a class="mobile-membership" href={club.membership.applicationUrl}>Mitglied werden</a>
-  </nav>
-  <a class="btn btn-primary header-cta" href={club.membership.applicationUrl}>Mitglied werden</a>
-</div></header>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={start} aria-label={`${club.name} – zur Startseite`}>
+      <img class="brand-crest" src={sitePath('/images/brand/wsc-mainz-crest.webp')} width="1306" height="1497" alt="" fetchpriority="high" />
+      <span class="brand-divider"></span>
+      <span class="brand-text"><strong>{club.name}</strong><small>WRESTLING<br /> SPORT CLUB</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navigation">
+      <span class="menu-icon"><ActionIcon icon="menu" /></span>
+      <span class="close-icon"><ActionIcon icon="close" /></span>
+    </button>
+    <nav id="navigation" class="nav" aria-label="Hauptnavigation">
+      <div class="nav-inner">
+        {navItems.map(({ label, href }) => (
+          <a class:list={['nav-link', { 'mobile-home': href === home }]} href={href === home ? start : href} aria-current={isCurrent(href) ? 'page' : undefined}>
+            {label}
+          </a>
+        ))}
+        <a class="btn btn-standard btn-primary mobile-membership" href={club.membership.applicationUrl}>Mitglied werden</a>
+      </div>
+    </nav>
+    <a class="btn btn-standard btn-primary header-cta" href={club.membership.applicationUrl}>Mitglied werden</a>
+  </div>
+</header>
+<div class="menu-backdrop" hidden aria-hidden="true"></div>
+
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
-  const nav = document.querySelector<HTMLElement>('.nav');
-  if (toggle && nav) toggle.closest('.site-header')?.setAttribute('data-menu-ready', '');
-  toggle?.addEventListener('click', () => {
-    const open = nav?.classList.toggle('open') ?? false;
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
-    toggle.textContent = open ? '×' : '☰';
-  });
-  nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-    nav.classList.remove('open');
-    toggle?.setAttribute('aria-expanded', 'false');
-    toggle?.setAttribute('aria-label', 'Menü öffnen');
-    if (toggle) toggle.textContent = '☰';
-  }));
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const brand = header?.querySelector<HTMLAnchorElement>('.brand');
+  const toggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = header?.querySelector<HTMLElement>('#navigation');
+  const backdrop = document.querySelector<HTMLElement>('.menu-backdrop');
+  const firstLink = nav?.querySelector<HTMLAnchorElement>('.mobile-home');
+  const lastLink = nav?.querySelector<HTMLAnchorElement>('.mobile-membership');
+  const firstDesktopLink = nav?.querySelector<HTMLAnchorElement>('.nav-link:not(.mobile-home)');
+  const background = document.querySelectorAll<HTMLElement>('body > main, body > footer');
+  const desktop = window.matchMedia('(min-width: 1200px)');
+
+  if (header && brand && toggle && nav && backdrop && firstLink && lastLink) {
+    const isOpen = () => header.hasAttribute('data-menu-open');
+
+    const setMenu = (open: boolean) => {
+      const root = document.documentElement;
+      if (open) root.style.setProperty('--menu-scrollbar-width', `${window.innerWidth - root.clientWidth}px`);
+      else root.style.removeProperty('--menu-scrollbar-width');
+      header.toggleAttribute('data-menu-open', open);
+      backdrop.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+      background.forEach((element) => { element.inert = open; });
+      if (open) nav.scrollTop = 0;
+    };
+
+    const closeAndReturnFocus = () => {
+      setMenu(false);
+      toggle.focus({ preventScroll: true });
+    };
+
+    toggle.addEventListener('click', () => {
+      if (isOpen()) closeAndReturnFocus();
+      else if (!desktop.matches) {
+        setMenu(true);
+        firstLink.focus({ preventScroll: true });
+      }
+    });
+    backdrop.addEventListener('click', closeAndReturnFocus);
+    nav.addEventListener('click', (event) => {
+      if (isOpen() && event.target instanceof Element && event.target.closest('a')) closeAndReturnFocus();
+    });
+    brand.addEventListener('click', () => { if (isOpen()) setMenu(false); });
+    header.addEventListener('keydown', (event) => {
+      if (!isOpen()) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeAndReturnFocus();
+      } else if (event.key === 'Tab' && event.shiftKey && document.activeElement === brand) {
+        event.preventDefault();
+        lastLink.focus();
+      } else if (event.key === 'Tab' && !event.shiftKey && document.activeElement === lastLink) {
+        event.preventDefault();
+        brand.focus({ preventScroll: true });
+      }
+    });
+    desktop.addEventListener('change', () => {
+      if (!isOpen()) return;
+      setMenu(false);
+      if (desktop.matches) firstDesktopLink?.focus({ preventScroll: true });
+    });
+    window.addEventListener('pageshow', () => { if (isOpen()) setMenu(false); });
+    header.setAttribute('data-menu-ready', '');
+  }
 </script>
 
 <style>
-  @media (max-width: 1350px) {
-    .nav a.active {
-      text-decoration: underline;
-      text-underline-offset: .25em;
+  .site-header {
+    --header-height: 98px;
+    --header-gutter: 48px;
+    position: relative;
+    z-index: 30;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(20px, 2.2vw, 34px);
+    min-height: calc(var(--header-height) - 1px);
+    width: min(1500px, calc(100% - 2 * var(--header-gutter)));
+  }
+
+  .site-header .brand { gap: var(--brand-gap, 18px); color: var(--navy-brand); }
+  .brand-crest { display: block; width: auto; height: var(--crest-height, 68px); flex: none; object-fit: contain; }
+  .brand-divider { flex: none; height: var(--divider-height, 54px); width: 1px; background: currentColor; opacity: .8; }
+  .brand-text { flex-direction: row; align-items: center; gap: var(--brand-gap, 18px); }
+  .brand-text strong {
+    font-family: var(--font-body);
+    font-size: var(--brand-name-size, 48px);
+    font-weight: 800;
+    letter-spacing: -.06em;
+    white-space: nowrap;
+  }
+  .brand-text small {
+    font-size: var(--brand-tag-size, 15px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: 0;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .nav { margin-inline-start: auto; }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 10vw - 102px, 38px);
+  }
+  .nav-link {
+    position: relative;
+    padding-block: 12px;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: clamp(1rem, 1vw + .25rem, 1.125rem);
+    white-space: nowrap;
+  }
+  .nav-link:hover { color: var(--blue); }
+  .nav-link[aria-current="page"] { color: var(--navy); }
+  .nav-link[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -8px;
+    height: 4px;
+    background: var(--navy);
+  }
+
+  .menu-toggle, .nav .mobile-home, .nav .mobile-membership { display: none; }
+  .header-cta { flex: none; white-space: nowrap; }
+
+  .menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 29;
+    background: color-mix(in srgb, var(--navy) 28%, transparent);
+  }
+
+  :global(html:has(.site-header[data-menu-open])) {
+    overflow: hidden;
+    padding-inline-end: var(--menu-scrollbar-width, 0px);
+  }
+
+  @media (1100px < width < 1400px) {
+    .site-header {
+      --brand-gap: clamp(12px, 3vw - 24px, 18px);
+      --crest-height: clamp(54px, 7vw - 30px, 68px);
+      --divider-height: clamp(44px, 5vw - 16px, 54px);
+      --brand-name-size: clamp(40px, 4vw - 8px, 48px);
+      --brand-tag-size: clamp(12px, 1.5vw - 6px, 15px);
     }
+  }
+
+  @media (width < 1200px) {
+    .site-header:not([data-menu-ready]) .header-inner { flex-wrap: wrap; padding-block: var(--section-intro-gap); }
+    .site-header:not([data-menu-ready]) .nav { flex-basis: 100%; }
+    .site-header:not([data-menu-ready]) .nav-inner { flex-wrap: wrap; }
+
+    .header-inner .header-cta, .site-header[data-menu-ready] .nav { display: none; }
+    .nav .mobile-home { display: flex; }
+    .nav .mobile-membership { display: inline-flex; }
+
+    .site-header[data-menu-ready] .menu-toggle {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 44px;
+      height: 44px;
+      margin-inline-start: auto;
+      padding: 0;
+      border: 0;
+      border-radius: var(--radius-control);
+      background: transparent;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .menu-toggle:hover { background: var(--off); }
+    .menu-toggle span { grid-area: 1 / 1; width: 24px; height: 24px; }
+    .menu-toggle[aria-expanded="false"] .close-icon,
+    .menu-toggle[aria-expanded="true"] .menu-icon { visibility: hidden; }
+
+    .site-header[data-menu-ready][data-menu-open] .nav {
+      display: block;
+      position: absolute;
+      inset: 100% 0 auto;
+      max-height: calc(100dvh - var(--header-height));
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      background: var(--white);
+      box-shadow: var(--shadow-panel);
+    }
+    .site-header[data-menu-ready] .nav-inner {
+      display: grid;
+      gap: 0;
+      width: min(var(--section-copy-width), calc(100% - 2 * var(--header-gutter)));
+      margin-inline-start: var(--header-gutter);
+      padding-block: 4px var(--grid-gap);
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 10px var(--section-intro-gap);
+      border-bottom: 1px solid var(--line);
+      font-size: var(--type-body);
+      white-space: normal;
+    }
+    .nav-link[aria-current="page"]::after {
+      inset: 8px auto 8px 0;
+      width: 4px;
+      height: auto;
+    }
+    .mobile-membership {
+      width: min(100%, 312px);
+      margin-top: var(--section-intro-gap);
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .site-header {
+      --header-gutter: 24px;
+      --brand-gap: 12px;
+      --crest-height: 54px;
+      --divider-height: 44px;
+      --brand-name-size: 40px;
+      --brand-tag-size: 12px;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .site-header {
+      --header-height: 76px;
+      --header-gutter: var(--gutter);
+      --crest-height: 50px;
+      --divider-height: 40px;
+      --brand-name-size: 35px;
+      --brand-tag-size: 10px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .site-header {
+      --header-height: 70px;
+      --header-gutter: 16px;
+      --brand-gap: 8px;
+      --crest-height: 44px;
+      --divider-height: 36px;
+      --brand-name-size: 31px;
+      --brand-tag-size: 8px;
+    }
+    .brand-text { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .brand-text small br { display: none; }
+  }
+
+  @media (max-width: 380px) {
+    .site-header { --crest-height: 40px; --brand-name-size: 24px; --brand-tag-size: 7px; }
+    .header-inner { gap: 8px; }
   }
 </style>
