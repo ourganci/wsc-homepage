@@ -38,12 +38,10 @@ const cards = [
 
 <section class="wrestling-values" id="wrestling-values" aria-labelledby="wrestling-values-title" data-carousel>
   <div class="container">
-    <header class="values-heading">
-      <div>
-        <span class="eyebrow">Die Vielseitigkeit des Ringsports</span>
-        <h2 id="wrestling-values-title">Mehr als ein Zweikampf.</h2>
-      </div>
-      <p>Ringen verbindet körperliche Leistungsfähigkeit, technisches Können und mentale Stärke. Eine Sportart, die den ganzen Menschen fordert und fördert.</p>
+    <header class="values-heading section-intro">
+      <span class="eyebrow">Die Vielseitigkeit des Ringsports</span>
+      <h2 class="section-title" id="wrestling-values-title">Mehr als ein Zweikampf.</h2>
+      <p class="section-description">Ringen verbindet körperliche Leistungsfähigkeit, technisches Können und mentale Stärke. Eine Sportart, die den ganzen Menschen fordert und fördert.</p>
     </header>
 
     <div class="values-stage" data-stage aria-label="Vier Facetten des Ringsports">
@@ -184,30 +182,7 @@ const cards = [
     color: var(--navy-brand);
   }
 
-  .values-heading {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(260px, .7fr);
-    align-items: end;
-    gap: clamp(20px, 4vw, 60px);
-    margin-bottom: clamp(18px, 2.4vw, 30px);
-  }
-
-  .values-heading .eyebrow { color: #355f9d; }
-  .values-heading h2 {
-    margin: 12px 0 0;
-    font-family: var(--font-display);
-    font-size: clamp(2.5rem, 5.2vw, 4.5rem);
-    line-height: .9;
-    letter-spacing: -.025em;
-    text-transform: uppercase;
-  }
-  .values-heading > p {
-    max-width: 470px;
-    margin: 0 0 3px;
-    color: #4a5b74;
-    font-size: clamp(.92rem, 1.05vw, 1.02rem);
-    line-height: 1.65;
-  }
+  .values-heading { margin-bottom: clamp(18px, 2.4vw, 30px); }
 
   .values-stage {
     position: relative;
@@ -300,8 +275,7 @@ const cards = [
 
   @media (max-width: 1100px) {
     .wrestling-values { padding-block: clamp(26px, 3.2vw, 36px); }
-    .values-heading { gap: clamp(18px, 3vw, 40px); margin-bottom: 20px; }
-    .values-heading h2 { font-size: clamp(2.5rem, 5vw, 4rem); }
+    .values-heading { margin-bottom: 20px; }
     .values-stage { height: clamp(310px, min(38vw, 48svh), 340px); }
     .value-card { width: clamp(240px, 31vw, 260px); }
     .value-card[data-offset="-1"] { transform: translateX(calc(-50% - clamp(175px, 25vw, 220px))) translateZ(-38px) rotateY(17deg) scale(.9); }
@@ -313,16 +287,11 @@ const cards = [
   }
 
   @media (max-width: 800px) {
-    .values-heading { grid-template-columns: 1fr; gap: 12px; margin-bottom: 20px; }
-    .values-heading h2 { font-size: clamp(2.4rem, 5vw, 3.4rem); }
-    .values-heading > p { max-width: 620px; }
     [data-carousel]:not([data-enhanced="true"]) .values-track { gap: 14px; }
     [data-carousel]:not([data-enhanced="true"]) .value-card { min-height: 400px; }
   }
   @media (max-width: 600px) {
     .wrestling-values { padding-block: clamp(24px, 6vw, 34px); }
-    .values-heading h2 { max-width: 13ch; font-size: clamp(2.35rem, 9.5vw, 3.35rem); }
-    .values-heading > p { font-size: .88rem; line-height: 1.55; }
     .values-heading { margin-bottom: 16px; }
     .values-stage { height: clamp(300px, min(82vw, 42svh), 330px); min-height: 0; margin-inline: calc(-1 * var(--gutter)); }
     .value-card { width: clamp(220px, 64vw, 250px); }

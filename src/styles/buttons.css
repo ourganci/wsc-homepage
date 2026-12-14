@@ -1,0 +1,63 @@
+/* Opt in with btn-standard while existing pages retain their approved buttons. */
+.btn.btn-standard {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 13px clamp(16px, 4vw - 15px, 24px);
+  border: 1px solid var(--button-border, var(--navy));
+  border-radius: 6px;
+  background: var(--button-background, transparent);
+  color: var(--button-text, var(--navy));
+  font: 600 1rem/1.25 var(--font-body);
+  letter-spacing: normal;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+
+.btn-standard svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.btn.btn-standard:is(:hover, :active) {
+  background: var(--button-hover);
+  transform: none;
+}
+
+.btn.btn-standard:focus-visible {
+  outline: 2px solid var(--button-focus, var(--navy));
+  outline-offset: 3px;
+}
+
+.btn-standard.btn-primary {
+  --button-background: var(--navy);
+  --button-text: var(--white);
+  --button-hover: var(--navy2);
+}
+
+.btn-standard.btn-secondary {
+  --button-hover: var(--line);
+}
+
+.btn-standard.btn-white {
+  --button-border: var(--white);
+  --button-background: var(--white);
+  --button-hover: var(--off-blue);
+  --button-focus: var(--white);
+}
+
+.btn-standard.btn-outline {
+  --button-border: var(--white);
+  --button-text: var(--white);
+  --button-hover: rgb(255 255 255 / 12%);
+  --button-focus: var(--white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn.btn-standard { transition: none; }
+}

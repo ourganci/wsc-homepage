@@ -6,7 +6,7 @@
   [data-reveal][data-revealed]:not(:focus-within) {
     animation: editorial-reveal var(--motion-reveal) var(--motion-ease);
     animation-delay: calc(var(--motion-stagger) * clamp(0, var(--reveal-order, 0), 3));
-    animation-fill-mode: both;
+    animation-fill-mode: backwards;
   }
 }
 

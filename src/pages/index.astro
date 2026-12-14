@@ -3,74 +3,58 @@ import PageLayout from '../layouts/PageLayout.astro';
 import Hero from '../components/Hero.astro';
 import WrestlingCarousel from '../components/WrestlingCarousel.astro';
 import TrialTrainingCTA from '../components/TrialTrainingCTA.astro';
-import { club } from '../data/club';
 import { sitePath } from '../utils/site-path';
+
+const destinations = [
+  { title: 'Unser Verein', description: 'Geschichte, Werte und die Menschen hinter dem WSC Mainz e.V.', label: 'Verein entdecken', path: '/verein/' },
+  { title: 'Training', description: 'Trainingsangebote, Nachwuchsförderung und dein Einstieg in den Ringsport.', label: 'Training entdecken', path: '/training/' },
+  { title: 'Wettkampf', description: 'Sportliche Entwicklung, neue Herausforderungen und erste Wettkampferfahrungen.', label: 'Mehr erfahren', path: '/wettkampf/' },
+] as const;
 ---
 <PageLayout>
   <Hero />
 
   <section class="home-intro container" aria-labelledby="home-intro-title">
-    <div>
-      <span class="eyebrow">Willkommen beim {club.name}</span>
-      <h2 class="h2" id="home-intro-title">Gemeinsam stark werden.</h2>
-    </div>
-    <div class="home-intro-copy">
-      <p>Wir sind ein junger Ringerverein in Mainz, der sportliche Entwicklung, Freude an Bewegung und Gemeinschaft miteinander verbindet.</p>
-      <p>Ob erste Schritte auf der Matte, persönliche Weiterentwicklung oder sportliche Herausforderungen – bei uns stehen die Menschen und ihre individuellen Möglichkeiten im Mittelpunkt.</p>
-    </div>
+    <header class="section-intro">
+      <span class="eyebrow">Das sind wir</span>
+      <h2 class="section-title" id="home-intro-title">Gemeinsam stark werden.</h2>
+      <p class="section-lead">Wir sind ein junger Ringerverein in Mainz, der sportliche Entwicklung, Freude an Bewegung und Gemeinschaft miteinander verbindet.</p>
+      <p class="section-description">Ob erste Schritte auf der Matte, persönliche Weiterentwicklung oder sportliche Herausforderungen – bei uns stehen die Menschen und ihre individuellen Möglichkeiten im Mittelpunkt.</p>
+    </header>
   </section>
 
   <WrestlingCarousel />
 
   <nav class="home-discover container" aria-labelledby="home-discover-title">
-    <h2 class="h2" id="home-discover-title">Entdecke unseren Verein.</h2>
+    <header class="section-intro">
+      <span class="eyebrow">Auf einen Blick</span>
+      <h2 class="section-title" id="home-discover-title">Entdecke unseren Verein.</h2>
+    </header>
     <ul class="home-discover-grid">
-      <li>
-        <h3>Unser Verein</h3>
-        <p>Geschichte, Werte und die Menschen hinter dem WSC Mainz e.V.</p>
-        <a class="link-arrow" href={sitePath('/verein/')}>Unseren Verein entdecken <span class="arrow" aria-hidden="true">→</span></a>
-      </li>
-      <li>
-        <h3>Training</h3>
-        <p>Trainingsangebote, Nachwuchsförderung und dein Einstieg in den Ringsport.</p>
-        <a class="link-arrow" href={sitePath('/training/')}>Training entdecken <span class="arrow" aria-hidden="true">→</span></a>
-      </li>
-      <li>
-        <h3>Wettkampf</h3>
-        <p>Sportliche Entwicklung, neue Herausforderungen und erste Wettkampferfahrungen.</p>
-        <a class="link-arrow" href={sitePath('/wettkampf/')}>Mehr erfahren <span class="arrow" aria-hidden="true">→</span></a>
-      </li>
+      {destinations.map(({ title, description, label, path }) => (
+        <li>
+          <h3 class="section-subtitle">{title}</h3>
+          <p class="section-description">{description}</p>
+          <a class="btn btn-standard btn-secondary" href={sitePath(path)}>
+            {label}
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 12h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </a>
+        </li>
+      ))}
     </ul>
   </nav>
 
-  <TrialTrainingCTA />
+  <TrialTrainingCTA variant="home" />
 </PageLayout>
 
 <style>
-  .home-intro, .home-discover {
-    padding-block: clamp(32px, 5vw, 72px);
-  }
-
-  .home-intro {
-    display: grid;
-    grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
-    gap: clamp(20px, 5vw, 72px);
-    align-items: center;
-  }
-
-  .home-intro .h2, .home-discover .h2 {
-    margin: 0;
-    font-size: clamp(2.35rem, 5vw, 4.25rem);
-  }
-
-  .home-intro .h2 { margin-top: 12px; }
-  .home-intro p, .home-discover p { margin: 0; color: var(--muted); line-height: 1.65; }
-  .home-intro p + p { margin-top: .75rem; }
+  .home-intro { padding-block: clamp(52px, 7vw, 96px); }
+  .home-discover { padding-block: clamp(32px, 5vw, 72px); }
 
   .home-discover-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(12px, 3vw, 40px);
+    gap: clamp(20px, 5vw - 18px, 48px);
     margin: clamp(18px, 3vw, 32px) 0 0;
     padding: 0;
     list-style: none;
@@ -84,26 +68,14 @@ import { sitePath } from '../utils/site-path';
     padding-top: 16px;
   }
 
-  .home-discover h3 {
-    margin: 0 0 .45rem;
-    color: var(--navy);
-    font: 800 var(--type-card)/1 var(--font-display);
-    text-transform: uppercase;
-  }
+  .home-discover .section-description { margin-bottom: 24px; }
 
-  .home-discover a {
-    min-height: 44px;
+  .home-discover .btn-standard {
+    width: min(100%, 236px);
     margin-top: auto;
-    padding-top: 6px;
-    color: var(--navy);
-    text-decoration: underline;
-    text-decoration-color: #9aa8be;
-    text-underline-offset: .25em;
   }
 
-  .home-discover a:hover { text-decoration-color: currentColor; }
-
-  @media (max-width: 700px) {
-    .home-intro, .home-discover-grid { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 767px) {
+    .home-discover-grid { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

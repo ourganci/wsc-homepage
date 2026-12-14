@@ -48,7 +48,7 @@
 .hero-actions .btn-outline{border:2px solid #fff;color:#fff;background:transparent}
 .hero-actions .btn-outline:hover{background:rgba(255,255,255,.12)}
 @media(max-width:1100px){.site-header .header-inner{width:calc(100% - 48px);gap:20px}.brand-crest{height:54px}.brand-divider{height:44px}.site-header .brand-text strong{font-size:40px}.site-header .brand-text small{font-size:12px}.site-header .brand{gap:12px}.site-header .brand-text{gap:12px}.site-header .nav{gap:17px}.site-header .nav a{font-size:15px}.site-header .header-cta{padding-inline:18px;font-size:14px}.hero-inner{width:calc(100% - 100px)}}
-@media(max-width:800px){.site-header{height:76px}.site-header .header-inner{width:calc(100% - 2 * var(--gutter))}.brand-crest{height:50px}.brand-divider{height:40px}.site-header .brand-text strong{font-size:35px}.site-header .brand-text small{font-size:10px}.site-header .nav{top:76px}.site-header .nav a.active:after{display:none}.hero{height:auto;min-height:calc(100svh - 76px);max-height:none}.hero-inner{width:calc(100% - 56px);padding:68px 0 82px}.hero-photo{object-fit:cover;object-position:right center;opacity:.78}.hero:after{background:linear-gradient(90deg,rgba(8,29,62,.94),rgba(8,29,62,.73))}.hero-kicker{font-size:20px}.hero-kicker:before{height:32px}.hero h1{font-size:var(--type-hero);line-height:1.07;margin:24px 0 20px}.hero p{font-size:20px;margin-bottom:34px}.hero-actions{gap:13px}.hero-actions .btn{min-height:56px;padding:13px 19px;font-size:16px}}
+@media(max-width:800px){.site-header{height:76px}.site-header .header-inner{width:calc(100% - 2 * var(--gutter))}.brand-crest{height:50px}.brand-divider{height:40px}.site-header .brand-text strong{font-size:35px}.site-header .brand-text small{font-size:10px}.site-header .nav{top:76px}.site-header .nav a.active:after{display:none}.hero{height:auto;min-height:calc(100svh - 76px);max-height:none}.hero-inner{width:calc(100% - 56px);padding:68px 0 82px}.hero-photo{object-fit:cover;object-position:right center}.hero-kicker{font-size:20px}.hero-kicker:before{height:32px}.hero h1{font-size:var(--type-hero);line-height:1.07;margin:24px 0 20px}.hero p{font-size:20px;margin-bottom:34px}.hero-actions{gap:13px}.hero-actions .btn{min-height:56px;padding:13px 19px;font-size:16px}}
 @media(max-width:520px){.site-header{height:70px}.site-header .header-inner{width:calc(100% - 32px)}.brand-crest{height:44px}.brand-divider{height:36px}.site-header .brand{gap:8px}.site-header .brand-text{gap:8px}.site-header .brand-text strong{font-size:31px}.site-header .brand-text small{font-size:8px}.site-header .menu-toggle{font-size:26px}.site-header .nav{top:70px}.hero{min-height:calc(100svh - 70px)}.hero-inner{width:calc(100% - 2 * var(--gutter));padding:58px 0 66px}.hero-photo{object-fit:cover;object-position:right center;opacity:.58}.hero:after{background:linear-gradient(90deg,rgba(8,29,62,.91),rgba(8,29,62,.69))}.hero-kicker{font-size:17px;gap:14px}.hero-kicker:before{height:28px;width:3px}.hero h1{font-size:var(--type-hero);margin:24px 0 18px;letter-spacing:-.05em}.hero p{font-size:18px;line-height:1.5}.desktop-break{display:none}.hero-actions{align-items:flex-start;flex-direction:column}.hero-actions .btn{min-height:54px;font-size:16px}}
 
 
@@ -245,7 +245,7 @@
     justify-content: center;
     padding-block: clamp(48px, 8vw, 70px);
   }
-  .hero-photo { object-position: 74% center; }
+  .hero-photo { object-position: right center; }
   .club-editorial-grid {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "eyebrow" "heading" "intro" "image" "principles";
@@ -267,7 +267,6 @@
 @media (max-width: 600px) {
   .hero-inner { padding-block: 42px 48px; }
   .hero-photo {
-    object-position: 76% center;
     opacity: .78;
   }
   .hero:after {

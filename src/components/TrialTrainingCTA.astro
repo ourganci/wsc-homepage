@@ -1,12 +1,40 @@
 ---
 import { club } from '../data/club';
 
-interface Props { showIntro?: boolean }
-const { showIntro = true } = Astro.props;
+interface Props {
+  showIntro?: boolean;
+  variant?: 'home';
+}
+const { showIntro = true, variant } = Astro.props;
+const trialHref = `mailto:${club.email}?subject=Anfrage%20Probetraining%20WSC`;
 ---
-<section class="contact-cta" id="kontakt" aria-labelledby="contact-heading"><div class="container cta-inner">
-  <div class="contact-intro" data-reveal="left"><span class="eyebrow">Dein erster Schritt</span><h2 class="h2" id="contact-heading">BEREIT FÜR DIE MATTE?</h2>{showIntro && <p>Lerne uns bei einem kostenlosen Probetraining kennen. Vorkenntnisse brauchst du nicht.</p>}<a class="contact-email" href={`mailto:${club.email}`}>{club.email}</a></div>
-  <div class="contact-actions" data-reveal="right"><a class="btn btn-primary trial-action" href={`mailto:${club.email}?subject=Anfrage%20Probetraining%20WSC`}>Probetraining anfragen</a><div class="membership-option"><p>Du möchtest bereits Mitglied werden?</p><a class="membership-action" href={club.membership.applicationUrl}>Mitglied werden <span aria-hidden="true">↗</span></a></div></div>
+<section class:list={['contact-cta', { 'contact-cta-home': variant === 'home' }]} id="kontakt" aria-labelledby="contact-heading"><div class="container cta-inner">
+  {variant === 'home' ? (
+    <header class="section-intro" data-reveal="left">
+      <span class="eyebrow">Dein erster Schritt</span>
+      <h2 class="section-title" id="contact-heading">Bereit für die Matte?</h2>
+      {showIntro && <p class="section-description">Lerne uns bei einem kostenlosen Probetraining kennen. Vorkenntnisse brauchst du nicht.</p>}
+    </header>
+  ) : (
+    <div class="contact-intro" data-reveal="left"><span class="eyebrow">Dein erster Schritt</span><h2 class="h2" id="contact-heading">BEREIT FÜR DIE MATTE?</h2>{showIntro && <p>Lerne uns bei einem kostenlosen Probetraining kennen. Vorkenntnisse brauchst du nicht.</p>}<a class="contact-email" href={`mailto:${club.email}`}>{club.email}</a></div>
+  )}
+  {variant === 'home' ? (
+    <div class="home-contact-actions" data-reveal="right">
+      <a class="btn btn-standard btn-primary" href={trialHref}>
+        Probetraining anfragen
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </a>
+      <div>
+        <p class="section-description">Du möchtest bereits Mitglied werden?</p>
+        <a class="btn btn-standard btn-secondary" href={club.membership.applicationUrl}>
+          Mitglied werden
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9m7-1v6H5V7h6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+      </div>
+    </div>
+  ) : (
+    <div class="contact-actions" data-reveal="right"><a class="btn btn-primary trial-action" href={trialHref}>Probetraining anfragen</a><div class="membership-option"><p>Du möchtest bereits Mitglied werden?</p><a class="membership-action" href={club.membership.applicationUrl}>Mitglied werden <span aria-hidden="true">↗</span></a></div></div>
+  )}
 </div></section>
 
 <style>
@@ -22,6 +50,15 @@ const { showIntro = true } = Astro.props;
   .membership-action { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; color: var(--navy); font-size: .9rem; font-weight: 800; text-decoration: underline; text-decoration-color: #9aa8be; text-underline-offset: 4px; }
   .membership-action:hover { text-decoration-color: currentColor; }
   .contact-email:focus-visible, .membership-action:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+
+  .contact-cta-home { padding-block: clamp(34px, 5vw, 68px); }
+  .home-contact-actions { display: grid; gap: 24px; width: min(100%, 312px); }
+  .home-contact-actions .btn-standard { width: 100%; }
+  .home-contact-actions .section-description { margin-bottom: 14px; }
+
+  @media (max-width: 600px) {
+    .contact-cta-home .cta-inner { gap: 14px; }
+  }
 
   @media (max-width: 800px) {
     .contact-actions {
