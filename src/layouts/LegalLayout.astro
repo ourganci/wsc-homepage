@@ -4,14 +4,16 @@ import PageLayout from './PageLayout.astro';
 interface Props {
   title: string;
   heading: string;
+  subtitle?: string;
 }
-const { title, heading } = Astro.props;
+const { title, heading, subtitle } = Astro.props;
 ---
 <PageLayout title={title} description={heading.replaceAll('\u00ad', '')}>
   <header class="section legal-intro">
     <div class="container section-intro">
-      <span class="eyebrow light">Rechtliches</span>
+      {!subtitle && <span class="eyebrow light">Rechtliches</span>}
       <h1 class="page-title" id="legal-heading">{heading}</h1>
+      {subtitle && <p class="section-description legal-subtitle">{subtitle}</p>}
     </div>
   </header>
   <article class="container section legal-article" aria-labelledby="legal-heading">
@@ -30,6 +32,7 @@ const { title, heading } = Astro.props;
     color: var(--white);
     overflow-wrap: anywhere;
   }
+  .legal-intro .legal-subtitle { color: var(--neutral-panel); }
 
   .legal-copy {
     max-width: var(--section-copy-width);
