@@ -1,0 +1,169 @@
+---
+import { sitePath } from '../utils/site-path';
+
+interface Props {
+  person: { name: string; initials: string; role: string; portrait?: string };
+  details?: string[];
+  revealOrder?: number;
+  layout?: 'horizontal';
+}
+
+const { person, details, revealOrder, layout } = Astro.props;
+---
+
+<article class:list={['person-card', { 'person-horizontal': layout === 'horizontal' }]} data-reveal={revealOrder === undefined ? undefined : 'up'} style={revealOrder === undefined ? undefined : `--reveal-order: ${revealOrder}`}>
+  <div class="person-portrait">
+    {person.portrait ? (
+      <img src={sitePath(person.portrait)} alt="" loading="lazy" />
+    ) : (
+      <span class="person-initials" aria-hidden="true">{person.initials}</span>
+    )}
+  </div>
+  <div class="person-info">
+    <h3>{person.name}</h3>
+    <p class="person-role">{person.role}</p>
+    {details && details.length > 0 && <ul>{details.map((detail) => <li>{detail}</li>)}</ul>}
+    <slot />
+  </div>
+</article>
+
+<style>
+  .person-card {
+    min-width: 0;
+  }
+
+  .person-portrait {
+    position: relative;
+    display: grid;
+    aspect-ratio: 4 / 5;
+    place-items: center;
+    overflow: hidden;
+    background:
+      linear-gradient(145deg, rgb(36 87 197 / 38%), transparent 58%),
+      linear-gradient(155deg, var(--navy-brand), var(--navy));
+  }
+
+  .person-card:not(.person-horizontal) .person-portrait::before,
+  .person-card:not(.person-horizontal) .person-portrait::after {
+    position: absolute;
+    content: '';
+    pointer-events: none;
+  }
+
+  .person-card:not(.person-horizontal) .person-portrait::before {
+    inset: 12px;
+    border: 1px solid rgb(255 255 255 / 15%);
+  }
+
+  .person-card:not(.person-horizontal) .person-portrait::after {
+    right: -24%;
+    bottom: -34%;
+    width: 88%;
+    aspect-ratio: 1;
+    border: 1px solid rgb(255 255 255 / 13%);
+    border-radius: 50%;
+  }
+
+  .person-portrait img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .person-initials {
+    position: relative;
+    z-index: 1;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: clamp(3.75rem, 7vw, 6.5rem);
+    font-weight: 800;
+    letter-spacing: -.035em;
+    line-height: .9;
+  }
+
+  .person-info {
+    padding: 14px 0 0;
+    border-top: 2px solid var(--blue);
+  }
+
+  .person-info h3 { margin: 0 0 6px; color: var(--navy); font: 800 var(--type-card)/1.1 var(--font-display); }
+
+  .person-role,
+  .person-info ul {
+    margin: 0;
+    padding: 0;
+    overflow-wrap: anywhere;
+    color: var(--muted);
+    font-size: var(--type-body);
+    line-height: 1.45;
+    list-style: none;
+  }
+
+  .person-role { color: var(--navy); font-weight: 600; }
+  .person-info ul { display: grid; gap: 3px; margin-block-start: 4px; }
+
+  .person-horizontal {
+    display: grid;
+    grid-template-columns: var(--team-portrait-width, 108px) minmax(0, 1fr);
+    gap: clamp(12px, 1.25vw, 18px);
+    align-items: start;
+  }
+
+  .person-horizontal .person-portrait {
+    background: var(--navy-brand);
+    border-radius: 4px;
+  }
+
+  .person-horizontal .person-initials {
+    color: var(--neutral-panel);
+    font-size: 1.625rem;
+  }
+
+  .person-horizontal .person-info {
+    padding: 0;
+    border: 0;
+  }
+
+  .person-horizontal h3 {
+    margin: 0 0 2px;
+    font-size: 1.375rem;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .person-horizontal .person-role { font-size: .8125rem; }
+  .person-horizontal :is(.person-role, ul) { overflow-wrap: normal; }
+
+  .person-horizontal ul {
+    gap: 0;
+    margin-block-start: 6px;
+    color: var(--ink);
+    font-size: .8125rem;
+  }
+
+  .person-horizontal li {
+    position: relative;
+    padding: 4px 0 4px 12px;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .person-horizontal li::before {
+    position: absolute;
+    inset: calc(4px + .65em) auto auto 1px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--navy-brand);
+    content: '';
+  }
+
+  @media (max-width: 980px) {
+    .person-card:not(.person-horizontal) .person-initials { font-size: clamp(4rem, 10vw, 6.5rem); }
+  }
+
+  @media (max-width: 600px) {
+    .person-card:not(.person-horizontal) .person-initials { font-size: 5.5rem; }
+  }
+</style>

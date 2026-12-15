@@ -1,6 +1,6 @@
 ---
 import { club } from '../data/club';
-import { sitePath } from '../utils/site-path';
+import PersonCard from './PersonCard.astro';
 ---
 
 <section class="section club-officials" id="funktionaere" aria-labelledby="officials-title">
@@ -13,21 +13,7 @@ import { sitePath } from '../utils/site-path';
 
     <div class="officials-grid">
       {club.officials.map((official, index) => (
-        <article class="official-card" data-reveal="up" style={`--reveal-order: ${index}`}>
-          <div class="official-portrait">
-            {official.portrait ? (
-              <img src={sitePath(official.portrait)} alt={official.name} loading="lazy" />
-            ) : (
-              <span class="official-initials" aria-hidden="true">{official.initials}</span>
-            )}
-          </div>
-          <div class="official-info">
-            <h3>{official.name}</h3>
-            <ul aria-label={`Funktionen von ${official.name}`}>
-              {official.functions.map((role) => <li>{role}</li>)}
-            </ul>
-          </div>
-        </article>
+        <PersonCard person={official} details={[official.responsibility]} revealOrder={index} />
       ))}
     </div>
   </div>
@@ -45,110 +31,25 @@ import { sitePath } from '../utils/site-path';
   }
 
   .officials-grid {
+    --official-columns: 1;
     display: grid;
-    max-width: 960px;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(14px, 2vw, 24px);
+    grid-template-columns: repeat(var(--official-columns), minmax(0, 240px));
+    gap: 32px 28px;
   }
 
-  .official-card {
-    min-width: 0;
+  .officials-grid :global(.person-portrait) {
+    aspect-ratio: 1 / 1;
   }
 
-  .official-portrait {
-    position: relative;
-    display: grid;
-    aspect-ratio: 4 / 5;
-    place-items: center;
-    overflow: hidden;
-    background:
-      linear-gradient(145deg, rgb(36 87 197 / 38%), transparent 58%),
-      linear-gradient(155deg, var(--navy-brand), var(--navy));
+  .officials-grid :global(.person-initials) {
+    font-size: 3.375rem;
   }
 
-  .official-portrait::before,
-  .official-portrait::after {
-    position: absolute;
-    content: '';
-    pointer-events: none;
+  @media (width > 600px) {
+    .officials-grid { --official-columns: 2; }
   }
 
-  .official-portrait::before {
-    inset: 12px;
-    border: 1px solid rgb(255 255 255 / 15%);
-  }
-
-  .official-portrait::after {
-    right: -24%;
-    bottom: -34%;
-    width: 88%;
-    aspect-ratio: 1;
-    border: 1px solid rgb(255 255 255 / 13%);
-    border-radius: 50%;
-  }
-
-  .official-portrait img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .official-initials {
-    position: relative;
-    z-index: 1;
-    color: var(--white);
-    font-family: var(--font-display);
-    font-size: clamp(3.75rem, 7vw, 6.5rem);
-    font-weight: 800;
-    letter-spacing: -.035em;
-    line-height: .9;
-  }
-
-  .official-info {
-    padding: 14px 0 0;
-    border-top: 2px solid var(--blue);
-  }
-
-  .official-info h3 { margin: 0 0 6px; color: var(--navy); font: 800 var(--type-card)/1.1 var(--font-display); }
-
-  .official-info ul {
-    display: grid;
-    gap: 3px;
-    margin: 0;
-    padding: 0;
-    color: var(--muted);
-    font-size: var(--type-body);
-    line-height: 1.45;
-    list-style: none;
-  }
-
-  @media (max-width: 980px) {
-    .officials-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: clamp(18px, 3vw, 28px);
-      max-width: 540px;
-      row-gap: 20px;
-    }
-
-    .official-initials {
-      font-size: clamp(4rem, 10vw, 6.5rem);
-    }
-  }
-
-  @media (max-width: 360px) {
-    .officials-grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 22px;
-    }
-
-    .official-card {
-      width: min(100%, 220px);
-    }
-
-    .official-initials {
-      font-size: 5.5rem;
-    }
+  @media (width > 980px) {
+    .officials-grid { --official-columns: 3; }
   }
 </style>

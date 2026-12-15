@@ -1,60 +1,247 @@
 ---
 import { club } from '../data/club';
+import PersonCard from './PersonCard.astro';
+
+const activeTeam = club.trainingTeam.slice(0, 5);
+const advisor = club.trainingTeam[5];
+const [sportingCareer, coachingCareer] = advisor.detailGroups ?? [];
+const statistics = sportingCareer.items.slice(0, 4).map((achievement) => {
+  const match = /^(\d+ Jahre|\d+-facher) (.+)$/.exec(achievement);
+  if (!match) return { value: achievement, label: '' };
+
+  const [, value, label] = match;
+  return { value: value.replace('-facher', '×'), label };
+});
+const advisorGroups = [
+  { heading: 'Internationale Erfolge', items: sportingCareer.items.slice(4) },
+  coachingCareer,
+];
 ---
-<section class="section coach-profile" id="team" aria-labelledby="coach-heading"><div class="container">
-  <header class="section-intro">
-    <span class="eyebrow">Unser Trainer</span>
-    <h2 class="section-title" id="coach-heading">{club.trainers[0].name}</h2>
-    <p class="section-lead">Ringer. Trainer. Erziehungswissenschaftler.</p>
-  </header>
-  <div class="coach-layout">
-  <figure class="coach-art" data-reveal="left" aria-label="Typografische Komposition zu Ringsport und Pädagogik">
-    <span class="coach-art-label">Ringsport · Pädagogik</span>
-    <div class="coach-art-type" aria-hidden="true"><span>Ringen.</span><span>Lehren.</span><span>Begleiten.</span></div>
-  </figure>
-  <div class="coach-copy" data-reveal="right">
-    <div class="coach-bio"><p class="section-description">Hakan Cakici verbindet langjährige Erfahrung im Ringsport mit fundierter pädagogischer Kompetenz. Als erfahrener Wettkampfsportler und studierter Erziehungswissenschaftler begleitet er die sportliche und persönliche Entwicklung unseres Nachwuchses.</p><p class="section-description">Sein Trainingsansatz verbindet technische Ausbildung, vielseitige Bewegung und individuelle Förderung. Dabei steht die Freude am Sport ebenso im Mittelpunkt wie die Bereitschaft, zu lernen und sich weiterzuentwickeln.</p></div>
-    <dl class="coach-qualifications">
-      <div><dt>Sportliche Kompetenz</dt><dd>Langjährige Trainings- und Wettkampferfahrung.</dd></div>
-      <div><dt>Pädagogische Kompetenz</dt><dd>Bachelorabschluss in Erziehungswissenschaften.</dd></div>
-      <div><dt>Trainingsschwerpunkt</dt><dd>Kinder- und Jugendförderung.</dd></div>
-    </dl>
+
+<section class="team-section coach-profile" id="team" aria-labelledby="coach-heading">
+  <div class="container">
+    <header class="section-intro">
+      <span class="eyebrow">Das Trainerteam</span>
+      <h2 class="section-title" id="coach-heading">Unser Trainerteam.</h2>
+    </header>
+    <div class="trainer-grid">
+      {activeTeam.map((member) => <PersonCard person={member} details={member.details} layout="horizontal" />)}
+    </div>
   </div>
-</div></div></section>
+</section>
+
+<section class="team-section advisor-profile" aria-labelledby="advisor-heading">
+  <div class="container">
+    <header class="section-intro">
+      <span class="eyebrow">Erfahrung, die weitergegeben wird</span>
+      <h2 class="section-title" id="advisor-heading">Ehrenamtlicher Berater.</h2>
+    </header>
+    <div class="advisor-layout">
+      <div class="advisor-bio">
+        <PersonCard person={{ ...advisor, role: [advisor.role, ...(advisor.details ?? [])].join(' · ') }} layout="horizontal">
+          <p class="section-description advisor-description">Mit seiner langjährigen Erfahrung im nationalen und internationalen Ringsport sowie seiner umfassenden Trainerkompetenz steht {advisor.name} dem WSC Mainz ehrenamtlich beratend zur Seite.</p>
+        </PersonCard>
+      </div>
+      <div class="advisor-experience">
+        <dl class="advisor-statistics">
+          {statistics.map(({ value, label }) => (
+            <div><dt>{label || value}</dt>{label && <dd>{value}</dd>}</div>
+          ))}
+        </dl>
+        <div class="advisor-groups">
+          {advisorGroups.map(({ heading, items }) => (
+            <section>
+              <h3>{heading}</h3>
+              <ul>{items.map((item) => <li>{item}</li>)}</ul>
+            </section>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <style>
-  .coach-profile { background: var(--white); padding-block: clamp(64px, 7vw, 92px); }
-  .coach-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: clamp(34px, 6vw, 78px); }
-  .coach-art { position: relative; display: flex; min-height: 430px; flex-direction: column; justify-content: space-between; overflow: hidden; margin: 0; padding: 26px 28px 20px; background: var(--navy); color: var(--white); }
-  .coach-art::before { position: absolute; top: 16%; right: -15%; width: 75%; aspect-ratio: 1; border: 1px solid rgb(255 255 255 / 16%); border-radius: 50%; content: ''; }
-  .coach-art-label, .coach-art figcaption { position: relative; z-index: 1; color: #c9d8f3; font-size: .68rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
-  .coach-art-type { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; font-family: var(--font-display); font-size: clamp(3.2rem, 6vw, 5.7rem); font-weight: 800; letter-spacing: -.025em; line-height: .78; text-transform: uppercase; }
-  .coach-art-type span:nth-child(2) { color: #9ebcf5; }
-  .coach-copy { min-width: 0; }
-  .coach-layout { margin-top: clamp(20px, 2vw, 28px); }
-  .coach-qualifications dt, .coach-qualifications dd { hyphens: auto; overflow-wrap: anywhere; }
-  .coach-bio p { margin: 0 0 12px; }
-  .coach-qualifications { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 14px; margin: 23px 0 0; padding: 17px 0 0; border-top: 1px solid var(--line); }
-  .coach-qualifications div { min-width: 0; }
-  .coach-qualifications dt { margin-bottom: 5px; color: var(--blue); font-size: .67rem; font-weight: 800; letter-spacing: .08em; line-height: 1.35; text-transform: uppercase; }
-  .coach-qualifications dd { margin: 0; color: var(--navy); font-size: .8rem; line-height: 1.45; }
-
-
-  @media (max-width: 800px) {
-    .coach-layout { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 26px; }
-    .coach-art { min-height: 380px; padding: 20px; }
-    .coach-art-type { font-size: clamp(2.8rem, 7vw, 4rem); }
-    .coach-qualifications { grid-template-columns: 1fr; gap: 10px; }
+  .team-section {
+    --team-portrait-width: clamp(128px, 10vw, 136px);
+    --profile-gap: clamp(20px, 1.5vw, 24px);
+    --profile-name-size: clamp(1.5rem, 1.8vw, 1.625rem);
+    --profile-text-size: clamp(.9375rem, 1vw, 1rem);
+    --profile-list-padding: 5px;
+    --profile-top-gap: 30px;
+    padding-block: clamp(48px, 3.6vw, 56px);
+    border-block-start: 1px solid var(--line);
+    background: var(--off);
   }
 
-  @media (max-width: 600px) {
-    .coach-profile { padding-block: 54px; }
-    .coach-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-    .coach-art { min-height: 260px; padding: 18px; }
-    .coach-art::after { bottom: 28%; }
-    .coach-art-type { font-size: clamp(3rem, 15vw, 4.7rem); }
-    .coach-qualifications { grid-template-columns: 1fr; gap: 9px; margin-top: 18px; }
-    .coach-qualifications div { display: block; }
-    .coach-qualifications dt { margin: 0 0 3px; }
+  .coach-profile { background: var(--white); }
+  .trainer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 38px clamp(14px, 2vw, 26px);
+    align-items: start;
+    margin-block-start: var(--profile-top-gap);
+  }
+
+  .team-section :global(.person-horizontal) { column-gap: var(--profile-gap); }
+
+  .team-section :global(.person-horizontal .person-info h3) {
+    margin-block-end: 4px;
+    font-size: var(--profile-name-size);
+    line-height: 1.05;
+  }
+
+  .team-section :global(.person-horizontal .person-info .person-role) {
+    font-size: var(--profile-text-size);
+    line-height: 1.35;
+  }
+
+  .trainer-grid :global(.person-horizontal .person-info ul) {
+    margin-block-start: 8px;
+    font-size: var(--profile-text-size);
+    line-height: 1.5;
+  }
+
+  .trainer-grid :global(.person-horizontal .person-info li) {
+    padding-block: var(--profile-list-padding);
+    padding-inline-start: 10px;
+  }
+
+  .trainer-grid :global(.person-horizontal .person-info li::before) {
+    inset-block-start: calc(var(--profile-list-padding) + .75em - 1.5px);
+  }
+
+  .advisor-layout {
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    align-items: start;
+    gap: clamp(24px, 2.6vw, 36px);
+    margin-block-start: var(--profile-top-gap);
+  }
+
+  .advisor-profile { --team-portrait-width: 136px; }
+  .advisor-profile .advisor-description {
+    margin-block-start: 10px;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .advisor-experience { container-type: inline-size; }
+
+  .advisor-statistics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    border: 1px solid var(--neutral-panel);
+    border-radius: 4px;
+  }
+
+  .advisor-statistics div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    min-width: 0;
+    padding: 12px clamp(8px, 1vw, 14px);
+  }
+
+  .advisor-statistics div:nth-child(even) { border-inline-start: 1px solid var(--line); }
+  .advisor-statistics div:nth-child(n + 3) { border-block-start: 1px solid var(--line); }
+
+  .advisor-statistics dd {
+    margin: 0;
+    color: var(--navy);
+    font: 800 1.75rem/1 var(--font-display);
+  }
+
+  .advisor-statistics dt {
+    margin-block-start: 4px;
+    color: var(--muted);
+    font-size: .8125rem;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+  }
+
+  .advisor-groups {
+    display: grid;
+    gap: 18px 24px;
+    margin-block-start: 20px;
+  }
+
+  .advisor-groups h3 {
+    margin: 0 0 6px;
+    color: var(--navy);
+    font: 800 1.25rem/1.1 var(--font-display);
+    text-transform: uppercase;
+  }
+
+  .advisor-groups ul {
+    margin: 0;
+    padding-inline-start: 13px;
+    color: var(--ink);
+    font-size: .9375rem;
+    line-height: 1.5;
+  }
+
+  .advisor-groups li + li { margin-block-start: 3px; }
+  .advisor-groups li::marker { color: var(--navy-brand); font-size: .75em; }
+
+  @container (min-width: 540px) {
+    .advisor-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @container (min-width: 620px) {
+    .advisor-statistics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .advisor-statistics div:nth-child(n + 3) { border-block-start: 0; }
+    .advisor-statistics div + div { border-inline-start: 1px solid var(--line); }
+  }
+
+  @media (max-width: 1239px) {
+    .team-section {
+      --team-portrait-width: clamp(96px, calc(96px + (100vw - 1024px) * .1), 116px);
+      --profile-gap: 14px;
+      --profile-text-size: .875rem;
+    }
+
+    .advisor-profile { --team-portrait-width: 112px; }
+  }
+
+  @media (max-width: 1020px) {
+    .team-section {
+      --team-portrait-width: 112px;
+      --profile-gap: 16px;
+      --profile-top-gap: 24px;
+      padding-block: 40px;
+    }
+
+    .trainer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 28px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .advisor-layout { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 740px) {
+    .trainer-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 660px) {
+    .team-section {
+      --team-portrait-width: clamp(88px, 25vw, 104px);
+      --profile-gap: 14px;
+      --profile-top-gap: 22px;
+      padding-block: 32px;
+    }
+
+    .trainer-grid { row-gap: 24px; }
+    .advisor-statistics dt { font-size: .75rem; }
+  }
+
+  @media (max-width: 360px) {
+    .team-section { --profile-gap: 10px; }
+    .trainer-grid :global(.person-horizontal .person-info li) { padding-inline-start: 0; }
+    .trainer-grid :global(.person-horizontal .person-info li::before) { inset-inline-start: -7px; }
   }
 </style>

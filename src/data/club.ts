@@ -1,18 +1,81 @@
 const membershipOrigin = 'https://app.wsc-mainz.de';
 
-type ClubOfficial = {
+type Person = {
   name: string;
-  functions: string[];
+  role: string;
   initials: string;
   portrait?: string;
 };
 
-const officialsByRole: Record<'chair' | 'deputyChair' | 'treasurer' | 'youthLead', ClubOfficial> = {
-  chair: { name: 'Hakan Cakici', functions: ['1. Vorsitzender', 'Trainer'], initials: 'HC' },
-  deputyChair: { name: 'Idris Coban', functions: ['2. Vorsitzender'], initials: 'IC' },
-  treasurer: { name: 'Hüseyin Bas', functions: ['Schatzmeister'], initials: 'HB' },
-  youthLead: { name: 'Özden Urganci', functions: ['Jugendleiter', 'IT & Digitalisierung'], initials: 'ÖU' },
+type ClubOfficial = Person & { responsibility: string };
+type TrainingTeamMember = Person & {
+  details?: string[];
+  detailGroups?: { heading: string; items: string[] }[];
 };
+
+const officialsByRole: Record<'chair' | 'deputyChair' | 'treasurer' | 'youthLead' | 'sponsorshipLead' | 'auditor', ClubOfficial> = {
+  chair: { name: 'Hakan Çakıcı', role: '1. Vorsitzender', responsibility: 'Gesamtleitung und sportliche Leitung', initials: 'HC' },
+  deputyChair: { name: 'Idris Coban', role: '2. Vorsitzender', responsibility: 'Verwaltung und Organisation', initials: 'IC' },
+  treasurer: { name: 'Hüseyin Bas', role: 'Vorstand', responsibility: 'Finanzen und Buchhaltung', initials: 'HB' },
+  youthLead: { name: 'Özden Urgancı', role: 'Jugendbeauftragter', responsibility: 'Jugendarbeit, IT & Digitalisierung', initials: 'ÖU' },
+  sponsorshipLead: { name: 'İlyas Duranoğlu', role: 'Sponsorenbeauftragter', responsibility: 'Sponsoring und Partnerschaften', initials: 'İD' },
+  auditor: { name: 'Levent Yılmaz', role: 'Kassenprüfer', responsibility: 'Kassenprüfung', initials: 'LY' },
+};
+
+const trainingTeam: TrainingTeamMember[] = [
+  {
+    name: officialsByRole.chair.name,
+    initials: officialsByRole.chair.initials,
+    role: 'Sportlicher Leiter und Trainer',
+    details: [
+      'Langjährige Trainings- und Wettkampferfahrung',
+      'Bachelorabschluss in Erziehungswissenschaften',
+      'Kinder- und Jugendförderung',
+    ],
+  },
+  {
+    name: 'Mehmet Çakıcı',
+    role: 'Trainer',
+    initials: 'MÇ',
+    details: ['Türkischer Meister', 'EM-Teilnehmer für die Türkei', 'Langjähriger Bundesligaringer'],
+  },
+  {
+    name: 'Kubilay Çakıcı',
+    role: 'Trainer',
+    initials: 'KÇ',
+    details: ['6-facher Deutscher Meister', 'Bundesligaringer'],
+  },
+  { name: 'Koray Çakıcı', role: 'Trainer', initials: 'KÇ' },
+  { name: 'Alican Çakıcı', role: 'Trainer', initials: 'AÇ' },
+  {
+    name: 'Cengiz Çakıcı',
+    role: 'Ehrenamtlicher Berater',
+    initials: 'ÇÇ',
+    details: ['A-Lizenz-Trainer'],
+    detailGroups: [
+      {
+        heading: 'Sportlicher Werdegang und Erfolge',
+        items: [
+          '15 Jahre Bundesliga',
+          '8 Jahre Nationalmannschaft',
+          '5-facher Deutscher Mannschaftsmeister',
+          '2-facher Deutscher Meister',
+          '3. Platz bei der Junioren-Weltmeisterschaft',
+          '4. Platz beim Weltcup',
+          'Zahlreiche internationale Podestplätze',
+        ],
+      },
+      {
+        heading: 'Trainerlaufbahn',
+        items: [
+          'Bundesligatrainer',
+          'Landestrainer Nordrhein-Westfalen',
+          'Co-Trainer der Frauen-Nationalmannschaft',
+        ],
+      },
+    ],
+  },
+];
 
 /** Zentral gepflegte Vereinsangaben und bestätigte Trainingsinformationen. */
 export const club = {
@@ -49,7 +112,5 @@ export const club = {
     { group: 'Kinder & Jugendliche (6–15 Jahre)', days: 'Dienstag', time: '18:45–20:15' },
     { group: 'Kinder & Jugendliche (6–15 Jahre)', days: 'Freitag', time: '17:15–18:45' },
   ],
-  trainers: [
-    { name: officialsByRole.chair.name, focus: 'Kinder- und Jugendtraining · 6–15 Jahre' },
-  ],
+  trainingTeam,
 } as const;

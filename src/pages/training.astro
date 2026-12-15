@@ -22,56 +22,56 @@ import { club } from '../data/club';
 <style>
   .training-group-note {
     max-width: 75ch;
-    margin: 0 0 18px;
+    margin: 0 0 14px;
     color: #d3def3;
   }
 </style>
 
 <style is:global>
-  .training-page :is(.training-offers, .training-times.section, .youth, .coach-profile, .training-faq) {
+  .training-page {
+    --type-page-title: clamp(3.5rem, 4vw, 3.75rem);
+    --type-section-title: clamp(2.5rem, 3vw, 2.75rem);
+  }
+
+  .training-page .section-cta { --type-section-title: var(--type-page-title); }
+
+  .training-page :is(.page-title, .section-title) {
+    line-height: 1.06;
+  }
+
+  .training-page .section-cta .section-title { letter-spacing: normal; }
+
+  @media (max-width: 1023px) {
+    .training-page {
+      --type-page-title: 2.75rem;
+      --type-section-title: 2.1875rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .training-page {
+      --type-page-title: 2.25rem;
+      --type-section-title: 1.875rem;
+    }
+  }
+
+  .training-page :is(.training-offers, .training-faq) {
     padding-block: clamp(30px, 3.6vw, 50px);
   }
+
+  .training-page :is(#zeiten, #nachwuchs) {
+    padding-block: clamp(26px, 3.2vw, 44px);
+  }
+
+  .training-page #zeiten { background: var(--white); }
 
   .training-page .active-group { padding-bottom: 10px; }
   .training-page .session-row { padding-block: 10px; }
   .training-page .training-address { margin-top: 10px; }
 
-  .training-page .youth-header { margin-bottom: clamp(20px, 2.8vw, 34px); }
-  .training-page #nachwuchs .youth-photo img {
-    aspect-ratio: 1.15;
-    height: auto;
-    min-height: 0;
-  }
-  .training-page #nachwuchs .youth-block { padding-block: 12px 14px; }
-  .training-page .youth-block h3 { margin-top: 8px; }
-  .training-page .youth-approach { padding: 14px 18px; }
-  .training-page .youth-approach p { margin-top: 6px; }
-  .training-page .youth-pathway { margin-top: clamp(20px, 3vw, 38px); padding-top: 16px; }
-  .training-page .pathway-note { margin-top: 10px; }
-
-  .training-page .coach-art { min-height: 350px; }
-  .training-page .coach-qualifications { margin-top: 16px; padding-top: 12px; }
   .training-page .faq-list summary { padding-block: 10px; }
 
-  @media (min-width: 901px) {
-    .training-page .training-offer { width: 100%; aspect-ratio: 2 / 1; }
-  }
-
-  @media (max-width: 850px) {
-    .training-page .youth-approach { margin-top: 12px; }
-    .training-page #nachwuchs .pathway-list li { padding-bottom: 10px; }
-    .training-page #nachwuchs .pathway-list li:last-child { padding-bottom: 0; }
-  }
-
   @media (max-width: 600px) {
-    .training-page .training-offer { min-height: 178px; aspect-ratio: auto; }
-    .training-page .offer-copy { padding: 16px; }
-    .training-page .offer-status + .offer-copy { padding-top: 40px; }
-    .training-page .offer-status { top: 10px; right: 10px; }
     .training-page .training-times-grid { gap: 20px; }
-    .training-page .youth-photo { margin-bottom: 12px; }
-    .training-page #nachwuchs .youth-photo img { aspect-ratio: 1.9; }
-    .training-page .coach-layout { gap: 20px; }
-    .training-page .coach-art { min-height: 0; gap: 14px; }
   }
 </style>
