@@ -2,7 +2,6 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import TrainingOffers from '../components/TrainingOffers.astro';
 import TrainingSchedule from '../components/TrainingSchedule.astro';
-import YouthDevelopment from '../components/YouthDevelopment.astro';
 import TrainerProfile from '../components/TrainerProfile.astro';
 import TrainingFAQ from '../components/TrainingFAQ.astro';
 import TrialTrainingCTA from '../components/TrialTrainingCTA.astro';
@@ -13,7 +12,6 @@ import { club } from '../data/club';
     <p slot="group-note" class="section-description training-group-note">Derzeit trainieren Kinder und Jugendliche im Alter von 6 bis 15 Jahren gemeinsam. Mit der Weiterentwicklung unseres Vereins möchten wir zusätzliche altersgerechte Trainingsangebote schaffen.</p>
   </TrainingOffers>
   <TrainingSchedule />
-  <YouthDevelopment />
   <TrainerProfile />
   <TrainingFAQ />
   <TrialTrainingCTA />
@@ -33,7 +31,10 @@ import { club } from '../data/club';
     --type-section-title: clamp(2.5rem, 3vw, 2.75rem);
   }
 
-  .training-page .section-cta { --type-section-title: var(--type-page-title); }
+  .training-page .section-cta#kontakt {
+    --type-section-title: var(--type-page-title);
+    background: var(--white);
+  }
 
   .training-page :is(.page-title, .section-title) {
     line-height: 1.06;
@@ -59,16 +60,17 @@ import { club } from '../data/club';
     padding-block: clamp(30px, 3.6vw, 50px);
   }
 
-  .training-page :is(#zeiten, #nachwuchs) {
+  .training-page #zeiten {
     padding-block: clamp(26px, 3.2vw, 44px);
+    background: var(--white);
   }
-
-  .training-page #zeiten { background: var(--white); }
 
   .training-page .active-group { padding-bottom: 10px; }
   .training-page .session-row { padding-block: 10px; }
   .training-page .training-address { margin-top: 10px; }
 
+  .training-page .training-faq { background: var(--off-blue); }
+  .training-page .training-faq .section-description { color: var(--ink); }
   .training-page .faq-list summary { padding-block: 10px; }
 
   @media (max-width: 600px) {
