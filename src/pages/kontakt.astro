@@ -10,7 +10,7 @@ const [trainingStreet, trainingCity] = club.trainingAddress.split(', ');
 const emailHref = `mailto:${club.email}`;
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(club.trainingAddress)}`;
 ---
-<PageLayout title="Kontakt und Probetraining | WSC Mainz e.V." description="Kontaktiere den WSC Mainz e.V. bei Fragen zum Ringertraining, Probetraining oder zur Mitgliedschaft. Hier findest du unsere Kontaktdaten und den Trainingsort in Mainz.">
+<PageLayout title="Kontakt und Probetraining | WSC Mainz e.V." description="Kontaktiere den WSC Mainz e.V. bei Fragen zum Ringertraining, Probetraining oder zur Mitgliedschaft. Hier findest du unsere Kontaktdaten.">
   <section class="section contact-intro" aria-labelledby="contact-title">
     <div class="container">
       <header class="section-intro">
@@ -38,7 +38,7 @@ const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
         </div>
       </section>
 
-      <section class="section-intro contact-group" aria-labelledby="training-location-title">
+      {club.showTrainingDetails && <section class="section-intro contact-group" aria-labelledby="training-location-title">
         <h2 class="section-subtitle" id="training-location-title">Trainingsort.</h2>
         <address class="section-description">
           {trainingStreet}<br />
@@ -51,7 +51,7 @@ const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
           </a>
           <a class="btn btn-standard btn-secondary" href={sitePath('/training/')}>Trainingszeiten und Infos</a>
         </div>
-      </section>
+      </section>}
     </div>
   </div>
 

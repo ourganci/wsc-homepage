@@ -29,6 +29,7 @@ const trainingTeam: TrainingTeamMember[] = [
     role: 'Sportlicher Leiter und Trainer',
     details: [
       'Langjährige Trainings- und Wettkampferfahrung',
+      'Bundesligaerfahrung',
       'Bachelorabschluss in Erziehungswissenschaften',
       'Kinder- und Jugendförderung',
     ],
@@ -43,14 +44,24 @@ const trainingTeam: TrainingTeamMember[] = [
     name: 'Kubilay Çakıcı',
     role: 'Trainer',
     initials: 'KÇ',
-    details: ['6-facher Deutscher Meister', 'Bundesligaringer'],
+    details: ['6-facher Deutscher Meister', 'Bundesligaringer', 'Zahlreiche internationale Platzierungen'],
   },
-  { name: 'Koray Çakıcı', role: 'Trainer', initials: 'KÇ' },
-  { name: 'Alican Çakıcı', role: 'Trainer', initials: 'AÇ' },
+  {
+    name: 'Koray Çakıcı',
+    role: 'Trainer',
+    initials: 'KÇ',
+    details: ['Mehrfacher Landesmeister', 'Langjährige Trainings- und Wettkampferfahrung (Bundesliga)'],
+  },
+  {
+    name: 'Alican Çakıcı',
+    role: 'Trainer',
+    initials: 'AÇ',
+    details: ['Mehrfacher Landesmeister', 'Langjährige Trainings- und Wettkampferfahrung'],
+  },
   {
     name: 'Cengiz Çakıcı',
     role: 'Ehrenamtlicher Berater',
-    initials: 'ÇÇ',
+    initials: 'CÇ',
     details: ['A-Lizenz-Trainer'],
     detailGroups: [
       {
@@ -107,6 +118,7 @@ export const club = {
   registryCourt: 'Amtsgericht Mainz',
   registryNumber: 'VR 42764',
   representation: 'Der Verein wird durch jeweils zwei Vorstandsmitglieder gemeinsam vertreten.',
+  showTrainingDetails: false,
   trainingAddress: 'Ob. Austraße 6, 55120 Mainz',
   training: [
     { group: 'Kinder & Jugendliche (6–15 Jahre)', days: 'Dienstag', time: '18:45–20:15' },

@@ -6,11 +6,11 @@ const activeTraining = club.training[0];
 const activeGroup = activeTraining.group.replace(/\s*\([^)]*\)/, '');
 const activeAge = activeTraining.group.match(/\(([^)]+)\)/)?.[1] ?? '';
 ---
-<section class="section training-times" id="zeiten" aria-labelledby="times-heading"><div class="container training-times-grid">
+<section class="section training-times" id="zeiten" aria-labelledby="times-heading"><div class:list={['container', { 'training-times-grid': club.showTrainingDetails }]}>
   <div class="times-intro section-intro"><span class="eyebrow">Alle Infos auf einen Blick</span><h2 class="section-title" id="times-heading">Zeit für dein Training.</h2><p class="section-description">Kostenloses Probetraining – Vorkenntnisse brauchst du nicht. Bitte vorher per E-Mail anfragen. Bring Sportbekleidung und Sportschuhe mit.</p><a class="btn btn-standard btn-primary" href={`mailto:${club.email}?subject=Anfrage%20Probetraining%20WSC`}>Probetraining anfragen <ActionIcon icon="mail" /></a></div>
-  <div class="times-details"><div class="active-group"><h3 class="section-subtitle">{activeGroup}</h3><span>{activeAge} · Gemeinsame Trainingsgruppe</span></div><div class="session-list" aria-label="Trainingszeiten">
+  {club.showTrainingDetails && <div class="times-details"><div class="active-group"><h3 class="section-subtitle">{activeGroup}</h3><span>{activeAge} · Gemeinsame Trainingsgruppe</span></div><div class="session-list" aria-label="Trainingszeiten">
     {club.training.map((item) => <div class="session-row"><strong>{item.days}</strong><span>{item.time} Uhr</span></div>)}
-  </div><p class="training-address"><strong>Trainingsort</strong><span>{club.trainingAddress}</span></p></div>
+  </div><p class="training-address"><strong>Trainingsort</strong><span>{club.trainingAddress}</span></p></div>}
 </div></section>
 
 <style>

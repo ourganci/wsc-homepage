@@ -42,13 +42,13 @@ const [trainingStreet, trainingCity] = club.trainingAddress.split(', ');
         <h2>Kontakt</h2>
         <ul>
           <li><a href={`mailto:${club.email}`}>{club.email}</a></li>
-          <li>
+          {club.showTrainingDetails && <li>
             <address>
               <span class="address-label">Trainingsort:</span>
               <span>{trainingStreet}</span>
               <span>{trainingCity}</span>
             </address>
-          </li>
+          </li>}
           <li><a href={contact} aria-current={isContactPage ? 'page' : undefined}>Zur Kontaktseite</a></li>
         </ul>
       </div>

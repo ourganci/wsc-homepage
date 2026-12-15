@@ -67,13 +67,13 @@ const advisorGroups = [
     --profile-gap: clamp(20px, 1.5vw, 24px);
     --profile-name-size: clamp(1.5rem, 1.8vw, 1.625rem);
     --profile-text-size: clamp(.9375rem, 1vw, 1rem);
-    --profile-list-padding: 5px;
     --profile-top-gap: 30px;
     padding-block: clamp(48px, 3.6vw, 56px);
   }
 
   .coach-profile { background: var(--off-blue); }
   .trainer-grid {
+    --profile-list-padding: 2px;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 38px clamp(14px, 2vw, 26px);
@@ -95,9 +95,9 @@ const advisorGroups = [
   }
 
   .trainer-grid :global(.person-horizontal .person-info ul) {
-    margin-block-start: 8px;
+    margin-block-start: 4px;
     font-size: var(--profile-text-size);
-    line-height: 1.5;
+    line-height: 1.25;
   }
 
   .trainer-grid :global(.person-horizontal .person-info li) {
@@ -106,7 +106,7 @@ const advisorGroups = [
   }
 
   .trainer-grid :global(.person-horizontal .person-info li::before) {
-    inset-block-start: calc(var(--profile-list-padding) + .75em - 1.5px);
+    inset-block-start: calc(var(--profile-list-padding) + .625em - 1.5px);
   }
 
   .advisor-layout {
