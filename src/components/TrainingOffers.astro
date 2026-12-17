@@ -5,15 +5,15 @@ const groups = [
   { name: 'Kinder', heading: 'Bewegung entdecken.', description: 'Spielerisch sportliche Grundlagen und erste Ringtechniken erlernen.', image: sitePath('/images/kinder.webp'), alt: 'Junge Ringer üben gemeinsam einen Griff auf der Matte' },
   { name: 'Jugend', heading: 'Fähigkeiten entwickeln.', description: 'Technik und Athletik vertiefen, eigene sportliche Ziele entdecken.', image: sitePath('/images/jugend.webp'), alt: 'Jugendliche Ringer trainieren eine Bodentechnik' },
   { name: 'Erwachsene', heading: 'Neue Herausforderungen.', description: 'Ringsport für Einsteiger, Wiedereinsteiger und erfahrene Sportler.', image: sitePath('/images/wettkampf.webp'), alt: 'Ringer messen sich in einem Wettkampf' , planned: true },
-  { name: 'Masters', heading: 'Aktiv aus Leidenschaft.', description: 'Fitness, Ringtechnik und Freude an gemeinsamer sportlicher Aktivität.', planned: true, typographic: true },
+  { name: 'Masters', heading: 'Aktiv aus Leidenschaft.', description: 'Fitness, Ringtechnik und Freude an gemeinsamer sportlicher Aktivität.', image: sitePath('/images/masters.webp'), alt: 'Zwei Männer üben gemeinsam einen Griff auf der Ringermatte', width: 1200, height: 675, planned: true },
 ];
 ---
 <section class="section training-offers" id="angebote" aria-labelledby="offers-heading"><div class="container">
   <header class="offers-heading section-intro"><span class="eyebrow">Unser Trainingsangebot</span><h1 class="page-title" id="offers-heading">Finde dein Trainingsangebot.</h1><p class="section-description">Ob Anfänger, Wiedereinsteiger oder erfahrener Ringer – bei uns zählen die Freude am Sport und die Bereitschaft, sich weiterzuentwickeln.</p></header>
   <slot name="group-note" />
   <div class="training-offer-grid" data-reveal="up">
-    {groups.map((group, index) => <article class:list={['training-offer', group.typographic && 'training-offer-typographic']} style={`--reveal-order: ${index}`}>
-      {group.image && <img class="offer-image" src={group.image} alt={group.alt} loading="lazy" width="1672" height="941" />}
+    {groups.map((group, index) => <article class="training-offer" style={`--reveal-order: ${index}`}>
+      <img class="offer-image" src={group.image} alt={group.alt} loading="lazy" width={group.width ?? 1672} height={group.height ?? 941} />
       {group.planned && <span class="offer-status">In Planung</span>}
       <div class="offer-copy"><span class="offer-category">{group.name}</span><h2>{group.heading}</h2><p>{group.description}</p></div>
     </article>)}
@@ -41,7 +41,6 @@ const groups = [
     flex-direction: column;
     min-width: 0;
     overflow: hidden;
-    background: var(--off-blue);
   }
   .offer-image { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 42%; }
   .offer-copy { padding: 16px 18px; overflow-wrap: anywhere; }
@@ -49,7 +48,6 @@ const groups = [
   .offer-copy h2 { margin: 0 0 5px; color: var(--navy); font-family: var(--font-display); font-size: clamp(1.625rem, 2.2vw, 1.875rem); line-height: 1.05; text-transform: uppercase; }
   .offer-copy p { max-width: 440px; margin: 0; font-size: .925rem; line-height: 1.5; }
   .offer-status { position: absolute; top: 12px; right: 12px; padding: 7px 10px; background: var(--navy); color: var(--white); font-size: .66rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-  .training-offer-typographic { justify-content: flex-end; padding-block-start: 3.25rem; }
   .offers-note { max-width: 900px; margin: 19px 0 0; font-size: .85rem; line-height: 1.55; }
 
   @container (width >= 540px) {
