@@ -11,11 +11,11 @@ import { club } from '../data/club';
 
     <div class="history-facts" aria-label="Vereinsgeschichte in Zahlen" data-reveal="up">
       <div class="history-fact">
-        <strong>{club.foundingYear}</strong>
+        <strong data-history-count>{club.foundingYear}</strong>
         <span>Gegründet im {club.foundingMonth}</span>
       </div>
       <div class="history-fact">
-        <strong>30+</strong>
+        <strong data-history-count>30+</strong>
         <span>Mitglieder im Gründungsjahr</span>
       </div>
     </div>
@@ -47,6 +47,44 @@ import { club } from '../data/club';
     </div>
   </div>
 </section>
+
+<script>
+  const facts = document.querySelector('.history-facts');
+  const motionAllowed = window.matchMedia('(prefers-reduced-motion: no-preference)');
+
+  if (facts && motionAllowed.matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (!motionAllowed.matches) return;
+
+      const counters = facts.querySelectorAll<HTMLElement>('[data-history-count]');
+      const values = Array.from(counters, (counter) => {
+        const label = counter.textContent?.trim() ?? '';
+        return { counter, label, target: Number.parseInt(label, 10), suffix: label.replace(/^\d+/, '') };
+      });
+      const duration = 1200;
+      const start = performance.now();
+
+      function tick(now: number) {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - (1 - progress) ** 3;
+
+        for (const { counter, label, target, suffix } of values) {
+          counter.textContent = progress < 1 && motionAllowed.matches
+            ? `${Math.floor(target * eased)}${suffix}`
+            : label;
+        }
+
+        if (progress < 1 && motionAllowed.matches) requestAnimationFrame(tick);
+      }
+
+      tick(start);
+    }, { threshold: 0.12 });
+
+    observer.observe(facts);
+  }
+</script>
 
 <style>
   .club-history {
@@ -82,6 +120,7 @@ import { club } from '../data/club';
   .history-fact strong {
     color: var(--blue);
     font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
     font-size: clamp(2.6rem, 4.6vw, 3.8rem);
     font-weight: 800;
     letter-spacing: -.025em;

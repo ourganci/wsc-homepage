@@ -5,8 +5,8 @@ const cards = [
     number: '01',
     title: 'Athletik & Technik',
     description: 'Kraft, Schnelligkeit und Beweglichkeit verbinden sich mit präziser Technik – für vielseitige Bewegung und kluge Aktionen auf der Matte.',
-    image: sitePath('/images/erwachsene.webp'),
-    alt: 'Erwachsene trainieren gemeinsam eine Ringtechnik',
+    image: sitePath('/images/jugend-ringerduell.webp'),
+    alt: 'Zwei Jugendliche üben einen Beingriff auf der Ringermatte',
     position: 'center',
   },
   {
@@ -21,8 +21,10 @@ const cards = [
     number: '03',
     title: 'Disziplin & Willensstärke',
     description: 'Herausforderungen annehmen, Rückschläge bewältigen und mit Ausdauer Schritt für Schritt an sich arbeiten.',
-    image: sitePath('/images/finalkampf-wide.webp'),
-    alt: 'Zwei Ringer treten konzentriert im Wettkampf gegeneinander an',
+    image: sitePath('/images/agilitytraining.webp'),
+    alt: 'Kinder trainieren mit einer Koordinationsleiter in der Turnhalle',
+    width: 800,
+    height: 1064,
     position: 'center',
   },
   {
@@ -30,7 +32,7 @@ const cards = [
     title: 'Respekt & Gemeinschaft',
     description: 'Miteinander trainieren, voneinander lernen und Verantwortung füreinander übernehmen – auf und neben der Matte.',
     image: sitePath('/images/verein.webp'),
-    alt: 'Das WSC-Team steht nach dem Training gemeinsam auf der Matte',
+    alt: 'Kinder legen im Kreis auf der Ringermatte ihre Hände aufeinander',
     position: 'center',
   },
 ];
@@ -52,7 +54,7 @@ const cards = [
             data-card
             data-index={index}
           >
-            <img src={card.image} alt={card.alt} loading={index < 2 ? 'eager' : 'lazy'} width="1672" height="941" style={`object-position:${card.position}`} />
+            <img src={card.image} alt={card.alt} loading={index < 2 ? 'eager' : 'lazy'} width={card.width ?? 1672} height={card.height ?? 941} style={`object-position:${card.position}`} />
             <div class="value-card-shade"></div>
             <span class="value-card-number">{card.number} <span>/ 04</span></span>
             <div class="value-card-copy">

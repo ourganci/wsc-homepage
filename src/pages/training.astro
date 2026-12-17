@@ -21,7 +21,7 @@ import { club } from '../data/club';
   .training-group-note {
     max-width: 75ch;
     margin: 0 0 14px;
-    color: #d3def3;
+    color: var(--ink);
   }
 </style>
 
@@ -33,7 +33,7 @@ import { club } from '../data/club';
 
   .training-page .section-cta#kontakt {
     --type-section-title: var(--type-page-title);
-    background: var(--white);
+    background: var(--off-blue);
   }
 
   .training-page :is(.page-title, .section-title) {
@@ -62,14 +62,16 @@ import { club } from '../data/club';
 
   .training-page #zeiten {
     padding-block: clamp(26px, 3.2vw, 44px);
-    background: var(--white);
+    background: var(--off-blue);
   }
 
   .training-page .active-group { padding-bottom: 10px; }
   .training-page .session-row { padding-block: 10px; }
   .training-page .training-address { margin-top: 10px; }
 
-  .training-page .training-faq { background: var(--off-blue); }
+  .training-page .coach-profile,
+  .training-page .training-faq { background: var(--white); }
+  .training-page .advisor-profile { background: var(--off-blue); }
   .training-page .training-faq .section-description { color: var(--ink); }
   .training-page .faq-list summary { padding-block: 10px; }
 
