@@ -3,6 +3,7 @@ import PageLayout from '../layouts/PageLayout.astro';
 import Hero from '../components/Hero.astro';
 import WrestlingCarousel from '../components/WrestlingCarousel.astro';
 import TrialTrainingCTA from '../components/TrialTrainingCTA.astro';
+import Sponsors from '../components/Sponsors.astro';
 import { sitePath } from '../utils/site-path';
 
 const destinations = [
@@ -14,7 +15,7 @@ const destinations = [
 <PageLayout>
   <Hero />
 
-  <section class="home-intro container" aria-labelledby="home-intro-title">
+  <section class="section container" aria-labelledby="home-intro-title">
     <header class="section-intro">
       <span class="eyebrow">Das sind wir</span>
       <h2 class="section-title" id="home-intro-title">Gemeinsam stark werden.</h2>
@@ -25,7 +26,7 @@ const destinations = [
 
   <WrestlingCarousel />
 
-  <nav class="home-discover container" aria-labelledby="home-discover-title">
+  <nav class="section home-discover container" aria-labelledby="home-discover-title">
     <header class="section-intro">
       <span class="eyebrow">Auf einen Blick</span>
       <h2 class="section-title" id="home-discover-title">Entdecke unseren Verein.</h2>
@@ -45,12 +46,10 @@ const destinations = [
   </nav>
 
   <TrialTrainingCTA />
+  <Sponsors />
 </PageLayout>
 
 <style>
-  .home-intro { padding-block: clamp(52px, 7vw, 96px); }
-  .home-discover { padding-block: clamp(32px, 5vw, 72px); }
-
   .home-discover-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -19,7 +19,7 @@ const { id, eyebrow, title, description, primary, secondary, secondaryNote } = A
 const headingId = `${id}-heading`;
 ---
 
-<section class="section-cta" id={id} aria-labelledby={headingId}>
+<section class="section section--compact section-cta" id={id} aria-labelledby={headingId}>
   <div class="container section-cta-inner">
     <header class="section-intro" data-reveal="left">
       <span class="eyebrow">{eyebrow}</span>
@@ -43,7 +43,7 @@ const headingId = `${id}-heading`;
 </section>
 
 <style>
-  .section-cta { background: var(--off-blue); padding-block: clamp(34px, 5vw, 68px); }
+  .section-cta { background: var(--off-blue); }
   .section-cta-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .section-cta .section-description { max-width: 540px; color: var(--ink); }
   .section-cta-actions { display: grid; gap: 24px; width: min(100%, 312px); }

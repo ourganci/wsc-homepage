@@ -28,7 +28,14 @@ Der Abschnittstitel übernimmt die Skala der bisherigen Karussell-Überschrift. 
 
 Eine reguläre `.section-intro` stellt Eyebrow, Abschnittstitel und Einleitung oder Beschreibung in dieser Reihenfolge linksbündig untereinander. Der Inhalt folgt danach. `--section-intro-gap` setzt 12 px Abstand innerhalb der Einleitung. Lead und Beschreibung sind über `--section-copy-width` auf 720 px begrenzt. Der CTA kann den Aktionsblock auf breiten Viewports neben der Einleitung anordnen. Seine Beschreibung bleibt unter dem Titel.
 
-`.container` ist zentriert und maximal 1220 px breit. `--gutter` begrenzt den seitlichen Abstand auf `clamp(20px, 4vw, 46px)`. Der vorhandene globale `.section`-Abstand verwendet `--section-space` mit `clamp(72px, 8vw, 116px)`. Die Startseite verwendet an ihren Abschnitten eigene Außenabstände. Die Rollen vereinheitlichen die inneren Abstände und Schreibhierarchie.
+`.container` ist zentriert und maximal 1220 px breit. `--gutter` begrenzt den seitlichen Abstand auf `clamp(20px, 4vw, 46px)`. Vertikale Außenabstände setzt jeweils der äußere Abschnitt. Der Inhaltscontainer steuert die Breite und den seitlichen Abstand.
+
+| Variante | Klasse | Abstand pro Seite | Einsatz |
+| --- | --- | --- | --- |
+| Standard | `.section` | `--section-space: clamp(40px, 5vw, 80px)` | Reguläre Inhaltsabschnitte einschließlich Sponsoren, Kontakt und Rechtsseiten |
+| Kompakt | `.section.section--compact` | `--section-space-compact: clamp(32px, 3.5vw, 56px)` | Eigenständige Aufrufe für Probetraining, Mitgliedschaft und vergleichbare Aktionen |
+
+Der Startseiten-Hero nutzt weiterhin seine vom Viewport und Bildaufbau abhängigen Abstände. Navigation und Footer verwenden ihre eigenen Layoutregeln. Der Sponsoring-Aufruf gehört zum Sponsorenabschnitt und hat nur einen inneren Abstand zur Kartenliste. Innerhalb von Überschriftenblöcken, Karten, Grids und dem Karussell gelten die jeweiligen Komponentenabstände.
 
 ## Aktionen und Textlinks
 
@@ -123,8 +130,8 @@ mit der Migration entfernt.
 
 Der kurze Navy-Einstieg verwendet die helle Eyebrow und den weißen globalen
 Seitentitel. Der weiße Rechtsinhalt beginnt an derselben Containerkante und bleibt
-auf `--section-copy-width` begrenzt. Einstieg und Rechtsinhalt verwenden je die
-Hälfte von `--section-space` als oberen und unteren Innenabstand. Zwischen
+auf `--section-copy-width` begrenzt. Einstieg und Rechtsinhalt verwenden je den
+Standardabstand `--section-space`. Zwischen
 Rechtsabschnitten gilt `--grid-gap`, innerhalb eines Abschnitts
 `--section-intro-gap`.
 
@@ -164,12 +171,11 @@ jede ID der jeweiligen Befundgruppe.
 
 ## Kontaktseite
 
-Der kompakte Seiteneinstieg enthält Eyebrow, H1 und Einleitung auf `--navy`.
+Der Seiteneinstieg enthält Eyebrow, H1 und Einleitung auf `--navy`.
 Die H1 verwendet `--white`, die Einleitung `--neutral-panel` und die Eyebrow die
 globale helle Variante. Auf dem weißen Kontaktbereich verwenden die Anschriften
 `--ink` mit der globalen Beschreibungsrolle. Beide Bereiche teilen dieselbe
-linke Inhaltskante und verwenden je die Hälfte von `--section-space` als oberen
-und unteren Innenabstand.
+linke Inhaltskante und verwenden je den Standardabstand `--section-space`.
 
 Vereinsanschrift und Trainingsort stehen ab 1024 px nebeneinander. Bis 600 px
 füllen die drei Kontaktaktionen jeweils die verfügbare Breite bis maximal 312 px.

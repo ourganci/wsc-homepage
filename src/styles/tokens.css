@@ -30,7 +30,8 @@
   --type-action: 0.75rem;
 
   --gutter: clamp(20px, 4vw, 46px);
-  --section-space: clamp(72px, 8vw, 116px);
+  --section-space: clamp(40px, 5vw, 80px);
+  --section-space-compact: clamp(32px, 3.5vw, 56px);
   --grid-gap: clamp(15px, 2vw, 24px);
   --radius-control: 8px;
   --radius-panel: 12px;

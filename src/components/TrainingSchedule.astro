@@ -14,7 +14,6 @@ const activeAge = activeTraining.group.match(/\(([^)]+)\)/)?.[1] ?? '';
 </div></section>
 
 <style>
-  .training-times.section { padding-block: clamp(58px, 7vw, 86px); }
   .training-times-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(36px, 7vw, 96px); align-items: start; }
   .active-group { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 16px; padding-bottom: 16px; border-bottom: 2px solid var(--navy); }
   .active-group h3 { margin: 0; }
@@ -32,7 +31,6 @@ const activeAge = activeTraining.group.match(/\(([^)]+)\)/)?.[1] ?? '';
   }
 
   @media (max-width: 600px) {
-    .training-times.section { padding-block: 54px; }
     .training-times-grid { grid-template-columns: 1fr; gap: 32px; }
     .session-row { grid-template-columns: minmax(0, 1fr) minmax(135px, auto); gap: 10px; }
   }

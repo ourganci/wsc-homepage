@@ -1,0 +1,222 @@
+---
+import ActionIcon from './ActionIcon.astro';
+import type { Sponsor } from '../data/sponsors';
+import { sitePath } from '../utils/site-path';
+
+interface Props { sponsor: Sponsor }
+const { sponsor } = Astro.props;
+const heading = `sponsor-${sponsor.id}`;
+const details = `${heading}-details`;
+---
+<sponsor-card>
+  <article class="sponsor-faces" aria-labelledby={heading}>
+    <div class="sponsor-front">
+      <div class="sponsor-logo"><img src={sitePath(sponsor.logo)} alt="" loading="lazy" decoding="async" /></div>
+      <h3 id={heading}>{sponsor.name}</h3>
+      {sponsor.branch && <p>{sponsor.branch}</p>}
+      {sponsor.contactPerson && <p>{sponsor.contactPerson}</p>}
+      <button class="sponsor-toggle sponsor-open" type="button" aria-label={`Kontaktdaten anzeigen: ${sponsor.name}`} aria-controls={details} aria-expanded="false">
+        <span>Kontaktdaten anzeigen</span><ActionIcon icon="rotate-cw" />
+      </button>
+    </div>
+
+    <div class="sponsor-back" id={details} inert>
+      <button class="sponsor-toggle sponsor-close" type="button" aria-label={`Zurück: ${sponsor.name}`}>
+        <span>Zurück</span><ActionIcon icon="rotate-ccw" />
+      </button>
+      <h3>{sponsor.name}</h3>
+      {sponsor.branch && <p>{sponsor.branch}</p>}
+
+      {(sponsor.contactPerson || sponsor.contactRole) && (
+        <p class="sponsor-person">
+          {sponsor.contactPerson && <strong>{sponsor.contactPerson}</strong>}
+          {sponsor.contactRole && <span>{sponsor.contactRole}</span>}
+        </p>
+      )}
+
+      {(sponsor.address || sponsor.phone || sponsor.email || sponsor.website) && (
+        <address>
+          {sponsor.address && <div class="sponsor-contact"><ActionIcon icon="pin" /><span class="sponsor-address">{sponsor.address}</span></div>}
+          {sponsor.phone && <a class="sponsor-contact" href={`tel:${sponsor.phone.replace(/[^+\d]/g, '')}`}><ActionIcon icon="phone" /><span>{sponsor.phone}</span></a>}
+          {sponsor.email && <a class="sponsor-contact" href={`mailto:${sponsor.email}`}><ActionIcon icon="mail" /><span>{sponsor.email}</span></a>}
+          {sponsor.website && (
+            <a class="sponsor-contact" href={sponsor.website} target="_blank" rel="noopener noreferrer">
+              <ActionIcon icon="external" /><span>{sponsor.website.replace(/^https:\/\//, '').replace(/\/$/, '')}</span>
+            </a>
+          )}
+        </address>
+      )}
+    </div>
+  </article>
+</sponsor-card>
+
+<script>
+  class SponsorCard extends HTMLElement {
+    connectedCallback() {
+      const front = this.querySelector<HTMLElement>('.sponsor-front');
+      const back = this.querySelector<HTMLElement>('.sponsor-back');
+      const open = this.querySelector<HTMLButtonElement>('.sponsor-open');
+      const close = this.querySelector<HTMLButtonElement>('.sponsor-close');
+      if (!front || !back || !open || !close) return;
+
+      const flip = (showDetails: boolean) => {
+        this.toggleAttribute('data-flipped', showDetails);
+        open.setAttribute('aria-expanded', String(showDetails));
+        const activeFace = showDetails ? back : front;
+        const inactiveFace = showDetails ? front : back;
+        activeFace.inert = false;
+        (showDetails ? close : open).focus({ preventScroll: true });
+        inactiveFace.inert = true;
+      };
+
+      open.onclick = () => flip(true);
+      close.onclick = () => flip(false);
+    }
+  }
+
+  customElements.define('sponsor-card', SponsorCard);
+</script>
+
+<style>
+  sponsor-card {
+    display: grid;
+    min-width: 0;
+    perspective: 1100px;
+  }
+
+  .sponsor-faces {
+    display: grid;
+    min-width: 0;
+    min-height: 250px;
+    transform-style: preserve-3d;
+    transition: transform var(--motion-standard) var(--motion-ease);
+  }
+
+  [data-flipped] .sponsor-faces { transform: rotateY(180deg); }
+
+  .sponsor-front,
+  .sponsor-back {
+    grid-area: 1 / 1;
+    position: relative;
+    min-width: 0;
+    padding: clamp(12px, 1.65vw, 22px);
+    padding-bottom: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    backface-visibility: hidden;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+  }
+
+  .sponsor-front {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--white);
+    text-align: center;
+  }
+
+  .sponsor-logo {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 94px;
+    grid-template-rows: minmax(0, 1fr);
+    margin-bottom: 12px;
+  }
+
+  .sponsor-logo img { width: 100%; max-width: 180px; height: 100%; object-fit: contain; }
+
+  h3 {
+    margin: 0;
+    color: var(--navy);
+    font: 800 clamp(1.25rem, 2vw, 1.625rem)/1.08 var(--font-display);
+  }
+
+  p { margin: 5px 0 0; font-size: .875rem; }
+  .sponsor-front p { color: var(--muted); }
+
+  .sponsor-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 44px;
+    margin-top: auto;
+    padding: 6px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    background: transparent;
+    color: var(--blue);
+    font-size: .8125rem;
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+  }
+
+  .sponsor-toggle::after {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-panel);
+    content: '';
+  }
+
+  .sponsor-toggle:focus-visible { outline: none; }
+  .sponsor-toggle:focus-visible::after { outline: 2px solid currentColor; outline-offset: -4px; }
+
+  .sponsor-close {
+    order: 1;
+    color: inherit;
+    border-top-color: rgb(255 255 255 / 25%);
+  }
+
+  @media (hover: hover) {
+    .sponsor-front:hover { border-color: var(--blue); }
+  }
+
+  .sponsor-back {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transform: rotateY(180deg);
+    border-color: var(--navy);
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .sponsor-back h3 { color: inherit; }
+
+  .sponsor-person span { display: block; }
+
+  address {
+    margin: 8px 0 4px;
+    font-size: .875rem;
+    font-style: normal;
+    width: 100%;
+  }
+
+  .sponsor-contact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sponsor-address { white-space: pre-line; }
+
+  a.sponsor-contact {
+    position: relative;
+    z-index: 1;
+    min-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  .sponsor-contact span { min-width: 0; }
+  :global(sponsor-card svg) { width: 16px; height: 16px; flex: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sponsor-faces, [data-flipped] .sponsor-faces, .sponsor-back { transform: none; }
+    [inert] { visibility: hidden; }
+  }
+</style>

@@ -7,17 +7,13 @@ interface Props {
 
 const { eyebrow, title, description } = Astro.props;
 ---
-<header class="page-intro container">
+<header class="section page-intro container">
   {eyebrow && <span class="eyebrow">{eyebrow}</span>}
   <h1>{title}</h1>
   {description && <p>{description}</p>}
 </header>
 
 <style>
-  .page-intro {
-    padding-block: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 3vw, 2.25rem);
-  }
-
   p {
     max-width: 720px;
     margin: .85rem 0 0;

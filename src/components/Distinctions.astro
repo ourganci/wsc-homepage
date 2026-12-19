@@ -19,7 +19,7 @@ const strengths = [
 ];
 ---
 
-<section class="distinctions" id="profil" aria-labelledby="distinctions-heading">
+<section class="section distinctions" id="profil" aria-labelledby="distinctions-heading">
   <div class="container distinctions-grid">
     <div class="distinctions-intro" data-reveal="left">
       <span class="eyebrow distinctions-eyebrow">Was uns auszeichnet</span>
@@ -47,7 +47,6 @@ const strengths = [
 <style>
   .distinctions {
     overflow: clip;
-    padding-block: var(--section-space);
     background: var(--navy-brand);
     color: var(--white);
   }
@@ -118,7 +117,6 @@ const strengths = [
   }
 
   @media (max-width: 600px) {
-    .distinctions { padding-block: clamp(64px, 17vw, 84px); }
     .distinctions-grid { row-gap: 26px; }
     .distinctions-heading { margin-bottom: 22px; font-size: clamp(2.85rem, 11vw, 4rem); }
     .distinctions-lead .section-description + .section-description { margin-top: 12px; }
