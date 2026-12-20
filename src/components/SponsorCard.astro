@@ -5,16 +5,12 @@ import { sitePath } from '../utils/site-path';
 
 interface Props { sponsor: Sponsor }
 const { sponsor } = Astro.props;
-const heading = `sponsor-${sponsor.id}`;
-const details = `${heading}-details`;
+const details = `sponsor-${sponsor.id}-details`;
 ---
 <sponsor-card>
-  <article class="sponsor-faces" aria-labelledby={heading}>
+  <article class="sponsor-faces" aria-label={sponsor.name}>
     <div class="sponsor-front">
-      <div class="sponsor-logo"><img src={sitePath(sponsor.logo)} alt="" loading="lazy" decoding="async" /></div>
-      <h3 id={heading}>{sponsor.name}</h3>
-      {sponsor.branch && <p>{sponsor.branch}</p>}
-      {sponsor.contactPerson && <p>{sponsor.contactPerson}</p>}
+      <div class="sponsor-logo"><img src={sitePath(sponsor.logo)} alt={sponsor.name} loading="lazy" decoding="async" /></div>
       <button class="sponsor-toggle sponsor-open" type="button" aria-label={`Kontaktdaten anzeigen: ${sponsor.name}`} aria-controls={details} aria-expanded="false">
         <span>Kontaktdaten anzeigen</span><ActionIcon icon="rotate-cw" />
       </button>
@@ -41,7 +37,7 @@ const details = `${heading}-details`;
           {sponsor.email && <a class="sponsor-contact" href={`mailto:${sponsor.email}`}><ActionIcon icon="mail" /><span>{sponsor.email}</span></a>}
           {sponsor.website && (
             <a class="sponsor-contact" href={sponsor.website} target="_blank" rel="noopener noreferrer">
-              <ActionIcon icon="external" /><span>{sponsor.website.replace(/^https:\/\//, '').replace(/\/$/, '')}</span>
+              <ActionIcon icon="external" /><span>Website besuchen</span>
             </a>
           )}
         </address>
@@ -87,7 +83,7 @@ const details = `${heading}-details`;
   .sponsor-faces {
     display: grid;
     min-width: 0;
-    min-height: 250px;
+    min-height: 220px;
     transform-style: preserve-3d;
     transition: transform var(--motion-standard) var(--motion-ease);
   }
@@ -99,8 +95,7 @@ const details = `${heading}-details`;
     grid-area: 1 / 1;
     position: relative;
     min-width: 0;
-    padding: clamp(12px, 1.65vw, 22px);
-    padding-bottom: 0;
+    padding: 0 clamp(12px, 1.4vw, 18px);
     border: 1px solid var(--line);
     border-radius: var(--radius-panel);
     backface-visibility: hidden;
@@ -120,21 +115,18 @@ const details = `${heading}-details`;
     display: grid;
     place-items: center;
     width: 100%;
-    height: 94px;
-    grid-template-rows: minmax(0, 1fr);
-    margin-bottom: 12px;
+    flex: 1;
+    padding-block: 12px;
   }
 
-  .sponsor-logo img { width: 100%; max-width: 180px; height: 100%; object-fit: contain; }
+  .sponsor-logo img { width: 75%; height: 90px; object-fit: contain; }
 
   h3 {
     margin: 0;
-    color: var(--navy);
-    font: 800 clamp(1.25rem, 2vw, 1.625rem)/1.08 var(--font-display);
+    font: 800 1.375rem/1.08 var(--font-display);
   }
 
-  p { margin: 5px 0 0; font-size: .875rem; }
-  .sponsor-front p { color: var(--muted); }
+  p { margin: 4px 0 0; font-size: .875rem; }
 
   .sponsor-toggle {
     display: flex;
@@ -179,18 +171,17 @@ const details = `${heading}-details`;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    padding-top: 14px;
     transform: rotateY(180deg);
     border-color: var(--navy);
     background: var(--navy);
     color: var(--white);
   }
 
-  .sponsor-back h3 { color: inherit; }
-
   .sponsor-person span { display: block; }
 
   address {
-    margin: 8px 0 4px;
+    margin: 6px 0 4px;
     font-size: .875rem;
     font-style: normal;
     width: 100%;
@@ -200,6 +191,7 @@ const details = `${heading}-details`;
     display: flex;
     align-items: center;
     gap: 8px;
+    min-height: 36px;
   }
 
   .sponsor-address { white-space: pre-line; }
@@ -208,9 +200,10 @@ const details = `${heading}-details`;
     position: relative;
     z-index: 1;
     min-height: 44px;
-    text-decoration: underline;
     text-underline-offset: .2em;
   }
+
+  a.sponsor-contact:is(:hover, :focus-visible) { text-decoration: underline; }
 
   .sponsor-contact span { min-width: 0; }
   :global(sponsor-card svg) { width: 16px; height: 16px; flex: none; }
