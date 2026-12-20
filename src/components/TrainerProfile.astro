@@ -2,9 +2,8 @@
 import { club } from '../data/club';
 import PersonCard from './PersonCard.astro';
 
-const activeTeam = club.trainingTeam.slice(0, 5);
-const advisor = club.trainingTeam[5];
-const [sportingCareer, coachingCareer] = advisor.detailGroups ?? [];
+const { trainingTeam, trainingAdvisor: advisor } = club;
+const [sportingCareer, coachingCareer] = advisor.detailGroups;
 const statistics = sportingCareer.items.slice(0, 4).map((achievement) => {
   const match = /^(\d+ Jahre|\d+-facher) (.+)$/.exec(achievement);
   if (!match) return { value: achievement, label: '' };
@@ -25,7 +24,7 @@ const advisorGroups = [
       <h2 class="section-title" id="coach-heading">Unser Trainerteam.</h2>
     </header>
     <div class="trainer-grid">
-      {activeTeam.map((member) => <PersonCard person={member} details={member.details} layout="horizontal" />)}
+      {trainingTeam.map((member) => <PersonCard person={member} details={member.details} layout="horizontal" />)}
     </div>
   </div>
 </section>

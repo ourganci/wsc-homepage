@@ -14,8 +14,9 @@ interface Props {
   primary: Action;
   secondary?: Action;
   secondaryNote?: string;
+  compactActions?: boolean;
 }
-const { id, eyebrow, title, description, primary, secondary, secondaryNote } = Astro.props;
+const { id, eyebrow, title, description, primary, secondary, secondaryNote, compactActions } = Astro.props;
 const headingId = `${id}-heading`;
 ---
 
@@ -26,7 +27,7 @@ const headingId = `${id}-heading`;
       <h2 class="section-title" id={headingId}>{title}</h2>
       {description && <p class="section-description">{description}</p>}
     </header>
-    <div class="section-cta-actions" data-reveal="right">
+    <div class:list={['section-cta-actions', { 'section-cta-actions--compact': compactActions }]} data-reveal="right">
       <a class="btn btn-standard btn-primary" href={primary.href}>
         {primary.label}
         {primary.icon && <ActionIcon icon={primary.icon} />}
@@ -48,6 +49,8 @@ const headingId = `${id}-heading`;
   .section-cta .section-description { max-width: 540px; color: var(--ink); }
   .section-cta-actions { display: grid; gap: 24px; width: min(100%, 312px); }
   .section-cta-actions .btn-standard { width: 100%; }
+  .section-cta-actions--compact { gap: var(--section-intro-gap); grid-auto-rows: 1fr; }
+  .section-cta-actions--compact > div { display: grid; }
   .section-cta-actions .section-description { margin-bottom: 14px; }
 
   @media (min-width: 1024px) {

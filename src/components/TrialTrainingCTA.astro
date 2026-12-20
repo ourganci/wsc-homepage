@@ -2,6 +2,9 @@
 import SectionCTA from './SectionCTA.astro';
 import { club } from '../data/club';
 
+interface Props { compactActions?: boolean }
+const { compactActions = false } = Astro.props;
+
 ---
 
 <SectionCTA
@@ -11,5 +14,6 @@ import { club } from '../data/club';
   description="Lerne uns bei einem kostenlosen Probetraining kennen. Vorkenntnisse brauchst du nicht."
   primary={{ label: 'Probetraining anfragen', href: `mailto:${club.email}?subject=Anfrage%20Probetraining%20WSC`, icon: 'mail' }}
   secondary={{ label: 'Mitglied werden', href: club.membership.applicationUrl, icon: 'external' }}
-  secondaryNote="Du möchtest bereits Mitglied werden?"
+  secondaryNote={compactActions ? undefined : "Du möchtest bereits Mitglied werden?"}
+  compactActions={compactActions}
 />

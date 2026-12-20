@@ -26,6 +26,7 @@ const [trainingStreet, trainingCity] = club.trainingAddress.split(', ');
         <h2 id="footer-verein">Verein</h2>
         <ul>
           <li><a href={sitePath('/verein/')}>Unser Verein</a></li>
+          <li><a href={sitePath('/geschichte/')}>Unsere sportlichen Wurzeln</a></li>
           <li><a href={training}>Training</a></li>
           <li><a href={`${training}#team`}>Trainer</a></li>
           <li><a href={competition} aria-current={isCompetitionPage ? 'page' : undefined}>Wettkampf</a></li>

@@ -7,9 +7,27 @@ import Sponsors from '../components/Sponsors.astro';
 import { sitePath } from '../utils/site-path';
 
 const destinations = [
-  { title: 'Unser Verein', description: 'Geschichte, Werte und die Menschen hinter dem WSC Mainz e.V.', label: 'Verein entdecken', path: '/verein/' },
-  { title: 'Training', description: 'Trainingsangebote, Nachwuchsförderung und dein Einstieg in den Ringsport.', label: 'Training entdecken', path: '/training/' },
-  { title: 'Wettkampf', description: 'Sportliche Entwicklung, neue Herausforderungen und erste Wettkampferfahrungen.', label: 'Mehr erfahren', path: '/wettkampf/' },
+  {
+    title: 'Unser Verein',
+    description: 'Die Menschen, Werte und Geschichte hinter dem WSC Mainz e.V.',
+    label: 'Verein entdecken',
+    path: '/verein/',
+    image: '/images/verein.webp',
+  },
+  {
+    title: 'Training',
+    description: 'Entdecke unser Trainingsangebot und deinen Einstieg in den Ringsport.',
+    label: 'Training entdecken',
+    path: '/training/',
+    image: '/images/kinder.webp',
+  },
+  {
+    title: 'Wettkampf',
+    description: 'Sportliche Entwicklung, neue Herausforderungen und erste Wettkampferfahrungen.',
+    label: 'Wettkampf entdecken',
+    path: '/wettkampf/',
+    image: '/images/wettkampf.webp',
+  },
 ] as const;
 ---
 <PageLayout>
@@ -31,50 +49,104 @@ const destinations = [
       <span class="eyebrow">Auf einen Blick</span>
       <h2 class="section-title" id="home-discover-title">Entdecke unseren Verein.</h2>
     </header>
-    <ul class="home-discover-grid">
-      {destinations.map(({ title, description, label, path }) => (
-        <li>
-          <h3 class="section-subtitle">{title}</h3>
-          <p class="section-description">{description}</p>
-          <a class="btn btn-standard btn-secondary" href={sitePath(path)}>
-            {label}
-            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 12h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </a>
+    <ul class="home-discover-grid" role="list">
+      {destinations.map(({ title, description, label, path, image }) => (
+        <li data-reveal="up">
+          <article class="topic-card">
+            <div class="topic-image">
+              <img src={sitePath(image)} alt="" width="1672" height="941" loading="lazy" decoding="async" />
+            </div>
+            <div class="topic-content">
+              <h3 class="section-subtitle">{title}</h3>
+              <p class="section-description">{description}</p>
+              <a class="btn btn-standard btn-secondary topic-action" href={sitePath(path)}>
+                {label}
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 12h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+            </div>
+          </article>
         </li>
       ))}
     </ul>
   </nav>
 
-  <TrialTrainingCTA />
+  <TrialTrainingCTA compactActions />
   <Sponsors />
 </PageLayout>
 
 <style>
   .home-discover-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(20px, 5vw - 18px, 48px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+    gap: var(--grid-gap);
+    max-width: 520px;
     margin: clamp(18px, 3vw, 32px) 0 0;
     padding: 0;
     list-style: none;
   }
 
-  .home-discover-grid li {
+  .home-discover-grid li { display: grid; min-width: 0; }
+
+  .topic-card {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    border-top: 1px solid var(--line);
-    padding-top: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--white);
   }
 
-  .home-discover .section-description { margin-bottom: 24px; }
+  .topic-image {
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border-radius: calc(var(--radius-panel) - 1px) calc(var(--radius-panel) - 1px) 0 0;
+  }
 
-  .home-discover .btn-standard {
-    width: min(100%, 236px);
+  .topic-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--motion-standard) var(--motion-ease);
+  }
+
+  .topic-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--section-intro-gap);
+    padding: var(--grid-gap);
+  }
+
+  .topic-content h3 { margin: 0; }
+  .topic-action {
+    align-self: flex-start;
+    width: min(100%, 256px);
     margin-top: auto;
   }
 
-  @media (max-width: 767px) {
-    .home-discover-grid { grid-template-columns: minmax(0, 1fr); }
+  .topic-action svg { transition: transform var(--motion-fast) var(--motion-ease); }
+
+  @media (hover: hover) {
+    .topic-card:hover { border-color: var(--neutral-panel); }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .topic-card:hover .topic-image img { transform: scale(1.035); }
+    .topic-action:hover svg { transform: translateX(3px); }
+  }
+
+  @media (768px <= width < 1024px) {
+    .home-discover .topic-action {
+      gap: 6px;
+      padding-inline: 6px;
+      font-size: .875rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .home-discover-grid {
+      max-width: none;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 </style>

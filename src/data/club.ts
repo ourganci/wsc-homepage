@@ -10,7 +10,6 @@ type Person = {
 type ClubOfficial = Person & { responsibility: string };
 type TrainingTeamMember = Person & {
   details?: string[];
-  detailGroups?: { heading: string; items: string[] }[];
 };
 
 const officialsByRole: Record<'chair' | 'deputyChair' | 'treasurer' | 'youthLead' | 'sponsorshipLead' | 'auditor', ClubOfficial> = {
@@ -59,34 +58,41 @@ const trainingTeam: TrainingTeamMember[] = [
     details: ['Mehrfacher Landesmeister', 'Langjährige Trainings- und Wettkampferfahrung'],
   },
   {
-    name: 'Cengiz Çakıcı',
-    role: 'Ehrenamtlicher Berater',
-    initials: 'CÇ',
-    details: ['A-Lizenz-Trainer'],
-    detailGroups: [
-      {
-        heading: 'Sportlicher Werdegang und Erfolge',
-        items: [
-          '15 Jahre Bundesliga',
-          '8 Jahre Nationalmannschaft',
-          '5-facher Deutscher Mannschaftsmeister',
-          '2-facher Deutscher Meister',
-          '3. Platz bei der Junioren-Weltmeisterschaft',
-          '4. Platz beim Weltcup',
-          'Zahlreiche internationale Podestplätze',
-        ],
-      },
-      {
-        heading: 'Trainerlaufbahn',
-        items: [
-          'Bundesligatrainer',
-          'Landestrainer Nordrhein-Westfalen',
-          'Co-Trainer der Frauen-Nationalmannschaft',
-        ],
-      },
-    ],
+    name: 'Yassin EL Yousfi',
+    role: 'Athletiktrainer',
+    initials: 'YEY',
+    details: ['Zuständig für Kondition und Ausdauer', 'Langjährige Erfahrung als Jugendfußballtrainer'],
   },
 ];
+
+const trainingAdvisor = {
+  name: 'Cengiz Çakıcı',
+  role: 'Ehrenamtlicher Berater',
+  initials: 'CÇ',
+  details: ['A-Lizenz-Trainer'],
+  detailGroups: [
+    {
+      heading: 'Sportlicher Werdegang und Erfolge',
+      items: [
+        '15 Jahre Bundesliga',
+        '8 Jahre Nationalmannschaft',
+        '5-facher Deutscher Mannschaftsmeister',
+        '2-facher Deutscher Meister',
+        '3. Platz bei der Junioren-Weltmeisterschaft',
+        '4. Platz beim Weltcup',
+        'Zahlreiche internationale Podestplätze',
+      ],
+    },
+    {
+      heading: 'Trainerlaufbahn',
+      items: [
+        'Bundesligatrainer',
+        'Landestrainer Nordrhein-Westfalen',
+        'Co-Trainer der Frauen-Nationalmannschaft',
+      ],
+    },
+  ],
+};
 
 /** Zentral gepflegte Vereinsangaben und bestätigte Trainingsinformationen. */
 export const club = {
@@ -125,4 +131,5 @@ export const club = {
     { group: 'Kinder & Jugendliche (6–15 Jahre)', days: 'Freitag', time: '17:15–18:45' },
   ],
   trainingTeam,
+  trainingAdvisor,
 } as const;

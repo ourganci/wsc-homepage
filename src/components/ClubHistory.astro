@@ -1,5 +1,6 @@
 ---
 import { club } from '../data/club';
+import { sitePath } from '../utils/site-path';
 ---
 
 <section class="section club-history" id="geschichte" aria-labelledby="history-title">
@@ -24,8 +25,14 @@ import { club } from '../data/club';
       <article class="history-chapter" aria-labelledby="history-founding" data-reveal="up">
         <h3 class="section-subtitle" id="history-founding">Unsere Gründung</h3>
         <div class="history-copy">
-          <p class="section-description">Der WSC Mainz e.V. wurde im {club.foundingMonth} {club.foundingYear} von sportbegeisterten Freunden und Wegbegleitern gegründet. Unsere gemeinsame Idee: den Ringsport in Mainz für Menschen unterschiedlicher Altersgruppen und sportlicher Erfahrungsstufen zugänglich zu machen.</p>
-          <p class="section-description">Als breitensportorientierter Verein verbinden wir qualifiziertes Training mit Freude an der Bewegung, individueller Entwicklung und Gemeinschaft.</p>
+          <p class="section-description">Bereits zu Lebzeiten der Ringerlegende Ahmet Çakici entstand die Idee, dem Mainzer Ringkampfsport etwas zurückzugeben und diesen Sport für jedermann zugänglich zu machen.</p>
+          <p class="section-description">Die Ringerfamilie Çakici griff gemeinsam mit engagierten Eltern, Sportlern, Freunden und Wegbegleitern diesen Gedanken erneut auf. Im September 2026 wurde aus dieser Idee der Wrestling Sport Club Mainz e.V.</p>
+          <p class="section-description">
+            <a class="btn btn-standard btn-secondary" href={sitePath('/geschichte/')}>
+              Mehr über unsere sportlichen Wurzeln
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 12h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+          </p>
         </div>
       </article>
 

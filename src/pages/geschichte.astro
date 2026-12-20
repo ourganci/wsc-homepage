@@ -1,0 +1,227 @@
+---
+import HistoryImagePlaceholder from '../components/HistoryImagePlaceholder.astro';
+import PageIntro from '../components/PageIntro.astro';
+import PageLayout from '../layouts/PageLayout.astro';
+import { sitePath } from '../utils/site-path';
+
+const achievementGroups = [
+  {
+    id: 'athlete-title',
+    title: 'Als aktiver Ringer',
+    entries: [
+      { value: '5×', title: 'Deutscher Einzelmeister', detail: 'Freistilringen' },
+      { value: '3. Platz', title: 'Weltmeisterschaft', detail: '1989 · Martigny, Schweiz' },
+      { value: '4. Platz', title: 'Europameisterschaft', detail: '1984' },
+      { value: '6×', title: 'Deutscher Mannschaftsmeister in Folge', detail: 'AC Bavaria Goldbach' },
+      { value: '1×', title: 'Deutscher Mannschaftsmeister', detail: 'KSV Germania Aalen' },
+    ],
+  },
+  {
+    id: 'coach-title',
+    title: 'Als Trainer',
+    entries: [
+      { value: '6×', title: 'Deutscher Mannschaftsmeister in Folge', detail: 'KSV Germania Aalen · 1997–2002' },
+      { value: '2', title: 'Bundesligaaufstiege', detail: 'TSV Dewangen · SV Alemannia Nackenheim' },
+    ],
+  },
+];
+---
+<PageLayout title="Unsere sportlichen Wurzeln | WSC Mainz e.V." description="Ahmet Çakicis sportliches Vermächtnis und die Geschichte des Vereinswappens des WSC Mainz e.V.">
+  <PageIntro
+    eyebrow="Unsere Geschichte"
+    title="Unsere sportlichen Wurzeln"
+    description="Die Wurzeln des WSC Mainz reichen weit über seine Gründung hinaus. Sie sind eng mit der sportlichen Tradition der Ringerfamilie Çakici und dem Vermächtnis von Ahmet Çakici verbunden."
+  />
+
+  <section class="section biography" aria-labelledby="ahmet-title">
+    <div class="container">
+      <div class="media-layout">
+        <div class="story-copy">
+          <header class="section-intro">
+            <h2 class="section-title" id="ahmet-title">Ahmet Çakici</h2>
+            <p class="section-lead">Eine Persönlichkeit, die Ringkampfgeschichte schrieb.</p>
+          </header>
+          <p class="section-description">Ahmet Çakici war eine der prägenden Persönlichkeiten der deutschen Ringerwelt und schrieb sowohl als international erfolgreicher Freistilringer als auch als herausragender Meistertrainer Geschichte in der deutschen Ringer-Bundesliga.</p>
+          <p class="section-description">Seine außergewöhnliche Beweglichkeit, technische Vielseitigkeit und Schnelligkeit machten ihn zu einem spektakulären Ringer seiner Generation. In der Ringerwelt war er auch unter dem Spitznamen „die Katze“ bekannt.</p>
+        </div>
+        {import.meta.env.DEV && (
+          <div class="history-portrait">
+            <HistoryImagePlaceholder id="HIST-IMG-01" title="Porträt – Ahmet Çakici" format="4:5" />
+          </div>
+        )}
+      </div>
+
+      <section class="media-layout championship" aria-labelledby="championship-title">
+        <div class="story-copy">
+          <h3 class="section-subtitle" id="championship-title">Architekt einer historischen Erfolgsära</h3>
+          <p class="section-description">Eine besondere Stellung in der deutschen Ringkampfgeschichte nimmt seine doppelte Meisterschaftsserie ein.</p>
+          <p class="section-description">Nachdem er bereits als aktiver Ringer mit dem AC Bavaria Goldbach sechs Deutsche Mannschaftsmeisterschaften in Folge gewonnen hatte, wiederholte er diesen außergewöhnlichen Erfolg als Cheftrainer des KSV Germania Aalen.</p>
+          <p class="section-description">Mit seinem taktischen Geschick, seinem Fachwissen und seiner Fähigkeit, Athleten zu einer erfolgreichen Mannschaft zu formen, führte er die Aalener von 1997 bis 2002 zu sechs Deutschen Mannschaftsmeisterschaften in Folge.</p>
+          <p class="section-description">Als Architekt dieser historischen Erfolgsära zählt er zu den herausragenden Persönlichkeiten in der Geschichte der deutschen Ringer-Bundesliga.</p>
+        </div>
+        {import.meta.env.DEV && (
+          <div class="era-images">
+            <HistoryImagePlaceholder id="HIST-IMG-02" title="Historische Wettkampfaufnahme" format="4:3" />
+            <HistoryImagePlaceholder id="HIST-IMG-03" title="Aufnahme aus der Trainerlaufbahn" format="4:3" note="Möglichst aus der Aalener Meisterschaftszeit" />
+          </div>
+        )}
+      </section>
+    </div>
+  </section>
+
+  <section class="section achievements" aria-labelledby="achievements-title">
+    <div class="container">
+      <h2 class="section-title" id="achievements-title">Sportliche Erfolge</h2>
+      {achievementGroups.map(({ id, title, entries }) => (
+        <section class="achievement-group" aria-labelledby={id}>
+          <h3 class="section-subtitle" id={id}>{title}</h3>
+          <ul class="achievement-grid" role="list">
+            {entries.map(({ value, title, detail }) => (
+              <li class="achievement-card" data-reveal="up">
+                <strong class="achievement-value">{value}</strong>
+                <span class="achievement-label">{title}</span>
+                <span class="achievement-detail">{detail}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="section legacy" aria-labelledby="legacy-title">
+    <div class="container">
+      <div class="story-copy">
+        <h2 class="section-title" id="legacy-title">Ein Vermächtnis über den Sport hinaus</h2>
+        <p class="section-description">Ahmet Çakici war weit mehr als ein erfolgreicher Athlet und Trainer. Als Motivator, Ratgeber und Wegbegleiter prägte er Generationen von Ringern und hinterließ auch im Mainzer Ringkampfsport bleibende Spuren.</p>
+        <p class="section-description">Seine fachliche Kompetenz, seine Leidenschaft und sein Engagement brachten ihm weit über die Vereinsgrenzen hinaus große Anerkennung ein.</p>
+        <p class="section-description">Seine Verbundenheit zum Mainzer Ringkampfsport und seine Überzeugung, diesen Sport für jedermann zugänglich zu machen, sind Teil unserer Vereinsgeschichte und finden ihren symbolischen Ausdruck im Wappen des WSC Mainz e.V.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section crest" aria-labelledby="crest-title">
+    <div class="container">
+      <div class="story-copy">
+        <h2 class="section-title" id="crest-title">Unser Wappen – Ausdruck unserer Geschichte</h2>
+        <p class="section-description">Auch unser Vereinswappen trägt einen besonderen Teil unserer Entstehungsgeschichte in sich. Die darin abgebildete Ringerfigur basiert auf einer Originalaufnahme von Ahmet Çakici aus seiner aktiven Laufbahn.</p>
+        <p class="section-description">Sie symbolisiert unsere sportlichen Wurzeln, unsere Verbundenheit zum Mainzer Ringkampfsport und das Bestreben, diese Leidenschaft an kommende Generationen weiterzugeben.</p>
+      </div>
+      <div class="crest-comparison">
+        {import.meta.env.DEV && <HistoryImagePlaceholder id="HIST-IMG-04" title="Historische Originalaufnahme des Vereinswappens" format="flexibel" />}
+        <figure class="crest-media">
+          <img src={sitePath('/images/brand/wsc-mainz-crest.webp')} alt="Wappen des WSC Mainz mit Ringerfigur" width="1306" height="1497" loading="lazy" decoding="async" />
+          <figcaption>Heutiges Vereinswappen</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section remembrance" aria-labelledby="remembrance-title">
+    <div class="container section-intro">
+      <h2 class="section-subtitle" id="remembrance-title">Sein sportliches Erbe bleibt.<br />Seine Leidenschaft verbindet Generationen.</h2>
+      <p class="section-description">In ehrendem Gedenken an Ahmet Çakici.</p>
+      <a class="btn btn-standard btn-secondary" href={sitePath('/verein/#geschichte')}>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M18 12H6m5-5-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        Zurück zur Vereinsgeschichte
+      </a>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .story-copy {
+    display: grid;
+    gap: var(--section-intro-gap);
+    max-width: var(--section-copy-width);
+    align-content: start;
+  }
+
+  .story-copy .section-subtitle { margin: 0; }
+
+  .biography, .legacy { background: var(--off); }
+
+  .championship {
+    margin-top: var(--grid-gap);
+    padding-top: var(--grid-gap);
+    border-top: 1px solid var(--line);
+  }
+
+  .media-layout, .era-images, .achievement-grid, .crest-comparison {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--grid-gap);
+  }
+
+  .history-portrait { width: min(100%, 260px); }
+  .era-images { width: min(100%, 360px); }
+  .achievement-group { margin-top: var(--grid-gap); }
+
+  .achievement-grid {
+    align-items: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .achievement-card {
+    display: grid;
+    gap: 4px;
+    padding: var(--grid-gap);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    background: var(--off);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .achievement-value { color: var(--navy); font: 800 var(--type-card)/1 var(--font-display); }
+  .achievement-label { color: var(--ink); font-weight: 600; }
+  .achievement-detail { color: var(--muted); font-size: .875rem; }
+
+  .crest-comparison {
+    max-width: var(--section-copy-width);
+    align-items: stretch;
+    margin-top: var(--grid-gap);
+  }
+
+  .crest-comparison:has(> :only-child) { width: fit-content; }
+
+  .crest-media {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: var(--section-intro-gap);
+    margin: 0;
+    padding: var(--grid-gap);
+  }
+
+  .crest-media img { width: min(100%, 180px); height: auto; }
+  .crest-media figcaption { color: var(--muted); font-size: .875rem; }
+
+  .remembrance { background: var(--off); }
+  .remembrance .section-subtitle { text-transform: none; }
+
+  @media (min-width: 390px) {
+    .achievement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 640px) {
+    .crest-comparison:has(> :nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 768px) {
+    .media-layout:has(> :nth-child(2)) {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(24px, 5vw, 72px);
+    }
+
+    .history-portrait, .era-images { justify-self: center; }
+    .era-images { width: min(100%, 280px); }
+  }
+
+  @media (min-width: 1024px) {
+    .achievement-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>
