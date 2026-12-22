@@ -1,7 +1,8 @@
 ---
-import HistoryImagePlaceholder from '../components/HistoryImagePlaceholder.astro';
+import HistoryGallery from '../components/HistoryGallery.astro';
 import PageIntro from '../components/PageIntro.astro';
 import PageLayout from '../layouts/PageLayout.astro';
+import { championshipPhotos, galleryPhotos } from '../data/historical-images';
 import { sitePath } from '../utils/site-path';
 
 const achievementGroups = [
@@ -44,11 +45,10 @@ const achievementGroups = [
           <p class="section-description">Ahmet Çakici war eine der prägenden Persönlichkeiten der deutschen Ringerwelt und schrieb sowohl als international erfolgreicher Freistilringer als auch als herausragender Meistertrainer Geschichte in der deutschen Ringer-Bundesliga.</p>
           <p class="section-description">Seine außergewöhnliche Beweglichkeit, technische Vielseitigkeit und Schnelligkeit machten ihn zu einem spektakulären Ringer seiner Generation. In der Ringerwelt war er auch unter dem Spitznamen „die Katze“ bekannt.</p>
         </div>
-        {import.meta.env.DEV && (
-          <div class="history-portrait">
-            <HistoryImagePlaceholder id="HIST-IMG-01" title="Porträt – Ahmet Çakici" format="4:5" />
-          </div>
-        )}
+        <figure class="history-portrait">
+          <img src={sitePath('/images/geschichte/ahmet-cakici-portraet.webp')} alt="Schwarz-weißes Porträt von Ahmet Çakici, der lächelnd im Schneidersitz auf einer Matte sitzt" width="780" height="780" loading="lazy" decoding="async" />
+          <figcaption>Foto: Björn Friedrich</figcaption>
+        </figure>
       </div>
 
       <section class="media-layout championship" aria-labelledby="championship-title">
@@ -59,12 +59,14 @@ const achievementGroups = [
           <p class="section-description">Mit seinem taktischen Geschick, seinem Fachwissen und seiner Fähigkeit, Athleten zu einer erfolgreichen Mannschaft zu formen, führte er die Aalener von 1997 bis 2002 zu sechs Deutschen Mannschaftsmeisterschaften in Folge.</p>
           <p class="section-description">Als Architekt dieser historischen Erfolgsära zählt er zu den herausragenden Persönlichkeiten in der Geschichte der deutschen Ringer-Bundesliga.</p>
         </div>
-        {import.meta.env.DEV && (
-          <div class="era-images">
-            <HistoryImagePlaceholder id="HIST-IMG-02" title="Historische Wettkampfaufnahme" format="4:3" />
-            <HistoryImagePlaceholder id="HIST-IMG-03" title="Aufnahme aus der Trainerlaufbahn" format="4:3" note="Möglichst aus der Aalener Meisterschaftszeit" />
-          </div>
-        )}
+        <div class="era-images">
+          {championshipPhotos.map((photo) => (
+            <figure>
+              <img src={sitePath(photo.path)} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+              <figcaption>{photo.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
     </div>
   </section>
@@ -89,6 +91,8 @@ const achievementGroups = [
     </div>
   </section>
 
+  <HistoryGallery photos={galleryPhotos} />
+
   <section class="section legacy" aria-labelledby="legacy-title">
     <div class="container">
       <div class="story-copy">
@@ -108,7 +112,10 @@ const achievementGroups = [
         <p class="section-description">Sie symbolisiert unsere sportlichen Wurzeln, unsere Verbundenheit zum Mainzer Ringkampfsport und das Bestreben, diese Leidenschaft an kommende Generationen weiterzugeben.</p>
       </div>
       <div class="crest-comparison">
-        {import.meta.env.DEV && <HistoryImagePlaceholder id="HIST-IMG-04" title="Historische Originalaufnahme des Vereinswappens" format="flexibel" />}
+        <figure class="crest-media crest-original">
+          <img src={sitePath('/images/geschichte/FB_IMG_1795035461498.webp')} alt="Schwarz-weiße Aufnahme von Ahmet Çakici im Bodenkampf vor einer gefüllten Tribüne" width="929" height="674" loading="lazy" decoding="async" />
+          <figcaption>Historische Originalaufnahme</figcaption>
+        </figure>
         <figure class="crest-media">
           <img src={sitePath('/images/brand/wsc-mainz-crest.webp')} alt="Wappen des WSC Mainz mit Ringerfigur" width="1306" height="1497" loading="lazy" decoding="async" />
           <figcaption>Heutiges Vereinswappen</figcaption>
@@ -153,8 +160,13 @@ const achievementGroups = [
     gap: var(--grid-gap);
   }
 
-  .history-portrait { width: min(100%, 260px); }
-  .era-images { width: min(100%, 360px); }
+  .history-portrait { width: min(100%, 260px); margin: 0; }
+  .history-portrait img { width: 100%; height: auto; }
+  .history-portrait figcaption { margin-top: 6px; font-size: .875rem; color: var(--muted); }
+  .era-images { width: min(100%, 420px); }
+  .era-images figure { margin: 0; }
+  .era-images img { width: 100%; height: auto; }
+  .era-images figcaption { margin-top: 6px; font-size: .875rem; color: var(--muted); }
   .achievement-group { margin-top: var(--grid-gap); }
 
   .achievement-grid {
@@ -197,6 +209,7 @@ const achievementGroups = [
   }
 
   .crest-media img { width: min(100%, 180px); height: auto; }
+  .crest-original img { width: 100%; }
   .crest-media figcaption { color: var(--muted); font-size: .875rem; }
 
   .remembrance { background: var(--off); }
@@ -208,6 +221,11 @@ const achievementGroups = [
 
   @media (min-width: 640px) {
     .crest-comparison:has(> :nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .crest-media img {
+      width: 100%;
+      height: clamp(172px, 27vw, 206px);
+      object-fit: contain;
+    }
   }
 
   @media (min-width: 768px) {
@@ -218,7 +236,7 @@ const achievementGroups = [
     }
 
     .history-portrait, .era-images { justify-self: center; }
-    .era-images { width: min(100%, 280px); }
+    .era-images { width: min(100%, 340px); }
   }
 
   @media (min-width: 1024px) {

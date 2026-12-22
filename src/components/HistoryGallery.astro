@@ -1,0 +1,157 @@
+---
+import ActionIcon from './ActionIcon.astro';
+import type { HistoricalImage } from '../data/historical-images';
+import { sitePath } from '../utils/site-path';
+
+interface Props { photos: readonly HistoricalImage[] }
+const { photos } = Astro.props;
+---
+<section class="section history-gallery" aria-labelledby="gallery-title">
+  <history-gallery class="container">
+    <header class="gallery-header">
+      <h2 class="section-title" id="gallery-title">Momente einer sportlichen Laufbahn.</h2>
+      <div class="gallery-controls" hidden>
+        <button class="btn btn-standard btn-secondary" type="button" aria-controls="history-gallery-track" aria-label="Vorheriges Bild" aria-disabled="true" data-prev>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M18 12H6m5-5-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <button class="btn btn-standard btn-secondary" type="button" aria-controls="history-gallery-track" aria-label="Nächstes Bild" data-next>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 12h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <ul class="gallery-track" id="history-gallery-track" role="list" aria-label="Historische Aufnahmen" data-reveal="up">
+      {photos.map((photo) => (
+        <li>
+          <figure>
+            <a class="gallery-picture" href={sitePath(photo.path)} aria-label={`Foto vergrößern: ${photo.alt}`}>
+              <img src={sitePath(photo.path)} width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
+            </a>
+            <figcaption>{photo.caption}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+
+    <dialog class="gallery-dialog" aria-label="Historische Aufnahme">
+      <form method="dialog">
+        <button class="btn btn-standard btn-secondary" aria-label="Bildansicht schließen" autofocus><ActionIcon icon="close" /></button>
+      </form>
+      <figure>
+        <figcaption></figcaption>
+      </figure>
+    </dialog>
+  </history-gallery>
+</section>
+
+<script>
+  class HistoryGallery extends HTMLElement {
+    connectedCallback() {
+      const track = this.querySelector<HTMLElement>('.gallery-track');
+      const controls = this.querySelector<HTMLElement>('.gallery-controls');
+      const previous = this.querySelector<HTMLButtonElement>('[data-prev]');
+      const next = this.querySelector<HTMLButtonElement>('[data-next]');
+      const dialog = this.querySelector('dialog');
+      const caption = dialog?.querySelector('figcaption');
+      if (!track || !controls || !previous || !next || !dialog || !caption) return;
+
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const syncControls = () => {
+        previous.setAttribute('aria-disabled', String(track.scrollLeft < 1));
+        next.setAttribute('aria-disabled', String(track.scrollLeft + track.clientWidth >= track.scrollWidth - 1));
+      };
+
+      const advance = (direction: number) => {
+        const [first, second] = track.children;
+        if (!first || !second) return;
+        const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+        track.scrollBy({ left: Math.round(step * direction), behavior: motion.matches ? 'instant' : 'smooth' });
+      };
+
+      previous.onclick = () => { if (previous.getAttribute('aria-disabled') !== 'true') advance(-1); };
+      next.onclick = () => { if (next.getAttribute('aria-disabled') !== 'true') advance(1); };
+      track.addEventListener('scroll', syncControls, { passive: true });
+      new ResizeObserver(syncControls).observe(track);
+      controls.hidden = false;
+      syncControls();
+
+      const image = new Image();
+      track.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
+        const link = event.target.closest<HTMLAnchorElement>('.gallery-picture');
+        const original = link?.querySelector('img');
+        if (!link || !original || typeof dialog.showModal !== 'function') return;
+        event.preventDefault();
+        image.src = link.href;
+        image.alt = original.alt;
+        if (!image.isConnected) caption.before(image);
+        caption.textContent = link.nextElementSibling?.textContent ?? '';
+        link.focus({ preventScroll: true });
+        dialog.showModal();
+      });
+    }
+  }
+
+  customElements.define('history-gallery', HistoryGallery);
+</script>
+
+<style>
+  .history-gallery { background: var(--off); }
+  history-gallery { display: block; }
+
+  .gallery-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--grid-gap);
+    margin-bottom: var(--grid-gap);
+  }
+  .gallery-controls:not([hidden]) { display: flex; gap: 8px; }
+  .gallery-controls [aria-disabled="true"] { opacity: .5; cursor: default; }
+  .gallery-controls button, .gallery-dialog button { min-width: 48px; padding-inline: 12px; }
+
+  .gallery-track {
+    --gallery-columns: 1;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--gallery-columns) - 1) * var(--grid-gap)) / var(--gallery-columns));
+    gap: var(--grid-gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0;
+    padding: 5px 0 8px;
+    list-style: none;
+  }
+
+  .gallery-track li { min-width: 0; scroll-snap-align: start; }
+  figure { margin: 0; }
+  .gallery-picture {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    background: var(--ink);
+  }
+  .gallery-picture img { width: 100%; height: 100%; object-fit: contain; }
+  .gallery-picture:focus-visible { outline-offset: -4px; outline-color: var(--white); }
+  figcaption { margin-top: 6px; color: var(--muted); font-size: .875rem; }
+
+  .gallery-dialog {
+    width: min(calc(100% - 24px), 1120px);
+    max-height: calc(100dvh - 24px);
+    padding: var(--section-intro-gap);
+    border: 0;
+    border-radius: var(--radius-control);
+    background: var(--white);
+  }
+  .gallery-dialog::backdrop { background: rgb(0 0 0 / 72%); }
+  .gallery-dialog form { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+  .gallery-dialog :global(img) { width: auto; height: auto; max-width: 100%; max-height: max(150px, calc(100dvh - 132px)); margin-inline: auto; }
+
+  @media (min-width: 640px) {
+    .gallery-track { --gallery-columns: 2; }
+  }
+  @media (min-width: 1024px) {
+    .gallery-track { --gallery-columns: 3; }
+  }
+</style>
