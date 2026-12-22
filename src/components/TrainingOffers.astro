@@ -1,4 +1,5 @@
 ---
+import AIImageLabel from './AIImageLabel.astro';
 import { sitePath } from '../utils/site-path';
 
 const groups = [
@@ -13,8 +14,11 @@ const groups = [
   <slot name="group-note" />
   <div class="training-offer-grid" data-reveal="up">
     {groups.map((group, index) => <article class="training-offer" style={`--reveal-order: ${index}`}>
-      <img class="offer-image" src={group.image} alt={group.alt} loading="lazy" width={group.width ?? 1672} height={group.height ?? 941} />
-      {group.planned && <span class="offer-status">In Planung</span>}
+      <div class="offer-media">
+        <img class="offer-image" src={group.image} alt={group.alt} loading="lazy" width={group.width ?? 1672} height={group.height ?? 941} />
+        {group.planned && <span class="offer-status">In Planung</span>}
+        <AIImageLabel type="generated" />
+      </div>
       <div class="offer-copy"><span class="offer-category">{group.name}</span><h2>{group.heading}</h2><p>{group.description}</p></div>
     </article>)}
   </div>
@@ -42,6 +46,7 @@ const groups = [
     min-width: 0;
     overflow: hidden;
   }
+  .offer-media { position: relative; }
   .offer-image { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 42%; }
   .offer-copy { padding: 16px 18px; overflow-wrap: anywhere; }
   .offer-category { display: block; margin-bottom: 5px; color: var(--blue); font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }

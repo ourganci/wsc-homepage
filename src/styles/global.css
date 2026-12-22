@@ -112,7 +112,7 @@
   overflow: hidden;
 }
 
-.club-editorial-image img {
+.club-editorial-image > img {
   position: absolute;
   inset: 0;
   width: 100%;

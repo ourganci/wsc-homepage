@@ -50,6 +50,46 @@ Der Startseiten-Hero nutzt weiterhin seine vom Viewport und Bildaufbau abhängig
 
 Textlinks verwenden die globale Ankergrundlage mit geerbter Farbe. Im Kontext können sie eine Unterstreichung erhalten, etwa FAQ-Links. Die globale Tastaturkontur für Links und Buttons verwendet 2 px in der aktuellen Textfarbe und 4 px Abstand. Bestehende Spezialregeln können die Kontur an ihren Hintergrund anpassen.
 
+## Kennzeichnung KI-generierter Bildinhalte
+
+Die folgende Zuordnung gilt für veröffentlichte Bildmotive des WSC Mainz. Die Klassifizierung beschreibt die Herkunft des Motivs. Sie gilt auch für Zuschnitte, konvertierte Dateien und responsive Varianten desselben Motivs.
+
+| Klassifizierung | Verbindliche Darstellung |
+|---|---|
+| `GENERATED` | Offizielles EU-SVG **AI GENERATED**, Alternativtext „KI-generiert“ |
+| `MODIFIED` | Offizielles EU-SVG **AI MODIFIED**, Alternativtext „KI-bearbeitet“ |
+| `ORIGINAL` | Keine KI-Kennzeichnung |
+| `BRAND` | Keine KI-Kennzeichnung |
+| `UI_ICON` | Keine KI-Kennzeichnung |
+| `UNKNOWN` | Herkunft vor Veröffentlichung fachlich klären |
+
+Das historische Finalkampffoto `finalkampf.jpg` ist ein Vereinsoriginal. Seine nach links mit KI erweiterten Breitfassungen `finalkampf-wide.png` und `finalkampf-wide.webp` zählen als `MODIFIED`. Die Website zeigt die WebP-Fassung im Hero.
+
+### Symbol, Kontrast und Größe
+
+Die offiziellen [EU-SVG-Symbole](https://digital-strategy.ec.europa.eu/en/policies/eu-icons-labelling-ai-generated-content) liegen in `public/icons/ai/`. Für die Bildkennzeichnung werden bevorzugt die unveränderten halbtransparenten Fassungen verwendet. Auf dunklen oder wechselnden Bildpartien eignet sich die weiße Fassung mit dunkler Schrift, auf hellen Bildpartien die schwarze Fassung mit weißer Schrift. Entscheidend ist der Kontrast am tatsächlich eingeblendeten Bildausschnitt. Interne SVG-Transparenz, Farben, Schrift und Seitenverhältnis bleiben erhalten. Reicht der Kontrast auf einer konkreten Bildfläche nicht aus, kann nach Prüfung die passende offizielle deckende Fassung eingesetzt werden.
+
+Die sichtbare Markierung ist ungefähr 22 px hoch. Der gerenderte SVG-Rahmen ist 46 px hoch, da die offizielle Datei einen Schutzraum enthält. Die Breite ergibt sich aus dem originalen Seitenverhältnis. Der sichtbare Abstand beträgt in der Standardposition ungefähr 12 bis 16 px zum Bildrand. Die Kennzeichnung bleibt dauerhaft sichtbar und nutzt weder zusätzliche Hintergründe, Rahmen oder Schatten noch Hover, Klick oder Animation. Die SVG-Bilder haben die deutschen Alternativtexte aus der Tabelle. Aussagekräftige Alternativtexte der Fotos bleiben separat erhalten.
+
+### Einbindung
+
+`src/components/AIImageLabel.astro` wird als Geschwisterelement des Fotos innerhalb seines positionierten Bildrahmens eingebunden. Für Hintergrundbilder ist die Kennzeichnung ein Element im sichtbaren Bereich dieses Hintergrunds. Die absolute Positionierung bindet das Label an den Rahmen und hält es unabhängig von `object-fit` und `object-position`.
+
+```astro
+<AIImageLabel type="generated" />
+<AIImageLabel type="modified" />
+<AIImageLabel type="generated" tone="black" />
+```
+
+| Einbindung | Position |
+|---|---|
+| Hero, Startseitenkarten und Trainingsangebote | Rechts unten im Bildrahmen |
+| Ringsport-Karussell | Rechts oben auf jeder Karte. Die erste Karte nutzt die schwarze Fassung. `id` und `aria-describedby` verknüpfen die deutsche Kennzeichnung mit der interaktiven Karte. |
+| Vereinseinführung | Rechts oben, oberhalb der Bildunterschrift am unteren Rand |
+| Footer-Hintergrund | Links im Footer-Abschluss, im vorhandenen Bereich für den Bildhinweis |
+
+Ein mehrfach eingesetztes Motiv wird an jedem sichtbaren Verwendungsort einmal gekennzeichnet. Bei Einbindung der Komponente das unmarkierte Bildasset verwenden. Bereits eingebrannte Labels und zusätzliche Textbeschriftungen würden die Kennzeichnung duplizieren. Die bisherigen `-ki.svg`-Varianten bleiben im Bildordner erhalten. Originaldateien und vorhandene Herkunftsmetadaten wie C2PA, IPTC, XMP und EXIF bleiben erhalten. Die UI-Kennzeichnung schreibt keine Metadaten um.
+
 ## Bestehende Ausnahmen
 
 Der Hero, der Header, gestaffelte Karussellkarten samt Navigation, Layouts von Trainerprofil und Trainingsplan sowie die Rechtstexte besitzen eigene Anforderungen. Die globalen Rollen stehen für reguläre Inhalte bereit. Für Altbestand gelten bis zur Einzelabnahme weiterhin die vorhandenen `.h2`- und nicht aktivierten `.btn`-Stile.

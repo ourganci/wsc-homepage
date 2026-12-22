@@ -1,4 +1,5 @@
 ---
+import AIImageLabel from './AIImageLabel.astro';
 import { sitePath } from '../utils/site-path';
 ---
 
@@ -12,7 +13,12 @@ import { sitePath } from '../utils/site-path';
     </div>
     <figure class="club-editorial-image" data-reveal="right">
       <img src={sitePath('/images/verein.webp')} alt="Kinder legen im Kreis auf der Ringermatte ihre Hände aufeinander" loading="lazy" width="1672" height="941" />
+      <AIImageLabel type="generated" />
       <figcaption>Gemeinsam auf und neben der Matte</figcaption>
     </figure>
   </div>
 </section>
+
+<style>
+  .club-editorial-image { --ai-label-top: 0; --ai-label-bottom: auto; }
+</style>

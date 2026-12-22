@@ -1,4 +1,5 @@
 ---
+import AIImageLabel from './AIImageLabel.astro';
 import { sitePath } from '../utils/site-path';
 import { club } from '../data/club';
 const home = sitePath('/');
@@ -62,7 +63,10 @@ const [trainingStreet, trainingCity] = club.trainingAddress.split(', ');
         </ul>
       </nav>
     </div>
-    <div class="footer-bottom">© {new Date().getFullYear()} {club.legalName}</div>
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} {club.legalName}</span>
+      <span class="footer-image-credit"><AIImageLabel type="generated" /></span>
+    </div>
   </div>
 </footer>
 
@@ -132,11 +136,23 @@ const [trainingStreet, trainingCity] = club.trainingAddress.split(', ');
   .footer-group address span { display: block; }
   .address-label { color: var(--neutral-panel); }
   .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px var(--grid-gap);
     padding-block-start: var(--section-intro-gap);
     border-block-start: 1px solid color-mix(in srgb, var(--white) 18%, transparent);
     color: var(--neutral-panel);
     font-size: var(--type-action);
     line-height: 1.5;
+  }
+
+  .footer-image-credit {
+    position: relative;
+    width: 168px;
+    min-height: 1lh;
+    --ai-label-left: -13px;
+    --ai-label-right: auto;
+    --ai-label-bottom: -16px;
   }
 
   @media (max-width: 520px) {

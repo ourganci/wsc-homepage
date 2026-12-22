@@ -1,0 +1,31 @@
+---
+import { sitePath } from '../utils/site-path';
+
+interface Props {
+  type: 'generated' | 'modified';
+  tone?: 'black' | 'white';
+  id?: string;
+}
+
+const { type, tone = 'white', id } = Astro.props;
+const label = type === 'generated' ? 'KI-generiert' : 'KI-bearbeitet';
+const icon = sitePath(`/icons/ai/eu-ai-${type}-${tone}-transparent.svg`);
+---
+<span class="ai-image-label">
+  <img src={icon} alt={label} id={id} width={type === 'generated' ? 1790 : 1701} height="567" />
+</span>
+
+<style>
+  .ai-image-label {
+    position: absolute;
+    z-index: var(--ai-label-z, 2);
+    inset-block-start: var(--ai-label-top, auto);
+    inset-block-end: var(--ai-label-bottom, 0);
+    inset-inline-start: var(--ai-label-left, auto);
+    inset-inline-end: var(--ai-label-right, 0);
+    pointer-events: none;
+  }
+
+  /* The official viewBox includes clear space around its roughly 22px mark. */
+  .ai-image-label > img { display: block; width: auto; height: 46px; }
+</style>
