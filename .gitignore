@@ -2,6 +2,7 @@ node_modules/
 dist/
 screenshots/
 artifacts/
+tools/launch-video/
 .astro/
 .env
 .env.*
