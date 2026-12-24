@@ -1,6 +1,8 @@
 ---
+import ActionIcon from './ActionIcon.astro';
 import { club } from '../data/club';
 import { sitePath } from '../utils/site-path';
+import '../styles/news.css';
 ---
 
 <section class="section club-history" id="geschichte" aria-labelledby="history-title">
@@ -28,9 +30,9 @@ import { sitePath } from '../utils/site-path';
           <p class="section-description">Bereits zu Lebzeiten der Ringerlegende Ahmet Çakici entstand die Idee, dem Mainzer Ringkampfsport etwas zurückzugeben und diesen Sport für jedermann zugänglich zu machen.</p>
           <p class="section-description">Die Ringerfamilie Çakici griff gemeinsam mit engagierten Eltern, Sportlern, Freunden und Wegbegleitern diesen Gedanken erneut auf. Im September 2026 wurde aus dieser Idee der Wrestling Sport Club Mainz e.V.</p>
           <p class="section-description">
-            <a class="btn btn-standard btn-secondary" href={sitePath('/geschichte/')}>
+            <a class="news-link" href={sitePath('/geschichte/')}>
               Mehr über unsere sportlichen Wurzeln
-              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 12h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <ActionIcon icon="arrow" />
             </a>
           </p>
         </div>

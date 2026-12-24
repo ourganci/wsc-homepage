@@ -1,9 +1,14 @@
 ---
+import ActionIcon from '../components/ActionIcon.astro';
 import HistoryGallery from '../components/HistoryGallery.astro';
 import PageIntro from '../components/PageIntro.astro';
 import PageLayout from '../layouts/PageLayout.astro';
 import { championshipPhotos, galleryPhotos } from '../data/historical-images';
 import { sitePath } from '../utils/site-path';
+import '../styles/news.css';
+
+// Nach der Freigabe zur Veröffentlichung auf true setzen.
+const showAhmetPortrait = false;
 
 const achievementGroups = [
   {
@@ -45,10 +50,10 @@ const achievementGroups = [
           <p class="section-description">Ahmet Çakici war eine der prägenden Persönlichkeiten der deutschen Ringerwelt und schrieb sowohl als international erfolgreicher Freistilringer als auch als herausragender Meistertrainer Geschichte in der deutschen Ringer-Bundesliga.</p>
           <p class="section-description">Seine außergewöhnliche Beweglichkeit, technische Vielseitigkeit und Schnelligkeit machten ihn zu einem spektakulären Ringer seiner Generation. In der Ringerwelt war er auch unter dem Spitznamen „die Katze“ bekannt.</p>
         </div>
-        <figure class="history-portrait">
+        {showAhmetPortrait && <figure class="history-portrait">
           <img src={sitePath('/images/geschichte/ahmet-cakici-portraet.webp')} alt="Schwarz-weißes Porträt von Ahmet Çakici, der lächelnd im Schneidersitz auf einer Matte sitzt" width="780" height="780" loading="lazy" decoding="async" />
           <figcaption>Foto: Björn Friedrich</figcaption>
-        </figure>
+        </figure>}
       </div>
 
       <section class="media-layout championship" aria-labelledby="championship-title">
@@ -128,8 +133,8 @@ const achievementGroups = [
     <div class="container section-intro">
       <h2 class="section-subtitle" id="remembrance-title">Sein sportliches Erbe bleibt.<br />Seine Leidenschaft verbindet Generationen.</h2>
       <p class="section-description">In ehrendem Gedenken an Ahmet Çakici.</p>
-      <a class="btn btn-standard btn-secondary" href={sitePath('/verein/#geschichte')}>
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M18 12H6m5-5-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <a class="news-link news-link--back" href={sitePath('/verein/#geschichte')}>
+        <ActionIcon icon="arrow" />
         Zurück zur Vereinsgeschichte
       </a>
     </div>

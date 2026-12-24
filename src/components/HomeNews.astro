@@ -1,0 +1,77 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ActionIcon from './ActionIcon.astro';
+import NewsDate from './NewsDate.astro';
+import { newsIndex, newsPath } from '../utils/news';
+import '../styles/news.css';
+
+interface Props { entries: CollectionEntry<'news'>[] }
+const { entries } = Astro.props;
+---
+<section class="home-news" aria-labelledby="home-news-heading">
+  <div class="container home-news-inner">
+    <h2 class="eyebrow" id="home-news-heading">Aktuelles</h2>
+    <ul role="list">
+      {entries.map(({ id, data }) => (
+        <li>
+          <p class="news-meta"><NewsDate date={data.publishDate} /></p>
+          <h3>
+            <a class="news-link news-title-link" href={newsPath(id)}>
+              <span>{data.title}</span>
+              <ActionIcon icon="arrow" />
+            </a>
+          </h3>
+        </li>
+      ))}
+    </ul>
+    <a class="news-link" href={newsIndex}>Alle Neuigkeiten <ActionIcon icon="arrow" /></a>
+  </div>
+</section>
+
+<style>
+  .home-news {
+    min-width: 0;
+    padding-block: clamp(24px, 4vw, 32px);
+    background: var(--off);
+  }
+
+  h2 { display: flex; margin: 0; line-height: 1.5; }
+  ul { margin: var(--section-intro-gap) 0; padding: 0; list-style: none; }
+  li + li {
+    margin-block-start: var(--section-intro-gap);
+    padding-block-start: var(--section-intro-gap);
+    border-block-start: 1px solid var(--line);
+  }
+
+  .news-meta { font-size: .875rem; }
+
+  h3 {
+    margin: .25rem 0 0;
+    color: var(--navy);
+    font-size: clamp(1.125rem, .875rem + .55vw, 1.375rem);
+    line-height: 1.25;
+  }
+
+  .news-title-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1rem;
+    gap: .75rem;
+    color: inherit;
+    font: inherit;
+    overflow-wrap: anywhere;
+  }
+
+  .news-title-link span { text-wrap: pretty; }
+  .news-link:not(.news-title-link) { font-size: .875rem; }
+
+  @media (min-width: 1024px) {
+    .home-news {
+      border-inline-start: 1px solid var(--neutral-panel);
+      padding-block: 0;
+      padding-inline-start: clamp(24px, 2.6vw, 40px);
+      background: transparent;
+    }
+
+    .home-news-inner { width: 100%; }
+  }
+</style>

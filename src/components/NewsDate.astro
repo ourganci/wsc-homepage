@@ -1,0 +1,7 @@
+---
+import { formatNewsDate, newsDateISO } from '../utils/news';
+
+interface Props { date: Date }
+const { date } = Astro.props;
+---
+<time datetime={newsDateISO(date)}>{formatNewsDate(date)}</time>

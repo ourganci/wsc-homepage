@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import AIImageLabel from './AIImageLabel.astro';
+
+interface Props {
+  data: CollectionEntry<'news'>['data'];
+  loading?: 'lazy' | 'eager';
+}
+
+const { data: { image, imageAlt, imageAI }, loading = 'lazy' } = Astro.props;
+---
+{image && (
+  <figure>
+    <Image src={image} alt={imageAlt ?? ''} loading={loading} />
+    {imageAI && <AIImageLabel type={imageAI} />}
+  </figure>
+)}
+
+<style>
+  figure { position: relative; margin: 0; align-self: start; }
+  img { width: 100%; height: auto; }
+</style>

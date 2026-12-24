@@ -113,6 +113,7 @@ export const club = {
     country: 'Deutschland',
   },
   email: 'kontakt@wsc-mainz.de',
+  trialTrainingEmail: 'probetraining@wsc-mainz.de',
   privacyEmail: 'vorstand@wsc-mainz.de',
   phone: '+49 162 7677863',
   board: {

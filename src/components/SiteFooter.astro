@@ -7,6 +7,8 @@ const isHome = Astro.url.pathname === home || Astro.url.pathname === home.slice(
 const homeLink = (fragment: string) => isHome ? fragment : `${home}${fragment}`;
 const training = sitePath('/training/');
 const competition = sitePath('/wettkampf/');
+const news = sitePath('/news/');
+const isNewsPage = [news, news.slice(0, -1), `${news}index.html`].includes(Astro.url.pathname);
 const contact = sitePath('/kontakt/');
 const isCompetitionPage = [competition, competition.slice(0, -1), `${competition}index.html`].includes(Astro.url.pathname);
 const isContactPage = [contact, contact.slice(0, -1), `${contact}index.html`].includes(Astro.url.pathname);
@@ -31,6 +33,7 @@ const [trainingStreet, trainingCity] = club.trainingAddress.split(', ');
           <li><a href={training}>Training</a></li>
           <li><a href={`${training}#team`}>Trainer</a></li>
           <li><a href={competition} aria-current={isCompetitionPage ? 'page' : undefined}>Wettkampf</a></li>
+          <li><a href={news} aria-current={isNewsPage ? 'page' : undefined}>Aktuelles</a></li>
         </ul>
       </nav>
       <nav class="footer-group" aria-labelledby="footer-mitgliedschaft">

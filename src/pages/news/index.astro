@@ -1,0 +1,71 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import ActionIcon from '../../components/ActionIcon.astro';
+import NavyPageIntro from '../../components/NavyPageIntro.astro';
+import NewsDate from '../../components/NewsDate.astro';
+import NewsImage from '../../components/NewsImage.astro';
+import { getPublishedNews, newsPath } from '../../utils/news';
+import '../../styles/news.css';
+
+const entries = await getPublishedNews();
+const description = 'Neuigkeiten, Veranstaltungen und Wettkämpfe rund um den WSC Mainz e.V.';
+---
+<PageLayout title="Aktuelles | WSC Mainz e.V." description={description}>
+  <NavyPageIntro heading="Aktuelles.">
+    <span slot="eyebrow" class="eyebrow light">Aus dem Vereinsleben</span>
+    <p class="section-lead news-intro-description">Vereinsleben, Veranstaltungen und Wettkämpfe.</p>
+  </NavyPageIntro>
+
+  <div class="section container">
+    {entries.length ? (
+      <ul class="news-list" role="list">
+        {entries.map(({ id, data }) => (
+          <li>
+            <article class:list={['news-entry', { 'news-entry--image': data.image }]}>
+              <NewsImage data={data} />
+              <div class="news-copy">
+                <p class="news-meta">
+                  <NewsDate date={data.publishDate} />
+                  <span class="news-category">{data.category}</span>
+                </p>
+                <h2 class="section-subtitle" id={`news-${id}`}>{data.title}</h2>
+                <p class="section-description">{data.description}</p>
+                <a class="news-link" href={newsPath(id)} id={`read-${id}`} aria-labelledby={`read-${id} news-${id}`}>
+                  Weiterlesen <ActionIcon icon="arrow" />
+                </a>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+    ) : <p class="section-description">Derzeit gibt es keine veröffentlichten Nachrichten.</p>}
+  </div>
+</PageLayout>
+
+<style>
+  .news-intro-description { color: var(--neutral-panel); }
+  .news-list {
+    max-width: calc(var(--section-copy-width) + 10rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li + li {
+    margin-block-start: var(--grid-gap);
+    padding-block-start: var(--grid-gap);
+    border-block-start: 1px solid var(--line);
+  }
+
+  .news-entry,
+  .news-copy { display: grid; align-content: start; gap: var(--section-intro-gap); }
+  .news-copy { justify-items: start; overflow-wrap: anywhere; }
+  .section-subtitle { margin: 0; }
+
+  @media (min-width: 768px) {
+    .news-entry--image {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--grid-gap);
+    }
+  }
+</style>

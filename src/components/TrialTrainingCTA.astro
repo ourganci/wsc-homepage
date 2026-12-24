@@ -12,7 +12,7 @@ const { compactActions = false } = Astro.props;
   eyebrow="Dein erster Schritt"
   title="Bereit für die Matte?"
   description="Lerne uns bei einem kostenlosen Probetraining kennen. Vorkenntnisse brauchst du nicht."
-  primary={{ label: 'Probetraining anfragen', href: `mailto:${club.email}?subject=Anfrage%20Probetraining%20WSC`, icon: 'mail' }}
+  primary={{ label: 'Probetraining anfragen', href: `mailto:${club.trialTrainingEmail}?subject=Anfrage%20Probetraining%20WSC`, icon: 'mail' }}
   secondary={{ label: 'Mitglied werden', href: club.membership.applicationUrl, icon: 'external' }}
   secondaryNote={compactActions ? undefined : "Du möchtest bereits Mitglied werden?"}
   compactActions={compactActions}

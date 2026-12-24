@@ -1,0 +1,52 @@
+---
+import { render } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import ActionIcon from '../../components/ActionIcon.astro';
+import NavyPageIntro from '../../components/NavyPageIntro.astro';
+import NewsDate from '../../components/NewsDate.astro';
+import NewsImage from '../../components/NewsImage.astro';
+import { getPublishedNews, newsIndex } from '../../utils/news';
+import '../../styles/news.css';
+
+export async function getStaticPaths() {
+  const entries = await getPublishedNews();
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+---
+<PageLayout title={`${data.title} | WSC Mainz e.V.`} description={data.description}>
+  <article aria-labelledby="news-title">
+    <NavyPageIntro heading={data.title} headingId="news-title">
+      <p slot="eyebrow" class="news-meta news-meta--light">
+        <span class="news-category">{data.category}</span>
+        <NewsDate date={data.publishDate} />
+      </p>
+    </NavyPageIntro>
+    <div class="section container">
+      <div class="news-detail">
+        <NewsImage data={data} loading="eager" />
+        <div class="news-body"><Content /></div>
+        <a class="news-link news-link--back" href={newsIndex}><ActionIcon icon="arrow" /> Alle Neuigkeiten</a>
+      </div>
+    </div>
+  </article>
+</PageLayout>
+
+<style>
+  .news-detail {
+    display: grid;
+    justify-items: start;
+    gap: var(--grid-gap);
+    max-width: var(--section-copy-width);
+    overflow-wrap: anywhere;
+  }
+
+  .news-body { font: 400 var(--type-section-description)/1.6 var(--font-body); }
+  .news-body > :global(*) { margin-block: 0; }
+  .news-body > :global(* + *) { margin-block-start: var(--section-intro-gap); }
+  .news-body :global(a) { color: var(--blue); text-decoration: underline; }
+  .news-body :global(img) { height: auto; }
+</style>

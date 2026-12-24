@@ -1,4 +1,5 @@
 ---
+import NavyPageIntro from '../components/NavyPageIntro.astro';
 import PageLayout from './PageLayout.astro';
 
 interface Props {
@@ -9,25 +10,17 @@ interface Props {
 const { title, heading, subtitle } = Astro.props;
 ---
 <PageLayout title={title} description={heading.replaceAll('\u00ad', '')}>
-  <header class="section legal-intro">
-    <div class="container section-intro">
-      {!subtitle && <span class="eyebrow light">Rechtliches</span>}
-      <h1 class="page-title" id="legal-heading">{heading}</h1>
-      {subtitle && <p class="section-description legal-subtitle">{subtitle}</p>}
-    </div>
-  </header>
+  <NavyPageIntro heading={heading} headingId="legal-heading">
+    {!subtitle && <span slot="eyebrow" class="eyebrow light">Rechtliches</span>}
+    {subtitle && <p class="section-description legal-subtitle">{subtitle}</p>}
+  </NavyPageIntro>
   <article class="container section legal-article" aria-labelledby="legal-heading">
     <div class="legal-copy"><slot /></div>
   </article>
 </PageLayout>
 
 <style>
-  .legal-intro { background: var(--navy); }
-  .legal-intro .page-title {
-    color: var(--white);
-    overflow-wrap: anywhere;
-  }
-  .legal-intro .legal-subtitle { color: var(--neutral-panel); }
+  .legal-subtitle { color: var(--neutral-panel); }
 
   .legal-copy {
     max-width: var(--section-copy-width);

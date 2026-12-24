@@ -1,11 +1,15 @@
 ---
 import AIImageLabel from '../components/AIImageLabel.astro';
 import PageLayout from '../layouts/PageLayout.astro';
+import HomeNews from '../components/HomeNews.astro';
+import { getPublishedNews } from '../utils/news';
 import Hero from '../components/Hero.astro';
 import WrestlingCarousel from '../components/WrestlingCarousel.astro';
 import TrialTrainingCTA from '../components/TrialTrainingCTA.astro';
 import Sponsors from '../components/Sponsors.astro';
 import { sitePath } from '../utils/site-path';
+
+const latestNews = (await getPublishedNews()).slice(0, 2);
 
 const destinations = [
   {
@@ -34,13 +38,14 @@ const destinations = [
 <PageLayout>
   <Hero />
 
-  <section class="section container" aria-labelledby="home-intro-title">
-    <header class="section-intro">
+  <section class:list={['section container', { 'home-intro-with-news': latestNews.length }]} aria-labelledby="home-intro-title">
+    <header class:list={['section-intro', { container: latestNews.length }]}>
       <span class="eyebrow">Das sind wir</span>
       <h2 class="section-title" id="home-intro-title">Gemeinsam stark werden.</h2>
       <p class="section-lead">Wir sind ein junger Ringerverein in Mainz, der sportliche Entwicklung, Freude an Bewegung und Gemeinschaft miteinander verbindet.</p>
       <p class="section-description">Ob erste Schritte auf der Matte, persönliche Weiterentwicklung oder sportliche Herausforderungen – bei uns stehen die Menschen und ihre individuellen Möglichkeiten im Mittelpunkt.</p>
     </header>
+    {latestNews.length > 0 && <HomeNews entries={latestNews} />}
   </section>
 
   <WrestlingCarousel />
@@ -77,6 +82,28 @@ const destinations = [
 </PageLayout>
 
 <style>
+  @media (width < 1024px) {
+    .home-intro-with-news {
+      width: 100%;
+      padding-block-end: 0;
+    }
+
+    .home-intro-with-news > .section-intro { margin-block-end: clamp(20px, 3vw, 24px); }
+  }
+
+  @media (min-width: 1024px) {
+    .home-intro-with-news {
+      display: grid;
+      grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+      gap: var(--grid-gap);
+    }
+
+    .home-intro-with-news > .section-intro {
+      align-self: start;
+      width: 100%;
+    }
+  }
+
   .home-discover-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

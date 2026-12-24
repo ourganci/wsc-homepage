@@ -60,7 +60,7 @@ const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
     eyebrow="Dein nächster Schritt"
     title="Werde Teil unseres Vereins."
     description="Lerne uns bei einem kostenlosen Probetraining kennen oder stelle direkt deine Mitgliedsanfrage online. Vorkenntnisse sind nicht erforderlich."
-    primary={{ label: 'Probetraining anfragen', href: `${emailHref}?subject=Anfrage%20Probetraining%20WSC`, icon: 'mail' }}
+    primary={{ label: 'Probetraining anfragen', href: `mailto:${club.trialTrainingEmail}?subject=Anfrage%20Probetraining%20WSC`, icon: 'mail' }}
     secondary={{ label: 'Mitglied werden', href: club.membership.applicationUrl, icon: 'external' }}
   />
 </PageLayout>

@@ -1,0 +1,24 @@
+---
+interface Props {
+  heading: string;
+  headingId?: string;
+}
+
+const { heading, headingId } = Astro.props;
+---
+<header class="section navy-intro">
+  <div class="container section-intro">
+    <slot name="eyebrow" />
+    <h1 class="page-title" id={headingId}>{heading}</h1>
+    <slot />
+  </div>
+</header>
+
+<style>
+  .navy-intro { background: var(--navy); }
+
+  .page-title {
+    color: var(--white);
+    overflow-wrap: anywhere;
+  }
+</style>

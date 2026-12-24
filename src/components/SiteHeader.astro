@@ -4,11 +4,13 @@ import { sitePath } from '../utils/site-path';
 import { club } from '../data/club';
 
 const home = sitePath('/');
+const news = sitePath('/news/');
 const navItems = [
   { label: 'Startseite', href: home },
   { label: 'Verein', href: sitePath('/verein/') },
   { label: 'Training', href: sitePath('/training/') },
   { label: 'Wettkampf', href: sitePath('/wettkampf/') },
+  { label: 'Aktuelles', href: news },
   { label: 'Kontakt', href: sitePath('/kontakt/') },
 ];
 const isCurrent = (href: string) => [href, href.slice(0, -1), `${href}index.html`].includes(Astro.url.pathname);
@@ -28,7 +30,7 @@ const start = isCurrent(home) ? '#start' : `${home}#start`;
     <nav id="navigation" class="nav" aria-label="Hauptnavigation">
       <div class="nav-inner">
         {navItems.map(({ label, href }) => (
-          <a class:list={['nav-link', { 'mobile-home': href === home }]} href={href === home ? start : href} aria-current={isCurrent(href) ? 'page' : undefined}>
+          <a class:list={['nav-link', { 'mobile-home': href === home }]} href={href === home ? start : href} aria-current={isCurrent(href) ? 'page' : href === news && Astro.url.pathname.startsWith(news) ? 'true' : undefined}>
             {label}
           </a>
         ))}
@@ -150,7 +152,7 @@ const start = isCurrent(home) ? '#start' : `${home}#start`;
   .nav-inner {
     display: flex;
     align-items: center;
-    gap: clamp(18px, 10vw - 102px, 38px);
+    gap: clamp(16px, 5vw - 44px, 30px);
   }
   .nav-link {
     position: relative;
@@ -161,8 +163,8 @@ const start = isCurrent(home) ? '#start' : `${home}#start`;
     white-space: nowrap;
   }
   .nav-link:hover { color: var(--blue); }
-  .nav-link[aria-current="page"] { color: var(--navy); }
-  .nav-link[aria-current="page"]::after {
+  .nav-link[aria-current] { color: var(--navy); }
+  .nav-link[aria-current]::after {
     content: "";
     position: absolute;
     inset-inline: 0;
@@ -250,7 +252,7 @@ const start = isCurrent(home) ? '#start' : `${home}#start`;
       font-size: var(--type-body);
       white-space: normal;
     }
-    .nav-link[aria-current="page"]::after {
+    .nav-link[aria-current]::after {
       inset: 8px auto 8px 0;
       width: 4px;
       height: auto;
